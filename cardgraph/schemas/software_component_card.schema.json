@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "software_component_card.schema.json",
+  "title": "Software_Component card",
+  "template_version": "v1",
+  "node_label": "Software_Component",
+  "type": "object",
+  "required": ["functions", "access_roles", "accesses"],
+  "additionalProperties": false,
+  "properties": {
+    "functions": {"type": "array", "items": {"x-vocab": "Function_Type"}},
+    "access_roles": {"type": "array", "items": {"x-vocab": "Software_User_Role_Type"}},
+    "accesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reference", "element_type"],
+        "additionalProperties": false,
+        "properties": {
+          "reference": {"type": "string", "minLength": 1},
+          "element_type": {"type": "string", "enum": ["Data", "AI_Model"]}
+        }
+      }
+    }
+  }
+}

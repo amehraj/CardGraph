@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai_model_card.schema.json",
+  "title": "AI_Model simplified risk/bias/use profile",
+  "template_version": "v1",
+  "node_label": "AI_Model",
+  "type": "object",
+  "required": ["intended_use", "misuse", "bias", "risk"],
+  "additionalProperties": false,
+  "properties": {
+    "intended_use": {
+      "type": "object",
+      "required": ["use_types", "domains", "user_types"],
+      "additionalProperties": false,
+      "properties": {
+        "use_types": {"type": "array", "items": {"x-vocab": "Use_Type"}},
+        "domains": {"type": "array", "items": {"x-vocab": "Domain"}},
+        "user_types": {"type": "array", "items": {"x-vocab": "User_Type"}}
+      }
+    },
+    "misuse": {
+      "type": "object",
+      "required": ["use_types", "domains", "user_types"],
+      "additionalProperties": false,
+      "properties": {
+        "use_types": {"type": "array", "items": {"x-vocab": "Use_Type"}},
+        "domains": {"type": "array", "items": {"x-vocab": "Domain"}},
+        "user_types": {"type": "array", "items": {"x-vocab": "User_Type"}}
+      }
+    },
+    "bias": {
+      "type": "object",
+      "required": ["bias_types", "mitigation_types"],
+      "additionalProperties": false,
+      "properties": {
+        "bias_types": {"type": "array", "items": {"x-vocab": "Bias_Type"}},
+        "mitigation_types": {"type": "array", "items": {"x-vocab": "Mitigation_Type"}}
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["severity", "factors", "mitigation_types"],
+      "additionalProperties": false,
+      "properties": {
+        "severity": {"x-vocab-nullable": "Severity"},
+        "factors": {"type": "array", "items": {"x-vocab": "Factor"}},
+        "mitigation_types": {"type": "array", "items": {"x-vocab": "Mitigation_Type"}}
+      }
+    }
+  }
+}

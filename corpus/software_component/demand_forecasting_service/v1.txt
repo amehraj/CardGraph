@@ -1,0 +1,18 @@
+Demand Forecasting Service -- Internal Software Component Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; the component does not exist yet; no external publication).
+
+Function
+This component's function is to use ai model: it runs the Chronos-2
+forecasting model to produce weekly sales forecasts for the calling user.
+Before a forecast is produced, it performs a view record step that reads
+the historical time series the forecast is based on.
+
+Access
+It is accessible to users with the analyst role.
+
+Model Access
+The component accesses the Chronos-2 model.
+
+Data Access
+The component reads from the Chronos datasets.

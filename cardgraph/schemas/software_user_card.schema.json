@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "software_user_card.schema.json",
+  "title": "Software_User card",
+  "template_version": "v1",
+  "node_label": "Software_User",
+  "type": "object",
+  "required": ["roles", "assigned_user"],
+  "additionalProperties": false,
+  "properties": {
+    "roles": {"type": "array", "items": {"x-vocab": "Software_User_Role_Type"}},
+    "assigned_user": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "template_version": "v1",
+  "description": "Reference values (the starting vocabulary) per graph value-node label, from the PROFES 2026 graph model. An extracted value is matched first against these values and synonyms, then against values already in the graph; otherwise it becomes a new node. 'closed' vocabularies count a value outside reference + graph values as a C1 violation (the value is still kept); 'open' vocabularies accept new values.",
+  "vocabularies": {
+    "Severity": {
+      "type": "closed",
+      "values": [
+        "Low",
+        "Moderate",
+        "High",
+        "Critical",
+        "Widespread"
+      ],
+      "synonyms": {
+        "low": "Low",
+        "minor": "Low",
+        "moderate": "Moderate",
+        "medium": "Moderate",
+        "med": "Moderate",
+        "high": "High",
+        "severe": "High",
+        "elevated": "High",
+        "critical": "Critical",
+        "widespread": "Widespread",
+        "systemic": "Widespread"
+      }
+    },
+    "Bias_Type": {
+      "type": "closed",
+      "values": [
+        "Selection/Sampling",
+        "Historical",
+        "Reporting",
+        "Measurement",
+        "Exclusion",
+        "Algorithmic",
+        "Evaluation",
+        "Interaction/Content Production",
+        "Automation",
+        "Confirmation",
+        "Group Attribution/Out-group Homogeneity"
+      ],
+      "synonyms": {
+        "sampling bias": "Selection/Sampling",
+        "selection bias": "Selection/Sampling",
+        "historical bias": "Historical",
+        "reporting bias": "Reporting",
+        "measurement bias": "Measurement",
+        "exclusion bias": "Exclusion",
+        "algorithmic bias": "Algorithmic",
+        "evaluation bias": "Evaluation",
+        "automation bias": "Automation",
+        "confirmation bias": "Confirmation"
+      }
+    },
+    "Mitigation_Type": {
+      "type": "closed",
+      "values": [
+        "Privacy protection",
+        "Security hardening",
+        "Human-in-the-loop controls",
+        "Usage restrictions",
+        "Monitoring and logging",
+        "Documentation and transparency",
+        "Evaluation under diverse conditions",
+        "Excluding Attributes"
+      ],
+      "synonyms": {
+        "encryption": "Security hardening",
+        "hardware-bound deployment": "Security hardening",
+        "encrypted weights": "Security hardening",
+        "excluded attributes": "Excluding Attributes",
+        "exclude sensitive attributes": "Excluding Attributes",
+        "usage guidance": "Documentation and transparency",
+        "documentation": "Documentation and transparency"
+      }
+    },
+    "Factor": {
+      "type": "closed",
+      "values": [
+        "Bias-related",
+        "Privacy",
+        "Misclassification",
+        "Security",
+        "Misuse",
+        "Over-reliance",
+        "Data quality",
+        "Contextual",
+        "Hardware",
+        "Software"
+      ],
+      "synonyms": {
+        "misclassification risk": "Misclassification",
+        "misuse in sensitive domains": "Misuse",
+        "unstable or occluded landmarks": "Contextual",
+        "limited emotion scope": "Contextual",
+        "data quality issues": "Data quality"
+      }
+    },
+    "Use_Type": {
+      "type": "open",
+      "seed_values": [
+        "Medical Diagnosis",
+        "Treatment Planning",
+        "Person Detection",
+        "Fairness Evaluation",
+        "Object Detection",
+        "Gender Classification",
+        "Age Classification",
+        "Educational model training",
+        "Usage in sensitive domains",
+        "Emotion Classification",
+        "Transfer Learning"
+      ]
+    },
+    "Domain": {
+      "type": "open",
+      "seed_values": [
+        "Machine Learning",
+        "Object Recognition",
+        "Healthcare",
+        "General",
+        "Emotion Recognition"
+      ]
+    },
+    "User_Type": {
+      "type": "open",
+      "seed_values": [
+        "Doctor",
+        "Researcher",
+        "Developer",
+        "Video Analytics Engineer",
+        "ML Engineer",
+        "Patient",
+        "Student"
+      ]
+    },
+    "Function_Type": {
+      "type": "open",
+      "seed_values": [
+        "Insert Record",
+        "Update Record",
+        "Delete Record",
+        "Set Value",
+        "Execute API",
+        "Change Status",
+        "View Record",
+        "Check Data Consent",
+        "Use AI Model"
+      ],
+      "synonyms": {
+        "view_record": "View Record",
+        "add_record": "Insert Record",
+        "delete_record": "Delete Record",
+        "use_model": "Use AI Model",
+        "data_consent_check": "Check Data Consent"
+      }
+    },
+    "Software_User_Role_Type": {
+      "type": "open",
+      "seed_values": [
+        "Doctor",
+        "Patient"
+      ],
+      "synonyms": {
+        "doctor": "Doctor",
+        "patient": "Patient"
+      }
+    }
+  }
+}

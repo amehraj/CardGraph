@@ -1,0 +1,6 @@
+Analyst 1 -- Internal Software User Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; no external publication).
+
+Role
+Analyst 1 has the analyst role in the Northwind Retail software system.
