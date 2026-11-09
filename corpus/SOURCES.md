@@ -5,7 +5,7 @@ Documentation only; no code reads this file.
 ## Layout
 
 - `raw/`: untouched snapshots of real cards, never loaded directly. To use one, copy it into the layout below.
-- `<type>/<card_id>/<version label>.md|.txt`: what `python -m cardgraph.load_corpus` loads.
+- `<type>/<card_id>.md|.txt`: what `python -m cardgraph.load_corpus` loads (one file per card; the file name is the card id).
   Types: `ai_model`, `data`, `software_component`, `software_user`. A `.md` file is cleaned
   on load (front matter, HTML, code, tables, links, emphasis removed); a `.txt` file is used as written.
 
@@ -33,9 +33,11 @@ versions of the same ten cards, usable later as extraction gold). "Captured" is 
 
 | Path | What |
 |---|---|
-| `ai_model/hf_chronos_2/2026-10-06.md` | copy of `raw/hf_amazon_chronos-2.md` |
-| `data/hf_chronos_datasets/2026-11-07.md` | copy of `raw/hf_autogluon_chronos_datasets.md` (the main training data Chronos-2 names) |
-| `software_component/demand_forecasting_service/v1.txt` | authored card (fictional Northwind Retail) |
-| `software_user/analyst_1/v1.txt` | authored card (fictional Northwind Retail) |
-| `ai_model/mg_gemini_robotics_er_2/2026-10-29.md` | copy of `raw/mg_google_gemini-robotics-er-2.md` (first added through the interface, then put here so a rebuild keeps it) |
-| `ai_model/kaggle_llama_3_2/2026-10-29.md` | copy of `raw/kaggle_metaresearch_llama-3.2.md` (added to try a card with intended use, misuse, bias and risk sections) |
+| `ai_model/hf_chronos_2.md` | copy of `raw/hf_amazon_chronos-2.md` |
+| `data/hf_chronos_datasets.md` | copy of `raw/hf_autogluon_chronos_datasets.md` (the main training data Chronos-2 names) |
+| `software_component/demand_forecasting_service.txt` | authored card (fictional Northwind Retail) |
+| `software_user/analyst_1.txt` | authored card (fictional Northwind Retail) |
+| `ai_model/mg_gemini_robotics_er_2.md` | copy of `raw/mg_google_gemini-robotics-er-2.md` (first added through the interface, then put here so a rebuild keeps it) |
+| `ai_model/kaggle_llama_3_2.md` | copy of `raw/kaggle_metaresearch_llama-3.2.md` (added to try a card with intended use, misuse, bias and risk sections) |
+
+`systems/*.json`: the fictional Northwind Retail systems and their dated links to these cards.

@@ -1,27 +1,36 @@
 """
-Deterministic Cypher for a rule over the versioned graph. The model never writes
-Cypher: a validated rule {analysisNode, applies_to, must, must_not} is translated
-here, in code.
+Deterministic Cypher for a rule, built in code (the model never writes Cypher). Two modes:
 
-A condition's logical path (schema_graph.find_path) is mapped onto the stored graph:
-- an element's claims hang off its Card_Version, so a hop into a claim edge
-  first goes (identity)-[:HAS_VERSION]->(version) and the version must be valid
-  at $asof (valid_from <= asof < valid_to, open end = still valid);
-- structural edges (HAS_DATA, ...) stay between identity nodes;
-- HAS_ACCESS is owned by the component card: (role)-[:HAS_ACCESS]->(version).
-Aliases are shared by edge-path prefix, so two conditions through the same
-dataset must hold on the same dataset; the final attribute node of every
-condition is its own alias, so "has mitigation A and B" needs two edges.
-applies_to / must / must_not are separate EXISTS blocks sharing only the
-analysis element. Values are query parameters, never pasted into the string.
+- "systems": the rule is checked against the cards that software systems use at moment
+  $asof (optionally one system, $system). The analysis element is one system link:
+  (s:Software_System)-[link valid at $asof]->(a:Card). Every hop to another card stays
+  inside the same system s:
+    - a system edge (HAS_DATA, ...) from s: a link of s valid at $asof;
+    - a reference edge (TRAINED_ON, ACCESS_*, ASSIGNED_USER) from a card: the referenced
+      card, only when s links to it at $asof;
+    - HAS_ACCESS (role -> component): a component s links to at $asof.
+- "catalog": every card, no systems and no date; a reference edge reaches the referenced card.
+
+A condition's logical path comes from schema_graph.find_path. Aliases are shared by
+edge-path prefix, so two conditions through the same dataset must hold on the same dataset;
+the final attribute node of every condition is its own alias. applies_to / must /
+must_not are separate EXISTS blocks sharing the analysis element (and system). Values are
+query parameters, never pasted into the string.
 """
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Set, Tuple
 
-from ..graph.schema import ENTITY_ID_PROP, NODE_PROPERTY, STRUCTURAL_RELATIONSHIPS, VERSIONED_LABELS
+from ..graph.schema import CARD_LABELS, NODE_PROPERTY, REFERENCE_RELATIONSHIPS, SYSTEM_EDGE
 from .schema_graph import find_path
 
 _TAGS = (("applies_to", "ap"), ("must", "mu"), ("must_not", "mn"))
+_SYSTEM_RELS = set(SYSTEM_EDGE.values())
+MODES = ("systems", "catalog")
+ANALYSIS_NODES = {"systems": set(CARD_LABELS) | {"Software_System"}, "catalog": set(CARD_LABELS)}
+
+
+class UnsupportedRule(ValueError):
+    """The rule's analysis element cannot be checked in this mode."""
 
 
 def valid_at(alias: str) -> str:
@@ -34,7 +43,7 @@ class Block:
     conds: List[str] = field(default_factory=list)
     params: Dict[str, Any] = field(default_factory=dict)
     edges: List[Tuple[str, str]] = field(default_factory=list)  # (final-edge variable, "REL = value") per condition
-    link_rels: Set[str] = field(default_factory=set)            # claim edges that point at another element
+    link_rels: Set[str] = field(default_factory=set)            # reference edges used (for stale-link warnings)
 
     def match(self) -> str:
         where = f" WHERE {' AND '.join(self.conds)}" if self.conds else ""
@@ -44,19 +53,21 @@ class Block:
         return "EXISTS { " + self.match() + " }"
 
 
-def build_block(analysis_node: str, targets: List[dict], tag: str) -> Block:
+def build_block(analysis_node: str, targets: List[dict], tag: str, mode: str) -> Block:
     b = Block()
-    nodes: Dict[tuple, str] = {(): "a"}
-    versions: Dict[tuple, str] = {(): "av"} if analysis_node in VERSIONED_LABELS else {}
-    seen = set()
+    root = "s" if analysis_node == "Software_System" else "a"
+    nodes: Dict[tuple, str] = {(): root}
+    counter = [0]
 
-    def version_of(prefix: tuple) -> str:
-        if prefix not in versions:
-            alias = f"{tag}v{len(versions)}"
-            b.patterns.append(f"({nodes[prefix]})-[:HAS_VERSION]->({alias}:Card_Version)")
-            b.conds.append(valid_at(alias))
-            versions[prefix] = alias
-        return versions[prefix]
+    def fresh(kind: str) -> str:
+        counter[0] += 1
+        return f"{tag}{kind}{counter[0]}"
+
+    def used_by_system(card: str, label: str) -> None:
+        """In systems mode the card must be linked by the analysed system at $asof."""
+        if mode == "systems":
+            lk = fresh("l")
+            b.conds.append(f"EXISTS {{ MATCH (s)-[{lk}:{SYSTEM_EDGE[label]}]->({card}) WHERE {valid_at(lk)} }}")
 
     for i, target in enumerate(targets):
         path = find_path(analysis_node, target["targetRelationship"], target["targetNode"])
@@ -65,34 +76,31 @@ def build_block(analysis_node: str, targets: List[dict], tag: str) -> Block:
             frm, rel, to = edge
             nxt = prefix + (edge,)
             src = nodes[prefix]
-            last = j == len(path) - 1
-            if last:
+            if j == len(path) - 1:
                 param = f"{tag}{i}"
                 b.params[param] = target["targetValue"]
-                dst = f"{tag}t{i}"
-                dst_pat = f"({dst}:{to} {{{NODE_PROPERTY[to]}: ${param}}})"
                 evar = f"{tag}r{i}"
                 b.edges.append((evar, f"{rel} = {target['targetValue']}"))
-            else:
-                dst = nodes.setdefault(nxt, f"{tag}n{len(nodes)}")
-                dst_pat = f"({dst}:{to})"
-                evar = ""
-            if rel == "HAS_ACCESS":  # role -> the component's version; the component identity hangs off that version
-                cv = f"{tag}v{len(versions)}"
-                versions[nxt] = cv
-                key = (src, rel, dst)
-                if key not in seen:
-                    seen.add(key)
-                    b.patterns += [f"({src})-[:HAS_ACCESS]->({cv}:Card_Version)", f"{dst_pat}-[:HAS_VERSION]->({cv})"]
-                    b.conds.append(valid_at(cv))
-            else:
-                owner = src if rel in STRUCTURAL_RELATIONSHIPS else version_of(prefix)
-                if rel not in STRUCTURAL_RELATIONSHIPS and to in VERSIONED_LABELS:
-                    b.link_rels.add(rel)
-                key = (owner, rel, dst)
-                if last or key not in seen:
-                    seen.add(key)
-                    b.patterns.append(f"({owner})-[{evar}:{rel}]->{dst_pat}")
+                b.patterns.append(f"({src})-[{evar}:{rel}]->({tag}t{i}:{to} {{{NODE_PROPERTY[to]}: ${param}}})")
+                break
+            if nxt in nodes:  # this hop is shared with an earlier condition
+                prefix = nxt
+                continue
+            dst = nodes.setdefault(nxt, fresh("c" if to in CARD_LABELS else "n"))
+            if rel in _SYSTEM_RELS:
+                lk = fresh("l")
+                b.patterns.append(f"({src})-[{lk}:{rel}]->({dst}:{to})")
+                if mode == "systems":
+                    b.conds.append(valid_at(lk))
+            elif rel in REFERENCE_RELATIONSHIPS:
+                b.patterns.append(f"({src})-[:{rel}]->({dst}:{to})")
+                used_by_system(dst, to)
+                b.link_rels.add(rel)
+            elif rel == "HAS_ACCESS":  # role -> a component
+                b.patterns.append(f"({src})-[:HAS_ACCESS]->({dst}:Software_Component)")
+                used_by_system(dst, "Software_Component")
+            else:  # e.g. a user -> its role node
+                b.patterns.append(f"({src})-[:{rel}]->({dst}:{to})")
             prefix = nxt
     return b
 
@@ -100,24 +108,42 @@ def build_block(analysis_node: str, targets: List[dict], tag: str) -> Block:
 @dataclass
 class RuleQueries:
     analysis_node: str
+    mode: str
     violators: str
     applicable: str
     params: Dict[str, Any]
     blocks: Dict[str, Block]
     link_rels: Set[str]
+    root: str
+    root_conds: List[str]
 
 
-def _root(analysis_node: str) -> str:
-    if analysis_node in VERSIONED_LABELS:
-        return f"MATCH (a:{analysis_node})-[:HAS_VERSION]->(av:Card_Version)"
-    return f"MATCH (a:{analysis_node})"
+def _root(analysis_node: str, mode: str, one_system: bool) -> Tuple[str, List[str]]:
+    if analysis_node not in ANALYSIS_NODES[mode]:
+        allowed = ", ".join(sorted(ANALYSIS_NODES[mode]))
+        raise UnsupportedRule(f"a rule about {analysis_node} cannot be checked in {mode} mode (possible: {allowed})")
+    conds = ["s.software_system_id = $system"] if mode == "systems" and one_system else []
+    if mode == "catalog":
+        return f"MATCH (a:{analysis_node})", conds
+    if analysis_node == "Software_System":
+        return "MATCH (s:Software_System)", conds
+    return f"MATCH (s:Software_System)-[al:{SYSTEM_EDGE[analysis_node]}]->(a:{analysis_node})", [valid_at("al")] + conds
 
 
-def build_rule_queries(rule: dict) -> RuleQueries:
+def _columns(analysis_node: str, mode: str) -> str:
+    if analysis_node == "Software_System":
+        return "s.software_system AS element, s.software_system AS system, s.software_system_id AS system_id"
+    system = "s.software_system AS system, s.software_system_id AS system_id" if mode == "systems" else "null AS system, null AS system_id"
+    return f"a.card_id AS element, {system}"
+
+
+def build_rule_queries(rule: dict, mode: str = "systems", one_system: bool = False) -> RuleQueries:
+    if mode not in MODES:
+        raise ValueError(f"unknown mode {mode!r}")
     analysis_node = rule["analysisNode"]
-    blocks = {name: build_block(analysis_node, rule[name], tag) for name, tag in _TAGS if rule.get(name)}
-    versioned = analysis_node in VERSIONED_LABELS
-    where = [valid_at("av")] if versioned else []
+    root, root_conds = _root(analysis_node, mode, one_system)
+    blocks = {name: build_block(analysis_node, rule[name], tag, mode) for name, tag in _TAGS if rule.get(name)}
+    where = list(root_conds)
     if "applies_to" in blocks:
         where.append(blocks["applies_to"].exists())
     obligations = []
@@ -125,27 +151,25 @@ def build_rule_queries(rule: dict) -> RuleQueries:
         obligations.append("NOT " + blocks["must"].exists())
     if "must_not" in blocks:
         obligations.append(blocks["must_not"].exists())
-    id_prop = ENTITY_ID_PROP.get(analysis_node, f"{analysis_node.lower()}_id")
-    version_col = "av.version_id" if versioned else "null"
-    base = _root(analysis_node)
-    violators = (
-        f"{base} WHERE {' AND '.join(where + ['(' + ' OR '.join(obligations) + ')'])} "
-        f"RETURN a.{id_prop} AS element, {version_col} AS version ORDER BY element"
-    )
-    applicable = f"{base}{' WHERE ' + ' AND '.join(where) if where else ''} RETURN count(DISTINCT a) AS n"
+    keys = "s" if analysis_node == "Software_System" else ("s, a" if mode == "systems" else "a")
+    violators = (f"{root} WHERE {' AND '.join(where + ['(' + ' OR '.join(obligations) + ')'])} "
+                 f"RETURN DISTINCT {_columns(analysis_node, mode)} ORDER BY element, system")
+    applicable = f"{root}{' WHERE ' + ' AND '.join(where) if where else ''} WITH DISTINCT {keys} RETURN count(*) AS n"
     params: Dict[str, Any] = {}
     for b in blocks.values():
         params.update(b.params)
-    return RuleQueries(analysis_node, violators, applicable, params, blocks,
-                       set().union(*(b.link_rels for b in blocks.values())) if blocks else set())
+    return RuleQueries(analysis_node, mode, violators, applicable, params, blocks,
+                       set().union(*(b.link_rels for b in blocks.values())) if blocks else set(), root, root_conds)
 
 
 def evidence_query(queries: RuleQueries, block_name: str) -> str:
-    """Quotes behind one violating element's matches of a block (applies_to or
-    must_not): the claim edge into each condition's attribute node. Parameter: $element."""
+    """Quotes behind one violator's matches of a block (applies_to or must_not): the claim edge into
+    each condition's attribute node. Parameters: $cid (the card) and, in systems mode, $sid."""
     block = queries.blocks[block_name]
-    id_prop = ENTITY_ID_PROP[queries.analysis_node]
-    versioned = queries.analysis_node in VERSIONED_LABELS
-    where = f"a.{id_prop} = $element" + (f" AND {valid_at('av')}" if versioned else "")
+    conds = list(queries.root_conds)
+    if queries.analysis_node != "Software_System":
+        conds.append("a.card_id = $cid")
+    if queries.mode == "systems":
+        conds.append("s.software_system_id = $sid")
     cols = ", ".join(f"{var}.quote AS q{i}" for i, (var, _) in enumerate(block.edges))
-    return f"{_root(queries.analysis_node)} WHERE {where} {block.match()} RETURN DISTINCT {cols}"
+    return f"{queries.root} WHERE {' AND '.join(conds)} {block.match()} RETURN DISTINCT {cols}"

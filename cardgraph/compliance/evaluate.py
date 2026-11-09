@@ -1,33 +1,39 @@
 """
-Deterministic compliance check of a rule against the versioned graph, as of a moment.
-No model is involved: cypher.py builds the query from the rule and it runs read-only.
+Deterministic compliance check of a rule. No model is involved: cypher.py builds the
+query from the rule and it runs read-only. Two modes (see cypher.py):
+
+- "systems" at a moment D (optionally one system): what the systems use at D. A violator
+  is one card in one system.
+- "catalog": every card, no systems and no date.
 
 - MET       at least one element is applicable and every applicable element satisfies the rule
 - NOT_MET   at least one applicable element violates it; each violator comes with the
             source quotes of the claims that made it applicable / violating
-- NO_MATCH  no element the rule applies to was valid at that moment, so nothing was checked
+- NO_MATCH  nothing the rule applies to was found (at that moment), so nothing was checked
             (not reported as MET: "all of none" would read like a pass)
-A card version is valid at D when valid_from <= D < valid_to (open end = valid). Cards
-with no version valid at D do not take part; how many started later or already ended
-is reported. A link from a valid version to a card with no version valid at D is
-ignored by the verdict and listed as a warning.
+In systems mode the result also counts cards a system links to but not at D
+(link not started yet / ended), and warns about references a system cannot resolve at D
+(the referenced card is not used by that system then; the reference is ignored).
 """
 import copy
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
 from .. import vocabulary
-from ..graph.schema import NODE_PROPERTY, VERSIONED_LABELS
+from ..graph.schema import CARD_LABELS, NODE_PROPERTY, SYSTEM_EDGE
 from .cypher import RuleQueries, build_rule_queries, evidence_query, valid_at
 from .schema_graph import RULE_BLOCKS
 
 Runner = Callable[..., List[Dict[str, Any]]]
+_SYSTEM_RELS = sorted(SYSTEM_EDGE.values())
 
 
 @dataclass
 class Result:
-    asof: str
+    mode: str
+    asof: Optional[str]
     status: str
+    system_id: Optional[str] = None
     applicable: int = 0
     violators: List[Dict[str, Any]] = field(default_factory=list)
     not_yet_valid: int = 0
@@ -37,29 +43,32 @@ class Result:
 
 
 _ABSENT = """
-MATCH (a:{label})-[:HAS_VERSION]->(v:Card_Version)
-WITH a, min(v.valid_from) AS first,
-     sum(CASE WHEN v.valid_from <= datetime($asof) AND (v.valid_to IS NULL OR v.valid_to > datetime($asof)) THEN 1 ELSE 0 END) AS current
+MATCH (s:Software_System)-[l:{rel}]->(v) {where}
+WITH s, v, min(l.valid_from) AS first,
+     sum(CASE WHEN l.valid_from <= datetime($asof) AND (l.valid_to IS NULL OR l.valid_to > datetime($asof)) THEN 1 ELSE 0 END) AS current
 WHERE current = 0
 RETURN sum(CASE WHEN first > datetime($asof) THEN 1 ELSE 0 END) AS not_yet, sum(CASE WHEN first <= datetime($asof) THEN 1 ELSE 0 END) AS ended
 """
 
-_STALE_LINKS = f"""
-MATCH (v:Card_Version)-[r]->(t)
-WHERE type(r) IN $rels AND {valid_at('v')}
-  AND NOT EXISTS {{ MATCH (t)-[:HAS_VERSION]->(tv:Card_Version) WHERE {valid_at('tv')} }}
-RETURN v.version_id AS source, type(r) AS rel,
-       coalesce(t.data_id, t.ai_model_id, t.software_component_id, t.software_user_id) AS target
-"""
+def _stale_links(one_system: bool) -> str:
+    """References from cards a system uses at $asof to a card that system does not use then."""
+    where = " AND s.software_system_id = $system" if one_system else ""
+    return (
+        "MATCH (s:Software_System)-[l]->(v)-[x]->(t) "
+        f"WHERE type(l) IN $sysrels AND type(x) IN $rels AND {valid_at('l')}{where} "
+        "AND NOT EXISTS { MATCH (t)<-[l2]-(s) "
+        f"WHERE type(l2) IN $sysrels AND {valid_at('l2')} }} "
+        "RETURN DISTINCT v.card_id AS source, type(x) AS rel, t.card_id AS target, s.software_system AS system")
 
 
-def _evidence(run: Runner, queries: RuleQueries, element: str, asof: str) -> List[Dict[str, str]]:
+def _evidence(run: Runner, queries: RuleQueries, violator: Dict[str, Any], params: Dict[str, Any]) -> List[Dict[str, str]]:
     found, seen = [], set()
     for block_name in ("applies_to", "must_not"):
         if block_name not in queries.blocks:
             continue
         block = queries.blocks[block_name]
-        for row in run(evidence_query(queries, block_name), element=element, asof=asof, **queries.params):
+        rows = run(evidence_query(queries, block_name), cid=violator["element"], sid=violator["system_id"], **params)
+        for row in rows:
             for i, (_, description) in enumerate(block.edges):
                 quote = row.get(f"q{i}")
                 if quote and (block_name, description, quote) not in seen:
@@ -89,24 +98,31 @@ def _resolve_values(run: Runner, rule: dict):
     return rule, notes, warnings
 
 
-def evaluate_rule(run: Runner, rule: dict, asof: str) -> Result:
-    """Check a rule against the card versions valid at `asof` (ISO time)."""
+def evaluate_rule(run: Runner, rule: dict, mode: str = "systems", asof: Optional[str] = None,
+                  system_id: Optional[str] = None) -> Result:
+    """Check a rule: in systems mode against what the systems (or one system) use at `asof`;
+    in catalog mode against every card. Raises cypher.UnsupportedRule when the rule's
+    analysis element cannot be checked in that mode."""
+    if mode == "systems" and not asof:
+        raise ValueError("systems mode needs a moment (asof)")
     rule, notes, value_warnings = _resolve_values(run, rule)
-    queries = build_rule_queries(rule)
-    params = {"asof": asof, **queries.params}
-    result = Result(asof, "MET", notes=notes, warnings=value_warnings)
+    queries = build_rule_queries(rule, mode, one_system=bool(system_id))
+    params = {**queries.params, **({"asof": asof} if mode == "systems" else {}), **({"system": system_id} if system_id else {})}
+    result = Result(mode, asof if mode == "systems" else None, "MET", system_id, notes=notes, warnings=value_warnings)
     result.applicable = run(queries.applicable, **params)[0]["n"]
     for v in run(queries.violators, **params):
-        result.violators.append({"element": v["element"], "version": v["version"],
-                                 "evidence": _evidence(run, queries, v["element"], asof)})
+        result.violators.append({**v, "evidence": _evidence(run, queries, v, params)})
     if result.violators:
         result.status = "NOT_MET"
     elif result.applicable == 0:
         result.status = "NO_MATCH"
-    if queries.analysis_node in VERSIONED_LABELS:
-        counts = run(_ABSENT.format(label=queries.analysis_node), asof=asof)[0]
-        result.not_yet_valid, result.ended = counts["not_yet"] or 0, counts["ended"] or 0
-    if queries.link_rels:
-        for link in run(_STALE_LINKS, rels=sorted(queries.link_rels), asof=asof):
-            result.warnings.append(f"{link['source']} -[{link['rel']}]-> {link['target']}: target has no version valid at {asof}; link ignored")
+    if mode == "systems":
+        where = "WHERE s.software_system_id = $system" if system_id else ""
+        if queries.analysis_node in CARD_LABELS:
+            counts = run(_ABSENT.format(rel=SYSTEM_EDGE[queries.analysis_node], where=where), **params)[0]
+            result.not_yet_valid, result.ended = counts["not_yet"] or 0, counts["ended"] or 0
+        if queries.link_rels:
+            for link in run(_stale_links(bool(system_id)), sysrels=_SYSTEM_RELS, rels=sorted(queries.link_rels), **params):
+                result.warnings.append(f"{link['source']} in {link['system']}: {link['rel']} -> {link['target']} is not used by "
+                                       f"that system at {asof}; the reference is ignored")
     return result

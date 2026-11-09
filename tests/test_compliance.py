@@ -1,4 +1,4 @@
-"""Rules: validation, translation guards, deterministic Cypher over versions, the evaluator, the chat backend.
+"""Rules: validation, translation guards, deterministic Cypher over cards and system links, the evaluator, the chat backend.
 No Neo4j and no model: runners and the model call are replaced."""
 import json
 from unittest.mock import MagicMock
@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from cardgraph.compliance import chat, schema_graph, translator
-from cardgraph.compliance.cypher import build_rule_queries, evidence_query
+from cardgraph.compliance.cypher import UnsupportedRule, build_rule_queries, evidence_query
 from cardgraph.compliance.evaluate import Result, evaluate_rule
 from cardgraph.graph.schema import GRAPH_EDGES, NODE_PROPERTY
 
@@ -102,23 +102,54 @@ def test_majority_must_agree(monkeypatch):
 
 # ---- Cypher ----------------------------------------------------------------------
 
-def test_cypher_goes_through_valid_versions_and_parameterises_values():
-    q = build_rule_queries(RULE)
+def test_systems_mode_starts_from_links_valid_at_the_moment_and_stays_in_the_system():
+    q = build_rule_queries(RULE, "systems")
     c = q.violators
-    assert "MATCH (a:AI_Model)-[:HAS_VERSION]->(av:Card_Version)" in c
-    assert "(av)-[:TRAINED_ON]->(apn1:Data)" in c and "(apn1)-[:HAS_VERSION]->(apv1:Card_Version)" in c
-    assert c.count("datetime($asof)") == 4 and "(NOT EXISTS {" in c
+    assert "MATCH (s:Software_System)-[al:HAS_AI_MODEL]->(a:AI_Model)" in c
+    assert "al.valid_from <= datetime($asof)" in c
+    # the dataset counts only when this same system uses it at $asof
+    assert "(a)-[:TRAINED_ON]->(apc1:Data)" in c
+    assert "EXISTS { MATCH (s)-[apl2:HAS_DATA]->(apc1) WHERE apl2.valid_from <= datetime($asof)" in c
+    assert "(NOT EXISTS {" in c and "s.software_system AS system" in c
     assert "Human-in-the-loop" not in c and q.params == {"ap0": "High", "mu0": "Human-in-the-loop controls"}
-    assert q.link_rels == {"TRAINED_ON"}
+    assert q.link_rels == {"TRAINED_ON"} and "$system" not in c
+    assert "s.software_system_id = $system" in build_rule_queries(RULE, "systems", one_system=True).violators
+    assert "WITH DISTINCT s, a RETURN count(*)" in q.applicable
 
 
-def test_cypher_for_role_access_goes_through_the_component_version():
+def test_catalog_mode_has_no_systems_and_no_dates():
+    q = build_rule_queries(RULE, "catalog")
+    c = q.violators
+    assert c.startswith("MATCH (a:AI_Model) WHERE")
+    assert "$asof" not in c and "Software_System" not in c and "null AS system" in c
+    assert "(a)-[:TRAINED_ON]->(apc1:Data)" in c and "HAS_DATA" not in c
+    assert "WITH DISTINCT a RETURN count(*)" in q.applicable
+
+
+def test_role_access_goes_to_a_component_the_system_uses():
     rule = {"analysisNode": "Software_User", "applies_to": [t("Software_User_Role_Type", "SOFTWARE_USER_ROLE_TYPE_OF", "Analyst")],
             "must": [], "must_not": [t("Function_Type", "HAS_FUNCTION", "Delete Record")]}
-    q = build_rule_queries(rule)
+    q = build_rule_queries(rule, "systems")
     mn = q.blocks["must_not"].match()
-    assert "-[:HAS_ACCESS]->(mnv" in mn and "-[:HAS_VERSION]->(mnv" in mn and "(mnv1)-[mnr0:HAS_FUNCTION]" in mn
-    assert "RETURN DISTINCT mnr0.quote AS q0" in evidence_query(q, "must_not")
+    assert "(a)-[:SOFTWARE_USER_ROLE_TYPE_OF]->(mnn1:Software_User_Role_Type)" in mn
+    assert "(mnn1)-[:HAS_ACCESS]->(mnc2:Software_Component)" in mn and "MATCH (s)-[mnl3:HAS_SOFTWARE_COMPONENT]->(mnc2)" in mn
+    assert "(mnc2)-[mnr0:HAS_FUNCTION]" in mn
+    ev = evidence_query(q, "must_not")
+    assert "RETURN DISTINCT mnr0.quote AS q0" in ev and "a.card_id = $cid" in ev and "$sid" in ev
+
+
+def test_a_system_rule_goes_through_its_links():
+    rule = {"analysisNode": "Software_System", "applies_to": [], "must": [HITL], "must_not": []}
+    q = build_rule_queries(rule, "systems")
+    assert q.violators.startswith("MATCH (s:Software_System) WHERE (NOT EXISTS")
+    assert "(s)-[mul2:HAS_AI_MODEL]->(muc1:AI_Model)" in q.violators and "mul2.valid_from <= datetime($asof)" in q.violators
+
+
+def test_unsupported_analysis_elements_are_refused():
+    with pytest.raises(UnsupportedRule, match="cannot be checked in catalog mode"):
+        build_rule_queries({"analysisNode": "Software_System", "applies_to": [], "must": [HITL], "must_not": []}, "catalog")
+    with pytest.raises(UnsupportedRule):
+        build_rule_queries({"analysisNode": "Organization", "applies_to": [], "must": [HITL], "must_not": []}, "systems")
 
 
 # ---- evaluator (fake read-only runner) ---------------------------------------------
@@ -131,14 +162,17 @@ class FakeRunner:
         self.queries.append((cypher, params))
         if cypher.startswith("MATCH (n:") and "RETURN n." in cypher:
             return [{"v": v} for v in self.graph.get(cypher.split("MATCH (n:")[1].split(")")[0], [])]
-        if "count(DISTINCT a)" in cypher:
+        if "RETURN count(*) AS n" in cypher:
             return [{"n": self.applicable}]
         if "AS element" in cypher:
-            return [{"element": e, "version": f"{e}@1"} for e in self.violators]
+            return [{"element": e, "system": "Shop", "system_id": "software_system_shop"}
+                    for e in self.violators]
         if "AS q0" in cypher:
             return [{"q0": "the quote"}]
         if "AS not_yet" in cypher:
             return [{"not_yet": 1, "ended": 0}]
+        if "AS software_system_id" in cypher or "s.software_system AS name" in cypher:
+            return [{"system_id": "software_system_shop", "name": "Shop"}]
         return []
 
 
@@ -146,27 +180,42 @@ GRAPH = {"Severity": ["High"], "Mitigation_Type": ["Human-in-the-loop controls"]
 ASOF = "2026-11-07T23:59:59+00:00"
 
 
-def test_met_and_not_met_with_evidence():
-    met = evaluate_rule(FakeRunner(graph=GRAPH), RULE, ASOF)
+def test_met_and_not_met_with_evidence_per_system():
+    met = evaluate_rule(FakeRunner(graph=GRAPH), RULE, "systems", ASOF)
     assert (met.status, met.applicable, met.not_yet_valid) == ("MET", 2, 1)
-    runner = FakeRunner(["ai_model_x"], GRAPH)
-    bad = evaluate_rule(runner, RULE, ASOF)
-    assert bad.status == "NOT_MET" and bad.violators[0]["evidence"][0]["quote"] == "the quote"
-    assert all(p["asof"] == ASOF for c, p in runner.queries if "$asof" in c)
+    runner = FakeRunner(["hf_chronos_2"], GRAPH)
+    bad = evaluate_rule(runner, RULE, "systems", ASOF, "software_system_shop")
+    v = bad.violators[0]
+    assert bad.status == "NOT_MET" and (v["element"], v["system"]) == ("hf_chronos_2", "Shop")
+    assert v["evidence"][0]["quote"] == "the quote"
+    assert all(p["asof"] == ASOF and p["system"] == "software_system_shop" for c, p in runner.queries if "$system" in c)
+    evidence_call = next(p for c, p in runner.queries if "AS q0" in c)
+    assert (evidence_call["cid"], evidence_call["sid"]) == ("hf_chronos_2", "software_system_shop")
+
+
+def test_catalog_mode_needs_no_date():
+    runner = FakeRunner(["hf_chronos_2"], GRAPH)
+    r = evaluate_rule(runner, RULE, "catalog")
+    assert (r.status, r.asof, r.not_yet_valid) == ("NOT_MET", None, 0)
+    assert not any("$asof" in c for c, _ in runner.queries)
+    with pytest.raises(ValueError, match="needs a moment"):
+        evaluate_rule(runner, RULE, "systems")
 
 
 def test_nothing_applicable_is_no_match_not_met():
     # "all of none" must not read as a pass
-    r = evaluate_rule(FakeRunner(graph=GRAPH, applicable=0), RULE, ASOF)
+    r = evaluate_rule(FakeRunner(graph=GRAPH, applicable=0), RULE, "systems", ASOF)
     assert (r.status, r.applicable, r.violators, r.not_yet_valid) == ("NO_MATCH", 0, [], 1)
-    assert chat.headline(r).startswith("NO MATCH: no card the requirement applies to was valid")
+    assert chat.headline(r).startswith("NO MATCH: no card the requirement applies to was used by a system")
+    c = evaluate_rule(FakeRunner(graph=GRAPH, applicable=0), RULE, "catalog")
+    assert chat.headline(c).startswith("NO MATCH: no card is one")
 
 
 def test_rule_values_are_read_against_the_graph_and_missing_ones_warn():
     rule = {**RULE, "must": [t("Mitigation_Type", "AI_MODEL_RISK_MITIGATION_TYPE", "human-in-the-loop controls")]}
-    r = evaluate_rule(FakeRunner(graph=GRAPH), rule, ASOF)
+    r = evaluate_rule(FakeRunner(graph=GRAPH), rule, "systems", ASOF)
     assert r.notes == ["Mitigation_Type value 'human-in-the-loop controls' read as 'Human-in-the-loop controls'"]
-    r = evaluate_rule(FakeRunner(graph={"Severity": ["High"], "Mitigation_Type": ["Security hardening"]}), RULE, ASOF)
+    r = evaluate_rule(FakeRunner(graph={"Severity": ["High"], "Mitigation_Type": ["Security hardening"]}), RULE, "systems", ASOF)
     assert any("does not exist in the graph" in w for w in r.warnings)
 
 
@@ -203,5 +252,9 @@ def test_a_question_is_translated_with_the_graph_values(monkeypatch):
 
 
 def test_headlines_are_templated():
-    assert chat.headline(Result("d", "MET", applicable=4)) == "MET: all 4 applicable element(s) satisfy the requirement."
-    assert chat.headline(Result("d", "NOT_MET", applicable=4, violators=[{}, {}])) == "NOT MET: 2 of 4 applicable element(s) violate the requirement."
+    assert chat.headline(Result("systems", "d", "MET", applicable=4)) == "MET: all 4 applicable element(s) satisfy the requirement."
+    assert chat.headline(Result("systems", "d", "NOT_MET", applicable=4, violators=[{}, {}])) == "NOT MET: 2 of 4 applicable element(s) violate the requirement."
+
+
+def test_systems_are_listed_for_the_choice():
+    assert chat.systems(FakeRunner()) == [{"system_id": "software_system_shop", "name": "Shop"}]

@@ -1,0 +1,10 @@
+{
+  "system": "Northwind Assistant",
+  "organization": "Northwind Retail",
+  "links": [
+    {"card": "kaggle_llama_3_2",           "valid_from": "2026-05-01", "valid_to": null},
+    {"card": "mg_gemini_robotics_er_2",    "valid_from": "2026-02-01", "valid_to": "2026-09-01"},
+    {"card": "hf_chronos_2",               "valid_from": "2026-04-01", "valid_to": null},
+    {"card": "demand_forecasting_service", "valid_from": "2026-04-01", "valid_to": null}
+  ]
+}

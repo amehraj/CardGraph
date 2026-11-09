@@ -4,10 +4,11 @@ A question is translated into a rule, shown to the user, and evaluated only afte
 they confirm it. The model never writes Cypher and never sees card text; every query
 of the chat runs in a read transaction.
 """
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
 from .. import config
 from ..graph.schema import NODE_PROPERTY
+from .cypher import UnsupportedRule
 from .evaluate import Result, evaluate_rule
 from .translator import RegulatoryTranslationError, translate_rule_consistent
 
@@ -48,18 +49,26 @@ def propose_rule(question: str, values: Dict[str, List[str]], k: int = config.K_
     return translate_rule_consistent(question, values, k)
 
 
-def check_rule(run, rule: dict, asof: str) -> Result:
-    return evaluate_rule(run, rule, asof)
+def systems(run) -> List[Dict[str, str]]:
+    """Every software system (id and name), for the system choice of the check."""
+    return run("MATCH (s:Software_System) RETURN s.software_system_id AS system_id, s.software_system AS name ORDER BY name")
+
+
+def check_rule(run, rule: dict, mode: str = "systems", asof: Optional[str] = None, system_id: Optional[str] = None) -> Result:
+    """Raises UnsupportedRule when the rule's analysis element cannot be checked in that mode."""
+    return evaluate_rule(run, rule, mode, asof, system_id)
 
 
 def headline(r: Result) -> str:
     """Templated answer sentence; nothing is generated, so nothing can be invented."""
     if r.status == "MET":
         return f"MET: all {r.applicable} applicable element(s) satisfy the requirement."
+    if r.status == "NO_MATCH" and r.mode == "catalog":
+        return "NO MATCH: no card is one the requirement applies to, so nothing was checked."
     if r.status == "NO_MATCH":
-        return "NO MATCH: no card the requirement applies to was valid at that moment, so nothing was checked."
+        return "NO MATCH: no card the requirement applies to was used by a system at that moment, so nothing was checked."
     return f"NOT MET: {len(r.violators)} of {r.applicable} applicable element(s) violate the requirement."
 
 
-__all__ = ["RegulatoryTranslationError", "MAX_QUESTION_CHARS", "connect", "make_runner", "known_values",
-           "propose_rule", "check_rule", "headline"]
+__all__ = ["RegulatoryTranslationError", "UnsupportedRule", "MAX_QUESTION_CHARS", "connect", "make_runner", "known_values",
+           "systems", "propose_rule", "check_rule", "headline"]

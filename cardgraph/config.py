@@ -29,8 +29,4 @@ K_RUN_CONSISTENCY = int(os.environ.get("K_RUN_CONSISTENCY") or "3")
 # Rule translation: corrections after the first attempt (the error is shown to the model).
 MAX_REPAIR_RETRIES = int(os.environ.get("MAX_REPAIR_RETRIES") or "2")
 
-# The authored scenario: one organisation owning one software system that every card belongs to.
-SCENARIO_ORGANIZATION = os.environ.get("SCENARIO_ORGANIZATION") or "Northwind Retail"
-SOFTWARE_SYSTEM = os.environ.get("SOFTWARE_SYSTEM") or "Northwind Retail Software System"
-
 CORPUS_DIR = ROOT / "corpus"

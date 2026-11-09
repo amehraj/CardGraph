@@ -3,12 +3,15 @@ The graph model (from the PROFES 2026 metadata-card graph, with ASSIGNED_DOCTOR
 renamed ASSIGNED_USER). One source of truth for the store, the rule validator and
 the Cypher builder.
 
-Logical edges are listed between element types. In the stored graph, an element's
-claims hang off its Card_Version nodes:
-  (element)-[:HAS_VERSION]->(:Card_Version)-[claim edge]->(value node or other element)
-  (role)-[:HAS_ACCESS]->(:Card_Version of a component)
-Structural edges (ownership, system membership) stay between identity nodes and are
-not versioned.
+The stored graph follows these logical edges directly: one node per card (element),
+holding the card's text, name, aliases, C1/C2/C3; validity lives only on the system links:
+  (element {card_id, ...})-[claim edge {quote}]->(value node)
+  (element)-[reference edge {quote}]->(other element)        TRAINED_ON, ACCESS_*, ASSIGNED_USER
+  (role)-[:HAS_ACCESS]->(component)
+  (:Organization)-[:HAS_DEVELOPED_AI_MODEL | OWNS_DATA]->(element)
+  (:Software_System)-[:HAS_AI_MODEL | HAS_DATA | HAS_SOFTWARE_COMPONENT | HAS_SOFTWARE_USER
+                      {link_id, valid_from, valid_to}]->(element)     the only validity
+  (:Organization)-[:HAS_DEVELOPED_SOFTWARE_SYSTEM]->(:Software_System)
 """
 GRAPH_EDGES = [
     ("Organization", "HAS_DEVELOPED_AI_MODEL", "AI_Model"),
@@ -72,19 +75,16 @@ ENTITY_ID_PROP = {
     "Software_System": "software_system_id",
     "Organization": "organization_id",
 }
-# Card types: their claims are versioned (Card_Version nodes).
-VERSIONED_LABELS = {"AI_Model", "Data", "Software_Component", "Software_User"}
-STRUCTURAL_RELATIONSHIPS = {
-    "HAS_DEVELOPED_AI_MODEL", "HAS_DEVELOPED_SOFTWARE_SYSTEM", "OWNS_DATA",
-    "HAS_DATA", "HAS_AI_MODEL", "HAS_SOFTWARE_USER", "HAS_SOFTWARE_COMPONENT",
-}
+# Card types: one node per card.
+CARD_LABELS = ("AI_Model", "Data", "Software_Component", "Software_User")
 
-# Display-name property, system membership edge and owning-organisation edge per card type.
-NAME_PROP = {"AI_Model": "model_name", "Data": "data_name",
-             "Software_Component": "software_component_name", "Software_User": "software_user_name"}
+# System link (dated, the only validity) and owning-organisation edge per card type.
 SYSTEM_EDGE = {"AI_Model": "HAS_AI_MODEL", "Data": "HAS_DATA",
                "Software_Component": "HAS_SOFTWARE_COMPONENT", "Software_User": "HAS_SOFTWARE_USER"}
 ORG_EDGE = {"AI_Model": "HAS_DEVELOPED_AI_MODEL", "Data": "OWNS_DATA"}
+
+# Edges from one card to another card.
+REFERENCE_RELATIONSHIPS = {"TRAINED_ON", "ACCESS_DATA", "ACCESS_AI_MODEL", "ASSIGNED_USER"}
 
 # Extracted risk-profile field -> claim edge suffix (AI_MODEL_<suffix> / DATA_<suffix>) and value node.
 RISK_PROFILE_EDGES = {

@@ -1,8 +1,10 @@
 """In-memory stand-ins for the graph store and the model-backed extractors (no Neo4j, no model)."""
 import copy
+import uuid
 
 from cardgraph import cards
 from cardgraph.extraction.extractor import Claim, ExtractionResult
+from cardgraph.graph.store import StoreError, slug
 from cardgraph.provenance import FieldProvenance, Span
 from cardgraph.text import normalize_text
 from cardgraph.times import parse_dt
@@ -12,59 +14,98 @@ class FakeStore:
     """Keeps what GraphStore would write; reads answer from it."""
 
     def __init__(self, vocab=None):
-        self.cards = {}       # card_id -> {label, element_id, name, aliases}
-        self.version_rows = {}  # element_id -> [version dict], oldest first
-        self.edges = {}       # version_id -> [Edge]
+        self.cards = {}         # card_id -> card dict (label, element_id, name, aliases, content_hash, ...)
+        self.edges = {}         # card_id -> [Edge]
         self.vocab = copy.deepcopy(vocab or {})
         self.writes = []
+        self.systems = {}       # system_id -> {name, organization}
+        self.links = []         # {link_id, system_id, card_id, valid_from, valid_to}
+        self.audit_entries = []
+
+    # cards
+    def ensure_schema(self):
+        pass
 
     def card_index(self):
-        return copy.deepcopy(self.cards)
+        return copy.deepcopy({cid: {k: c[k] for k in ("label", "card_id", "element_id", "name", "aliases", "content_hash")}
+                              for cid, c in self.cards.items()})
 
-    def versions(self, element_id):
-        return copy.deepcopy(self.version_rows.get(element_id, []))
+    def card_text(self, card_id):
+        return self.cards[card_id]["raw_text"] if card_id in self.cards else None
 
     def vocab_values(self):
         return copy.deepcopy(self.vocab)
 
-    def write_version(self, w):
+    def write_card(self, w):
+        if w.card_id in self.cards:
+            raise StoreError(f"a card with id {w.card_id!r} already exists")
         self.writes.append(w)
-        self.cards[w.card_id] = {"label": w.node_label, "card_id": w.card_id, "element_id": w.element_id, "name": w.name, "aliases": w.aliases}
-        rows = self.version_rows.setdefault(w.element_id, [])
-        if w.close_version_id:
-            prev = next(v for v in rows if v["version_id"] == w.close_version_id)
-            if prev["valid_to"] is None or parse_dt(prev["valid_to"]) > parse_dt(w.valid_from):
-                prev["valid_to"] = w.valid_from
-        vid = f"{w.element_id}@{w.version_label}"
-        rows.append({"version_id": vid, "label": w.version_label, "valid_from": w.valid_from, "valid_to": None,
-                     "content_hash": w.content_hash, "source": w.source, **w.props})
-        self.edges[vid] = w.edges
+        self.cards[w.card_id] = {"label": w.node_label, "card_id": w.card_id, "element_id": w.element_id, "name": w.name,
+                                 "aliases": w.aliases, "organization": w.organization, "content_hash": w.content_hash,
+                                 "raw_text": w.raw_text, "added_at": w.added_at, "source": w.source, **w.props}
+        self.edges[w.card_id] = w.edges
         for e in w.edges:
             if not e.to_element:
                 values = self.vocab.setdefault(e.target_label, [])
                 if e.target_key not in values:
                     values.append(e.target_key)
 
-    def ensure_schema(self):
-        pass
-
     def list_cards(self):
-        rows = []
-        for card_id, c in sorted(self.cards.items()):
-            vs = self.version_rows[c["element_id"]]
-            latest = vs[-1]
-            rows.append({"type": c["label"], "card_id": card_id, "element_id": c["element_id"], "name": c["name"],
-                         "versions": len(vs), "version": latest["label"], "version_id": latest["version_id"],
-                         "valid_from": latest["valid_from"], "valid_to": latest["valid_to"], "c1_valid": latest.get("c1_valid"),
-                         "c2_claims": latest.get("c2_claims"), "c2_unsupported": latest.get("c2_unsupported"),
-                         "c3_agreement": latest.get("c3_agreement")})
-        return rows
+        return [{"type": c["label"], "card_id": cid, "element_id": c["element_id"], "name": c["name"], "organization": c["organization"],
+                 "added_at": c["added_at"], "source": c["source"], "c1_valid": c.get("c1_valid"), "c2_claims": c.get("c2_claims"),
+                 "c2_unsupported": c.get("c2_unsupported"), "c3_agreement": c.get("c3_agreement"),
+                 "systems": len({l["system_id"] for l in self.links if l["card_id"] == cid})}
+                for cid, c in sorted(self.cards.items(), key=lambda kv: (kv[1]["label"], kv[0]))]
 
-    def set_valid_to(self, version_id, valid_to):
-        for rows in self.version_rows.values():
-            for v in rows:
-                if v["version_id"] == version_id:
-                    v["valid_to"] = valid_to
+    def delete_card(self, card_id, at):
+        if card_id not in self.cards:
+            raise StoreError(f"no card {card_id!r}")
+        used = sorted({self.systems[l["system_id"]]["name"] for l in self.links if l["card_id"] == card_id})
+        if used:
+            raise StoreError(f"{card_id} is linked by {', '.join(used)}; remove those system links first")
+        del self.cards[card_id]
+        del self.edges[card_id]
+        self.audit_entries.append({"action": "remove card", "card_id": card_id, "system_id": None})
+
+    # systems
+    def list_systems(self):
+        return [{"system_id": sid, **s} for sid, s in sorted(self.systems.items(), key=lambda kv: kv[1]["name"])]
+
+    def create_system(self, name, organization):
+        sid = f"software_system_{slug(name)}"
+        self.systems[sid] = {"name": name, "organization": organization}
+        return sid
+
+    def system_links(self, system_id):
+        rows = [{"link_id": l["link_id"], "type": self.cards[l["card_id"]]["label"], "card_id": l["card_id"],
+                 "valid_from": l["valid_from"], "valid_to": l["valid_to"]} for l in self.links if l["system_id"] == system_id]
+        return sorted(rows, key=lambda r: (parse_dt(r["valid_from"]), r["card_id"]))
+
+    def add_link(self, system_id, node_label, card_id, valid_from, valid_to, at):
+        card = self.cards.get(card_id)
+        if system_id not in self.systems or card is None or card["label"] != node_label:
+            raise StoreError(f"no system {system_id!r} or no card {card_id!r}")
+        link_id = uuid.uuid4().hex
+        self.links.append({"link_id": link_id, "system_id": system_id, "card_id": card_id,
+                           "valid_from": valid_from, "valid_to": valid_to})
+        self.audit_entries.append({"action": "add link", "system_id": system_id, "card_id": card_id, "after": valid_to})
+        return link_id
+
+    def set_link_end(self, link_id, valid_to, at):
+        link = next(l for l in self.links if l["link_id"] == link_id)
+        self.audit_entries.append({"action": "change link end", "system_id": link["system_id"], "card_id": link["card_id"],
+                                   "before": link["valid_to"], "after": valid_to})
+        link["valid_to"] = valid_to
+
+    def remove_link(self, link_id, at):
+        link = next(l for l in self.links if l["link_id"] == link_id)
+        self.links.remove(link)
+        self.audit_entries.append({"action": "remove link", "system_id": link["system_id"], "card_id": link["card_id"]})
+
+    def audit(self, system_id=None):
+        rows = [e for e in self.audit_entries if system_id is None or e.get("system_id") == system_id]
+        return [{"at": "2026-11-08T00:00:00Z", "action": e["action"], "system_id": e.get("system_id"), "card_id": e.get("card_id"),
+                 "before": e.get("before"), "after": e.get("after")} for e in reversed(rows)]
 
 
 EMPTY = {"intended_use": {"use_types": [], "domains": [], "user_types": []},

@@ -2,6 +2,7 @@
 The Streamlit interface driven headlessly with Streamlit's AppTest (no browser, no Neo4j,
 no model: the store, the runner and the model calls are replaced). Skipped without streamlit.
 """
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -25,7 +26,7 @@ def app(monkeypatch):
     fake = FakeStore()
     monkeypatch.setattr(store_module, "GraphStore", lambda: fake)
     stub_models(monkeypatch)
-    runner = FakeRunner(["ai_model_x"], GRAPH)
+    runner = FakeRunner(["hf_chronos_2"], GRAPH)
     monkeypatch.setattr(chat, "connect", lambda: None)
     monkeypatch.setattr(chat, "make_runner", lambda driver: runner)
     monkeypatch.setattr(chat, "propose_rule", lambda q, values, k=3: RULE)
@@ -38,88 +39,150 @@ def _button(at, label):
     return next(b for b in at.button if b.label == label)
 
 
-def _add_card(at, card_id, label, text, card_type="Software user"):
+def _page(at, name):
+    at.sidebar.radio[0].set_value(name).run()
+
+
+def _add_card(at, card_id, text, card_type="Software user"):
     at.selectbox(key="new_type").set_value(card_type)
     at.text_input(key="new_id").input(card_id)
-    at.text_input(key="new_label").input(label)
     at.text_area(key="new_text").input(text)
     _button(at, "Add card").click().run()
 
 
+# ---- cards ----------------------------------------------------------------------
+
 def test_empty_graph_then_add_a_card(app):
     app.run()
     assert not app.exception and "No cards in the graph yet" in app.info[0].value
-    _add_card(app, "analyst_1", "v1", "Analyst 1 has the analyst role.")
-    assert not app.exception
-    assert app.success[0].value == "Added analyst_1 version v1."
+    _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
+    assert not app.exception and app.success[0].value.startswith("Added analyst_1.")
     assert any("C1 schema valid: True" in t.value for t in app.text)
-    assert app.dataframe[0].value["Card"].tolist() == ["analyst_1"]
-    assert app.dataframe[0].value["Status"].tolist() == ["valid"]
+    table = app.dataframe[0].value
+    assert table["Card"].tolist() == ["analyst_1"] and table["Used in systems"].tolist() == [0]
+    assert "Version" not in table.columns and "Valid to" not in table.columns
 
 
 def test_a_refused_card_shows_why(app):
     app.run()
-    _add_card(app, "Bad Id", "v1", "text")
+    _add_card(app, "Bad Id", "text")
     assert "card id" in app.error[0].value and not app.fake.writes
 
 
-def test_new_version_and_validity_controls(app):
+def test_a_duplicate_card_id_is_refused(app):
     app.run()
-    _add_card(app, "analyst_1", "v1", "Analyst 1 has the analyst role.")
-    app.text_input(key="next_label").input("v2")
-    app.text_area(key="next_text").input("Analyst 1 now has the admin role.")
-    _button(app, "Add version").click().run()
-    assert not app.exception and app.success[0].value == "Added analyst_1 version v2."
-    assert app.dataframe[1].value["Version"].tolist() == ["v1", "v2"]
-    assert app.dataframe[1].value["Valid to"].tolist()[0] != ""          # v1 ended when v2 started
-    # regression: the selector once kept a stale copy of the row, so this caption still named v1
-    assert any("latest version (v2): valid" in c.value for c in app.caption)
+    _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
+    _add_card(app, "analyst_1", "Analyst 1 now has the manager role.")
+    assert "already exists" in app.error[0].value and len(app.fake.writes) == 1
+
+
+def test_remove_a_card(app):
+    app.run()
+    _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
+    assert _button(app, "Remove this card").disabled                         # needs the confirmation first
+    app.checkbox(key="confirm_remove").check().run()
+    _button(app, "Remove this card").click().run()
+    assert app.success[0].value == "Removed card analyst_1." and not app.fake.cards
+
+
+# ---- systems ----------------------------------------------------------------------
+
+def test_create_a_system_link_end_reopen_and_history(app):
+    app.run()
+    _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
+    _page(app, "Systems")
+    app.text_input(key="new_system").input("Northwind Forecasting")
+    app.text_input(key="new_system_org").input("Northwind Retail")
+    _button(app, "Create system").click().run()
+    assert not app.exception and app.success[0].value == "Created system Northwind Forecasting."
+
+    app.date_input(key="link_from").set_value(date(2026, 3, 1))
+    _button(app, "Add link").click().run()
+    assert app.success[0].value == "Linked analyst_1."
+    links = app.dataframe[0].value
+    assert links["Card"].tolist() == ["analyst_1"] and links["Status"].tolist() == ["in use"]
+    _button(app, "Add link").click().run()                                    # same card, overlapping period
+    assert "periods must not overlap" in app.error[0].value
 
     _button(app, "End now").click().run()
-    assert "software_user_analyst_1@v2 ends at" in app.success[0].value
-    assert app.dataframe[0].value["Status"].tolist() == ["ended"]
-    _button(app, "Clear the end date").click().run()
-    assert "has no end date" in app.success[0].value and app.dataframe[0].value["Status"].tolist() == ["valid"]
+    assert app.success[0].value.startswith("The link now ends at") and app.dataframe[0].value["Status"].tolist() == ["ended"]
+    _button(app, "Clear the end (still in use)").click().run()
+    assert app.dataframe[0].value["Status"].tolist() == ["in use"]
+    history = app.dataframe[1].value
+    assert history["Change"].tolist() == ["change link end", "change link end", "add link"]
 
 
-def test_compliance_question_needs_confirmation_before_evaluation(app):
+def test_a_linked_card_cannot_be_removed(app):
     app.run()
-    app.sidebar.radio[0].set_value("Compliance check").run()
+    _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
+    sid = app.fake.create_system("Shop", "Northwind Retail")
+    app.fake.add_link(sid, "Software_User", "analyst_1", "2026-01-01T00:00:00+00:00", None, "now")
+    app.run()
+    app.checkbox(key="confirm_remove").check().run()
+    _button(app, "Remove this card").click().run()
+    assert "remove those system links first" in app.error[0].value
+
+
+# ---- compliance check ---------------------------------------------------------------
+
+def _ask(app):
     app.chat_input[0].set_value("Does every AI model have oversight?").run()
+
+
+def test_question_needs_confirmation_and_violators_show_their_system(app):
+    app.run()
+    _page(app, "Compliance check")
+    _ask(app)
     assert not app.exception and "for every AI_Model" in app.code[0].value
     assert not app.error and [b.label for b in app.button] == ["Evaluate this rule", "Discard"]
     app.button[0].click().run()
     assert "NOT MET: 1 of 2" in app.error[0].value and not app.button
-    assert any("Source quotes for ai_model_x" in e.label for e in app.expander)
+    assert app.dataframe[0].value.to_dict("records") == [{"card": "hf_chronos_2", "system": "Shop"}]
+    assert any("Source quotes for hf_chronos_2 in Shop" in e.label for e in app.expander)
 
 
-def test_a_picked_day_is_used_as_the_moment_of_the_check(app):
+def test_one_system_and_a_picked_day(app):
     app.run()
-    app.sidebar.radio[0].set_value("Compliance check").run()
-    app.sidebar.checkbox[0].uncheck().run()
-    app.chat_input[0].set_value("Does every AI model have oversight?").run()
+    _page(app, "Compliance check")
+    app.sidebar.selectbox(key="check_system").set_value("software_system_shop")
+    app.sidebar.checkbox(key="use_now").uncheck().run()
+    _ask(app)
     app.button[0].click().run()
-    asofs = [p["asof"] for _, p in app.runner.queries if "asof" in p]
-    assert asofs and all(a.endswith("T23:59:59+00:00") for a in asofs)
+    used = [p for c, p in app.runner.queries if "$asof" in c]
+    assert used and all(p["asof"].endswith("T23:59:59+00:00") and p.get("system") == "software_system_shop" for p in used)
+
+
+def test_catalog_mode_has_no_date_or_system(app):
+    app.run()
+    _page(app, "Compliance check")
+    app.sidebar.radio(key="check_mode").set_value("Every card (catalog)").run()
+    assert not app.sidebar.checkbox                                         # no time choice
+    _ask(app)
+    app.button[0].click().run()
+    assert any(c.value == "every card (catalog)" for c in app.caption)
+    assert not any("$asof" in c for c, _ in app.runner.queries)
 
 
 def test_nothing_applicable_is_shown_as_no_match(app):
-    app.runner.applicable = 0
-    app.runner.violators = []
+    app.runner.applicable, app.runner.violators = 0, []
     app.run()
-    app.sidebar.radio[0].set_value("Compliance check").run()
-    app.chat_input[0].set_value("Does every AI model have oversight?").run()
+    _page(app, "Compliance check")
+    _ask(app)
     app.button[0].click().run()
-    assert not app.success and not app.error
-    assert app.info[0].value.startswith("NO MATCH")
+    assert not app.success and not app.error and app.info[0].value.startswith("NO MATCH")
 
 
-def test_a_refused_translation_is_explained(app, monkeypatch):
+def test_refused_translation_and_unsupported_rule_are_explained(app, monkeypatch):
     def refuse(q, values, k=3):
         raise chat.RegulatoryTranslationError("translations disagree (1/3 runs agree)")
     monkeypatch.setattr(chat, "propose_rule", refuse)
     app.run()
-    app.sidebar.radio[0].set_value("Compliance check").run()
-    app.chat_input[0].set_value("something vague").run()
+    _page(app, "Compliance check")
+    _ask(app)
     assert not app.exception and not app.button
     assert any("could not turn that into a rule I trust" in t.value for t in app.text)
+
+    monkeypatch.setattr(chat, "propose_rule", lambda q, values, k=3: {**RULE, "analysisNode": "Organization"})
+    _ask(app)
+    app.button[0].click().run()
+    assert any("I cannot check that rule here" in t.value for t in app.text)
