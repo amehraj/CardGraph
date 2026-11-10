@@ -2,7 +2,7 @@
 from cardgraph.consistency import arbiter
 from cardgraph.consistency.metrics import card_metrics
 from cardgraph.consistency.validator import check
-from cardgraph.extraction.extractor import Claim, ExtractionResult
+from cardgraph.extraction.extractor import Claim, ExtractionResult, UnsupportedItem
 from cardgraph.provenance import FieldProvenance, Span
 
 
@@ -18,9 +18,9 @@ def test_reference_values_are_valid():
     assert report.valid and report.new_terms == []
 
 
-def test_closed_value_outside_reference_is_invalid_until_it_is_in_the_graph():
-    first = check(values("Very Low"), "AI_Model", {})
-    assert not first.valid and first.new_terms == [("risk.severity", "Very Low")]
+def test_a_new_value_is_valid_and_reported_until_it_is_in_the_graph():
+    first = check(values("Very Low", ["Red teaming"]), "AI_Model", {})
+    assert first.valid and first.new_terms == [("risk.severity", "Very Low"), ("risk.mitigation_types", "Red teaming")]
     later = check(values("Very Low"), "AI_Model", {"Severity": ["Very Low"]})
     assert later.valid and later.new_terms == []
 
@@ -52,6 +52,22 @@ def test_majority_vote_and_flagging():
     assert [c.quote for c in result.claims] == ["q1"]
 
 
+def test_c2_numbers_follow_the_vote_and_count_drops_of_every_run():
+    first = _result("Low", [Claim("risk.severity", "Low", "low", 0, 3)])
+    first.provenance = {"risk": FieldProvenance("risk", "DOCUMENTED", [Span("d", 0, 3, "low")])}
+    first.unsupported_items = [UnsupportedItem("bias.bias_types", "Gender", "x")]
+    second = _result("High", [Claim("risk.severity", "High", "high", 4, 8)])
+    second.unsupported_items = [UnsupportedItem("bias.bias_types", "Gender", "y"), UnsupportedItem("risk.factors", "Heat", "z")]
+    runs = iter([first, second, _result("High", [Claim("risk.severity", "High", "high", 4, 8)])])
+    result, _ = arbiter.run_k_consistency("text", "AI_Model", "d", 3, extract_fn=lambda *a: next(runs))
+    assert [s.quote for s in result.provenance["risk"].spans] == ["high"]
+    assert result.provenance["bias"].status == "NOT_DOCUMENTED"
+    assert sorted((u.field_path, u.claimed_value) for u in result.unsupported_items) == [("bias.bias_types", "Gender"),
+                                                                                        ("risk.factors", "Heat")]
+    m = card_metrics(result, check(result.values, "AI_Model", {}), None)
+    assert (m["c2_claims"], m["c2_unsupported"]) == (1, 2)
+
+
 def test_disagreement_below_threshold_is_flagged():
     runs = iter([_result("High"), _result("Low"), _result("Critical")])
     _, report = arbiter.run_k_consistency("text", "AI_Model", "d", 3, extract_fn=lambda *a: next(runs))
@@ -65,3 +81,45 @@ def test_card_metrics():
     m = card_metrics(r, check(values("High"), "AI_Model", {}), None)
     assert (m["c1_valid"], m["c2_claims"], m["c2_unsupported"], m["c2_unsupported_rate"], m["c2_documented_fields"]) == (True, 1, 1, 0.5, 0.5)
     assert m["c3_agreement"] is None and m["c1_new_terms"] == []
+
+
+def _component(functions, accesses):
+    """accesses: [(reference, element_type, start)]"""
+    spans = [Span("d", s, s + len(ref), ref) for ref, _t, s in accesses]
+    return ExtractionResult(
+        "Software_Component", "d", "run", "m", "v1",
+        {"functions": list(functions), "access_roles": [],
+         "accesses": [{"reference": ref, "element_type": t} for ref, t, _s in accesses]},
+        {"functions": FieldProvenance("functions", "DOCUMENTED", [Span("d", 0, 1, f) for f in functions]),
+         "access_roles": FieldProvenance("access_roles", "NOT_DOCUMENTED"),
+         "accesses": FieldProvenance("accesses", "DOCUMENTED" if spans else "NOT_DOCUMENTED", spans)},
+        claims=[Claim("functions", f, f, 0, 1) for f in functions])
+
+
+def test_component_cards_are_voted_with_accesses_and_their_spans_kept_together():
+    runs = iter([_component(["Use AI Model"], [("Chronos-2", "AI_Model", 5)]),
+                 _component(["Use AI Model", "View Record"], [("the Chronos datasets", "Data", 9), ("Chronos-2", "AI_Model", 30)]),
+                 _component(["View Record", "Use AI Model"], [("Chronos-2", "AI_Model", 30), ("the Chronos datasets", "Data", 9)])])
+    result, report = arbiter.run_k_consistency("text", "Software_Component", "d", 3, extract_fn=lambda *a: next(runs))
+    assert report.field_agreement == {"functions": 2 / 3, "access_roles": 1.0, "accesses": 2 / 3}
+    assert result.values["functions"] == ["Use AI Model", "View Record"]
+    accesses = result.values["accesses"]
+    assert [a["reference"] for a in accesses] == ["the Chronos datasets", "Chronos-2"]
+    assert [s.quote for s in result.provenance["accesses"].spans] == ["the Chronos datasets", "Chronos-2"]
+    assert [c.value for c in result.claims] == ["Use AI Model", "View Record"]
+
+
+def _user(assigned, start=0):
+    span = [Span("d", start, start + len(assigned), assigned)] if assigned else []
+    return ExtractionResult("Software_User", "d", "run", "m", "v1", {"roles": ["analyst"], "assigned_user": assigned},
+                            {"roles": FieldProvenance("roles", "DOCUMENTED", [Span("d", 0, 7, "analyst")]),
+                             "assigned_user": FieldProvenance("assigned_user", "DOCUMENTED" if span else "NOT_DOCUMENTED", span)},
+                            claims=[Claim("roles", "analyst", "analyst", 0, 7)])
+
+
+def test_user_cards_are_voted_on_roles_and_assigned_user():
+    runs = iter([_user(None), _user("Analyst 2", 20), _user("Analyst 2", 20)])
+    result, report = arbiter.run_k_consistency("text", "Software_User", "d", 3, extract_fn=lambda *a: next(runs))
+    assert result.values["assigned_user"] == "Analyst 2" and report.field_agreement["assigned_user"] == 2 / 3
+    assert result.provenance["assigned_user"].spans[0].quote == "Analyst 2"
+    assert report.exact_agreement_rate == 0.5

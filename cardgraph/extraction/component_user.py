@@ -10,14 +10,14 @@ from .. import config, vocabulary
 from ..provenance import DOCUMENTED, NOT_DOCUMENTED, FieldProvenance, resolve_span
 from ..text import normalize_text
 from . import prompts
-from .extractor import (MAX_ITEMS_PER_FIELD, ExtractionCallFailed, ExtractionResult, UnsupportedItem, as_item,
+from .extractor import (MAX_ITEMS_PER_FIELD, ExtractionCallFailed, ExtractionResult, UnsupportedItem, as_item, as_text,
                         claims_from, resolve_items)
 from .llm_client import extract_structured
 
 
 def _offered(vocab: str, graph_values: Dict[str, List[str]]) -> List[str]:
-    """Reference + graph values offered to the model as choices."""
-    return sorted(set(vocabulary.reference_values(vocab)) | set(graph_values.get(vocab, [])))
+    """Reference, learned and graph values offered to the model as choices."""
+    return sorted(set(vocabulary.reference_values(vocab)) | set(vocabulary.learned_values(vocab)) | set(graph_values.get(vocab, [])))
 
 
 def _call(prompt: str, schema: dict, what: str) -> dict:
@@ -48,13 +48,13 @@ def extract_component_from_text(raw_text: str, doc_id: str, graph_values: Dict[s
     accesses, access_spans = [], []
     for raw_access in raw_accesses:
         item = as_item(raw_access)
-        quote = item.get("quote", "")
+        quote, reference = as_text(item.get("quote")), as_text(item.get("reference")).strip()
         span = resolve_span(doc.text, quote)
-        if span is None or not item.get("reference", "").strip():
-            unsupported.append(UnsupportedItem("accesses", item.get("reference", ""), quote))
+        if span is None or not reference:
+            unsupported.append(UnsupportedItem("accesses", reference, quote))
             continue
         span.source_doc_id = doc.doc_id
-        accesses.append({"reference": item["reference"].strip(), "element_type": item.get("element_type", "")})
+        accesses.append({"reference": reference, "element_type": as_text(item.get("element_type"))})
         access_spans.append(span)
 
     provenance = {
@@ -78,7 +78,7 @@ def extract_user_from_text(raw_text: str, doc_id: str, graph_values: Dict[str, L
     # DOCUMENTED needs both a value and a quote that occurs in the card; the local model
     # has returned one without the other, which must not count as a documented fact.
     item = as_item(raw.get("assigned_user", {}))
-    quote, value = item.get("quote", ""), (item.get("value") or "").strip() or None
+    quote, value = as_text(item.get("quote")), as_text(item.get("value")).strip() or None
     span = resolve_span(doc.text, quote) if quote else None
     if value and span is None:
         unsupported.append(UnsupportedItem("assigned_user", value, quote))

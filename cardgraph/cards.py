@@ -8,15 +8,16 @@ validity of its own; when and where it is used is said by the system links (syst
 Adding a card (type, card id, text):
   1. the card id must be new (unique across all card types); a duplicate is refused
      before any model call
-  2. the model extracts the card's name and organisation, then its claims; every claim
-     needs a quote found in the text (C2); AI model and data cards are extracted k
-     times with a majority vote (C3)
-  3. values are matched: reference values, then values already in the graph, else new
-     (vocabulary.match_known)
+  2. the model extracts the card's name and organisation, then its claims; every value
+     (name and organisation included) needs a quote found in the text (C2); the claims
+     are extracted k times with a majority vote (C3)
+  3. values are matched: reference values, then learned values, then values already in
+     the graph, else new (vocabulary.match_known)
   4. C1: schema check with closed vocabularies = reference + graph values
   5. references to other cards (TRAINED_ON, ACCESS_*, ASSIGNED_USER) are resolved by name;
      a name that matches no card is reported, never guessed
-  6. one transaction writes the card with all its edges
+  6. one transaction writes the card with all its edges; then every value that is neither a
+     reference nor a learned value is added to the learned file
 """
 import re
 from dataclasses import dataclass, field
@@ -86,30 +87,39 @@ def match_graph_values(result: ExtractionResult, graph_values: Dict[str, List[st
 
 # ---- step 5: references to other cards ---------------------------------------
 
+def distinctive(alias: str) -> bool:
+    """Can this alias identify a card inside longer text? Not a plain single word such as
+    'datasets' or 'chronos' (a model once gave a dataset card the core name 'datasets', which
+    linked every model card mentioning datasets); two or more words, or one word with a digit
+    or other non-letter ('chronos-2'), can."""
+    words = alias.split()
+    return len(words) > 1 or (len(words) == 1 and not words[0].isalpha())
+
+
 def resolve_reference(reference: str, node_label: str, index: Dict[str, Dict[str, Any]], exclude: str = "") -> Optional[Dict[str, Any]]:
-    """The card of this type that `reference` names: an exact alias first, then an alias
-    contained in the reference or the other way round. None if no card matches."""
+    """The card of this type that `reference` names: an exact alias first, then a distinctive
+    alias contained in the reference or the other way round. None if no card matches."""
     ref = reference.strip().lower()
     candidates = [(card_id, c) for card_id, c in sorted(index.items()) if c["label"] == node_label and card_id != exclude]
     for card_id, c in candidates:
         if ref in [a.lower() for a in c["aliases"]] or ref == card_id:
             return c
     for _card_id, c in candidates:
-        if any(a and (a.lower() in ref or ref in a.lower()) for a in c["aliases"]):
+        if any(distinctive(a) and (a.lower() in ref or ref in a.lower()) for a in c["aliases"]):
             return c
     return None
 
 
 def training_data(text: str, index: Dict[str, Dict[str, Any]]) -> Tuple[Optional[Dict[str, Any]], Optional[Tuple[int, int]], List[str]]:
     """(data card, (start, end) of its name in the text, matching element ids): the one data card
-    whose name (alias longer than 3 characters) occurs in an AI model card's text."""
+    whose name (a distinctive alias) occurs in an AI model card's text."""
     lowered = text.lower()
     hits: Dict[str, Tuple[Dict[str, Any], Tuple[int, int]]] = {}
     for c in index.values():
         if c["label"] != "Data":
             continue
         for alias in c["aliases"]:
-            at = lowered.find(alias.lower()) if len(alias) > 3 else -1
+            at = lowered.find(alias.lower()) if distinctive(alias) else -1
             if at != -1 and c["element_id"] not in hits:
                 hits[c["element_id"]] = (c, (at, at + len(alias)))
     if len(hits) == 1:
@@ -180,11 +190,13 @@ def build_edges(result: ExtractionResult, index: Dict[str, Dict[str, Any]], card
 def _extract(node_label: str, text: str, doc_id: str, graph_values: Dict[str, List[str]], k: int
              ) -> Tuple[ExtractionResult, Optional[AgreementReport]]:
     if node_label in EDGE_PREFIX:
-        if k > 1:
-            return run_k_consistency(text, node_label, doc_id, k)
-        return extract_card_from_text(text, node_label, doc_id), None
-    extract = extract_component_from_text if node_label == "Software_Component" else extract_user_from_text
-    return extract(text, doc_id, graph_values), None
+        extract = extract_card_from_text
+    else:
+        authored = extract_component_from_text if node_label == "Software_Component" else extract_user_from_text
+        extract = lambda t, _label, d: authored(t, d, graph_values)  # noqa: E731
+    if k > 1:
+        return run_k_consistency(text, node_label, doc_id, k, extract_fn=extract)
+    return extract(text, node_label, doc_id), None
 
 
 def add_card(store: GraphStore, node_label: str, card_id: str, text: str, source: str = "interface",
@@ -202,18 +214,20 @@ def add_card(store: GraphStore, node_label: str, card_id: str, text: str, source
         raise CardError(f"a card with id {card_id!r} already exists ({TYPE_TITLES[index[card_id]['label']]}); nothing was added")
 
     k = config.K_RUN_CONSISTENCY if k is None else k
+    vocabulary.reload_learned()
     doc = normalize_text(text, card_id)
     graph_values = store.vocab_values()
     log(f"{card_id}: extracting name and organisation")
     try:
-        identity = extract_identity(doc.text)
-        log(f"{card_id}: extracting claims" + (f" ({k} runs)" if node_label in EDGE_PREFIX and k > 1 else ""))
+        identity, identity_unsupported = extract_identity(doc.text)
+        log(f"{card_id}: extracting claims" + (f" ({k} runs)" if k > 1 else ""))
         result, agreement = _extract(node_label, doc.text, doc.doc_id, graph_values, k)
     except ExtractionCallFailed as exc:
         raise CardError(f"extraction failed, nothing was written: {exc}") from exc
     except Exception as exc:  # backend unreachable, timeout, ...
         raise CardError(f"the model call failed, nothing was written: {exc}") from exc
 
+    result.unsupported_items += identity_unsupported
     match_graph_values(result, graph_values)
     metrics = card_metrics(result, check(result.values, node_label, graph_values), agreement)
     run_props = {"extraction_run_id": result.extraction_run_id, "model_snapshot": result.model_snapshot,
@@ -222,6 +236,7 @@ def add_card(store: GraphStore, node_label: str, card_id: str, text: str, source
     organization = identity["organization_name"] or None
     if node_label in ("AI_Model", "Data") and not organization:
         warnings.append("the card states no organisation; no owner/developer link")
+    warnings += [f"section failed, nothing was extracted for it ({failure})" for failure in result.failed_sections]
     name = identity["element_name"] or card_id.replace("_", " ")
     aliases = sorted({card_id.replace("_", " "), name.lower(), identity["core_name"].lower()} - {""})
     element_id = element_id_for(card_id, node_label)
@@ -232,6 +247,10 @@ def add_card(store: GraphStore, node_label: str, card_id: str, text: str, source
             props={**metrics, **{k_: v for k_, v in run_props.items() if k_ != "source_doc_id"}}, edges=edges))
     except StoreError as exc:  # e.g. the same id added meanwhile
         raise CardError(f"{exc}; nothing was added") from exc
+    learned: Dict[str, List[str]] = {}
+    for _path, vocab, value in vocabulary.vocab_items(result.values, node_label):
+        learned.setdefault(vocab, []).append(value)
+    vocabulary.add_learned(learned)
     return AddResult(card_id, node_label, element_id, result.values, metrics, warnings)
 
 

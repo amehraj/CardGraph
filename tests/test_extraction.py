@@ -64,7 +64,7 @@ def test_a_failed_section_is_recorded_and_left_empty(monkeypatch):
                 "severity": {"value": "", "quote": ""}, "factors": []}
     monkeypatch.setattr(extractor, "extract_structured", fake)
     r = extractor.extract_card_from_text(CARD, "Data", "d@1")
-    assert r.failed_sections == ["misuse"] and r.values["misuse"] == {"use_types": [], "domains": [], "user_types": []}
+    assert r.failed_sections == ["misuse: no tool call"] and r.values["misuse"] == {"use_types": [], "domains": [], "user_types": []}
 
 
 COMPONENT = ("Function\nThis component's function is to use ai model.\nAccess\nIt is accessible to users with the analyst role.\n"
@@ -103,5 +103,66 @@ def test_assigned_user_needs_both_value_and_quote(monkeypatch, answer, expected,
 
 def test_identity_tolerates_missing_fields(monkeypatch):
     monkeypatch.setattr(extractor, "extract_structured",
-                        lambda *a, **k: {"element_name": {"value": " Chronos-2 ", "quote": "x"}, "organization_name": "Amazon"})
-    assert extractor.extract_identity("text") == {"element_name": "Chronos-2", "core_name": "", "organization_name": ""}
+                        lambda *a, **k: {"element_name": {"value": " Chronos-2 ", "quote": "Chronos-2"}, "organization_name": "Amazon"})
+    assert extractor.extract_identity("Chronos-2 card") == ({"element_name": "Chronos-2", "core_name": "", "organization_name": ""}, [])
+
+
+def test_identity_value_without_a_quote_in_the_text_is_dropped(monkeypatch):
+    monkeypatch.setattr(extractor, "extract_structured", lambda *a, **k: {
+        "element_name": {"value": "Chronos-2", "quote": "Chronos-2"},
+        "core_name": {"value": "Chronos", "quote": ""},
+        "organization_name": {"value": "Amazon", "quote": "Developed by Amazon"}})
+    identity, unsupported = extractor.extract_identity("Chronos-2 is a forecasting model.")
+    assert identity == {"element_name": "Chronos-2", "core_name": "", "organization_name": ""}
+    assert [(u.field_path, u.claimed_value) for u in unsupported] == [("identity.core_name", "Chronos"),
+                                                                       ("identity.organization_name", "Amazon")]
+
+
+def test_prompts_ask_for_one_concept_per_list_item():
+    from cardgraph.extraction import prompts
+    assert "each item names exactly one concept" in prompts.SYSTEM_PROMPT
+    assert "'X testing' and 'Y testing'" in prompts.SYSTEM_PROMPT
+    item = prompts.section_tool_schema("intended_use")["properties"]["use_types"]["items"]["properties"]["value"]
+    assert "one concept" in item["description"]
+
+
+def test_a_list_value_becomes_one_item_per_string_and_other_types_count_as_empty(monkeypatch):
+    text = "Llama 3.2 is intended for commercial and research use. Risk is moderate."
+
+    def answer(system, prompt, schema, **kwargs):
+        if "severity" in schema["properties"]:
+            return {"severity": {"value": ["Moderate"], "quote": "Risk is moderate."}, "factors": [], "mitigation_types": []}
+        if "use_types" in schema["properties"] and "INTENDED" in prompt:
+            return {"use_types": [{"value": ["commercial use", "research use", 7], "quote": "commercial and research use"},
+                                  {"value": 3, "quote": "commercial and research use"}], "domains": [], "user_types": []}
+        return {}
+    monkeypatch.setattr(extractor, "extract_structured", answer)
+    r = extractor.extract_card_from_text(text, "AI_Model", "d")
+    assert r.values["intended_use"]["use_types"] == ["commercial use", "research use"]
+    assert [c.quote for c in r.claims] == ["commercial and research use"] * 2
+    assert r.values["risk"]["severity"] is None and r.failed_sections == []
+    assert [u.claimed_value for u in r.unsupported_items] == ["", ""]
+
+
+def test_use_domain_and_user_fields_are_defined():
+    from cardgraph.extraction import prompts
+    for section in ("intended_use", "misuse"):
+        props = prompts.section_tool_schema(section)["properties"]
+        assert "not a licence condition" in props["use_types"]["description"]
+        assert "sector or subject area" in props["domains"]["description"]
+        assert "not machines" in props["user_types"]["description"]
+
+
+def test_the_element_name_is_asked_without_a_card_type_descriptor():
+    from cardgraph.extraction import prompts
+    desc = prompts.identity_tool_schema()["properties"]["element_name"]["properties"]["value"]["description"]
+    assert "without a card-type descriptor" in desc and "verbatim, exactly as headed" not in desc
+
+
+def test_the_local_client_retries_rate_limits_more_than_the_sdk_default(monkeypatch):
+    from cardgraph.extraction import local_client
+    seen = {}
+    monkeypatch.setattr(local_client, "_client", None)
+    monkeypatch.setattr(local_client, "OpenAI", lambda **kw: seen.update(kw) or object())
+    local_client._get_client()
+    assert seen["max_retries"] == 6

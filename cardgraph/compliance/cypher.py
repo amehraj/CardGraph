@@ -111,6 +111,7 @@ class RuleQueries:
     mode: str
     violators: str
     applicable: str
+    satisfying: str  # applicable elements that meet the rule (listed, with quotes, so a MET is explained)
     params: Dict[str, Any]
     blocks: Dict[str, Block]
     link_rels: Set[str]
@@ -155,15 +156,17 @@ def build_rule_queries(rule: dict, mode: str = "systems", one_system: bool = Fal
     violators = (f"{root} WHERE {' AND '.join(where + ['(' + ' OR '.join(obligations) + ')'])} "
                  f"RETURN DISTINCT {_columns(analysis_node, mode)} ORDER BY element, system")
     applicable = f"{root}{' WHERE ' + ' AND '.join(where) if where else ''} WITH DISTINCT {keys} RETURN count(*) AS n"
+    satisfying = (f"{root} WHERE {' AND '.join(where + ['NOT (' + ' OR '.join(obligations) + ')'])} "
+                  f"RETURN DISTINCT {_columns(analysis_node, mode)}, true AS satisfies ORDER BY element, system")
     params: Dict[str, Any] = {}
     for b in blocks.values():
         params.update(b.params)
-    return RuleQueries(analysis_node, mode, violators, applicable, params, blocks,
+    return RuleQueries(analysis_node, mode, violators, applicable, satisfying, params, blocks,
                        set().union(*(b.link_rels for b in blocks.values())) if blocks else set(), root, root_conds)
 
 
 def evidence_query(queries: RuleQueries, block_name: str) -> str:
-    """Quotes behind one violator's matches of a block (applies_to or must_not): the claim edge into
+    """Quotes behind one element's matches of a block (applies_to, must or must_not): the claim edge into
     each condition's attribute node. Parameters: $cid (the card) and, in systems mode, $sid."""
     block = queries.blocks[block_name]
     conds = list(queries.root_conds)

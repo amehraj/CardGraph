@@ -5,6 +5,7 @@ import pytest
 
 from cardgraph import cards, systems
 from cardgraph.cards import CardError, add_card, delete_card
+from cardgraph.extraction.extractor import UnsupportedItem
 
 from .fakes import EMPTY, FakeStore, quoted, stub_models
 
@@ -40,6 +41,66 @@ def test_a_card_is_one_static_node_with_its_name_and_organisation(store, monkeyp
     assert edges[("AI_MODEL_INTENDED_USE_TYPE", "Time series forecasting")] == "zero-shot forecasting"
     assert edges[("AI_MODEL_RISK_SEVERITY", "High")] == "assessed as high"          # reference spelling
     assert any("no data card" in x for x in r.warnings)
+
+
+def test_identity_values_without_a_quote_are_not_written_and_count_as_unsupported(store, monkeypatch):
+    stub_models(monkeypatch, card=model_claims())
+    dropped = [UnsupportedItem("identity.organization_name", "Amazon", "Developed by Amazon")]
+    monkeypatch.setattr(cards, "extract_identity", lambda t: ({"element_name": "Chronos-2", "core_name": "", "organization_name": ""}, dropped))
+    r = add_card(store, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T1, k=1)
+    assert store.writes[0].organization is None and r.metrics["c2_unsupported"] == 1
+    assert any("no organisation" in x for x in r.warnings)
+
+
+def test_a_written_card_adds_its_new_values_to_the_learned_file(store, monkeypatch):
+    from cardgraph import vocabulary
+    stub_models(monkeypatch, card=model_claims(use="Zero-shot forecasting"))
+    r = add_card(store, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T1, k=1)
+    assert ("intended_use.use_types", "Zero-shot forecasting") in [tuple(t.split(": ", 1)) for t in r.metrics["c1_new_terms"]]
+    assert vocabulary.learned_values("Use_Type") == ["Zero-shot forecasting"]
+    assert vocabulary.learned_values("Severity") == []                       # 'High' is a reference value
+    store2 = type(store)()                                                    # an empty graph: still known from the file
+    r2 = add_card(store2, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T2, k=1)
+    assert r2.metrics["c1_new_terms"] == []
+
+
+def test_a_refused_or_failed_card_adds_nothing_to_the_learned_file(store, monkeypatch):
+    from cardgraph import vocabulary
+    from cardgraph.graph.store import StoreError
+    stub_models(monkeypatch, card=model_claims(use="Zero-shot forecasting"))
+    monkeypatch.setattr(store, "write_card", lambda w: (_ for _ in ()).throw(StoreError("a card with id 'x' already exists")))
+    with pytest.raises(CardError):
+        add_card(store, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T1, k=1)
+    assert not vocabulary.LEARNED_PATH.exists()
+
+
+def test_a_failed_section_is_reported_as_a_warning(store, monkeypatch):
+    def card(text, label, doc_id):
+        return copy.deepcopy(EMPTY), []
+    stub_models(monkeypatch, card=card)
+    real = cards.extract_card_from_text
+
+    def failing(text, label, doc_id):
+        r = real(text, label, doc_id)
+        r.failed_sections = ["risk: Error code: 429 - rate limit"]
+        return r
+    monkeypatch.setattr(cards, "extract_card_from_text", failing)
+    r = add_card(store, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T1, k=1)
+    assert "section failed, nothing was extracted for it (risk: Error code: 429 - rate limit)" in r.warnings
+    assert r.metrics["failed_sections"] == ["risk: Error code: 429 - rate limit"]
+
+
+def test_a_plain_single_word_alias_never_links_cards():
+    index = {"hf_chronos_datasets": {"label": "Data", "card_id": "hf_chronos_datasets", "element_id": "data_hf_chronos_datasets",
+                                     "aliases": ["chronos datasets", "datasets", "hf chronos datasets"]},
+             "hf_chronos_2": {"label": "AI_Model", "card_id": "hf_chronos_2", "element_id": "ai_model_hf_chronos_2",
+                              "aliases": ["chronos-2", "hf chronos 2"]}}
+    assert cards.training_data("Llama 3.2 was pretrained on public datasets.", index)[0] is None
+    assert cards.training_data("Chronos-2 was trained on the Chronos datasets.", index)[0]["card_id"] == "hf_chronos_datasets"
+    assert cards.resolve_reference("our internal datasets", "Data", index) is None
+    assert cards.resolve_reference("the Chronos-2 model", "AI_Model", index)["card_id"] == "hf_chronos_2"
+    assert [a for a in ["datasets", "chronos", "chronos-2", "llama 3.2", "gemini robotics er 2"] if cards.distinctive(a)] == \
+        ["chronos-2", "llama 3.2", "gemini robotics er 2"]
 
 
 @pytest.mark.parametrize("label, card_id, text, message", [
@@ -91,6 +152,19 @@ def test_reference_to_a_data_card(store, monkeypatch):
     add_card(store, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T2, k=1)
     trained = [e for e in store.writes[1].edges if e.rel == "TRAINED_ON"]
     assert [(e.target_key, e.to_element, e.props["quote"]) for e in trained] == [("data_hf_chronos_datasets", True, "Chronos datasets")]
+
+
+def test_component_and_user_cards_are_extracted_k_times(store, monkeypatch):
+    from cardgraph.consistency import arbiter
+    calls = []
+
+    def component(_):
+        calls.append(1)
+        return {"functions": [], "access_roles": [], "accesses": []}, []
+    stub_models(monkeypatch, component=component)
+    monkeypatch.setattr(cards, "run_k_consistency", arbiter.run_k_consistency)
+    r = add_card(store, "Software_Component", "svc", "A component.", now=T1, k=3)
+    assert len(calls) == 3 and (r.metrics["c3_k"], r.metrics["c3_agreement"]) == (3, 1.0)
 
 
 def test_component_and_user_references(store, monkeypatch):

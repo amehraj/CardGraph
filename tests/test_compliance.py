@@ -155,8 +155,9 @@ def test_unsupported_analysis_elements_are_refused():
 # ---- evaluator (fake read-only runner) ---------------------------------------------
 
 class FakeRunner:
-    def __init__(self, violators=(), graph=None, applicable=2):
+    def __init__(self, violators=(), graph=None, applicable=2, satisfying=()):
         self.violators, self.graph, self.queries, self.applicable = list(violators), graph or {}, [], applicable
+        self.satisfying = list(satisfying)
 
     def __call__(self, cypher, **params):
         self.queries.append((cypher, params))
@@ -164,6 +165,9 @@ class FakeRunner:
             return [{"v": v} for v in self.graph.get(cypher.split("MATCH (n:")[1].split(")")[0], [])]
         if "RETURN count(*) AS n" in cypher:
             return [{"n": self.applicable}]
+        if "AS satisfies" in cypher:
+            return [{"element": e, "system": "Shop", "system_id": "software_system_shop", "satisfies": True}
+                    for e in self.satisfying]
         if "AS element" in cypher:
             return [{"element": e, "system": "Shop", "system_id": "software_system_shop"}
                     for e in self.violators]
@@ -258,3 +262,13 @@ def test_headlines_are_templated():
 
 def test_systems_are_listed_for_the_choice():
     assert chat.systems(FakeRunner()) == [{"system_id": "software_system_shop", "name": "Shop"}]
+
+
+def test_a_met_rule_lists_the_elements_that_meet_it_with_their_quotes():
+    runner = FakeRunner(graph=GRAPH, applicable=1, satisfying=["kaggle_llama_3_2"])
+    r = evaluate_rule(runner, RULE, "systems", ASOF)
+    assert r.status == "MET" and [s["element"] for s in r.satisfying] == ["kaggle_llama_3_2"]
+    assert r.satisfying[0]["system"] == "Shop" and r.satisfying[0]["evidence"][0]["quote"] == "the quote"
+    q = build_rule_queries(RULE, "catalog")
+    assert "AS satisfies" in q.satisfying and "WHERE" in q.satisfying and "NOT (" in q.satisfying
+    assert any(p.get("cid") == "kaggle_llama_3_2" for c, p in runner.queries if "AS q0" in c)

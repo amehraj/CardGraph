@@ -94,9 +94,37 @@ def test_vocab_items_and_map_values_cover_lists_and_severity():
     assert values["risk"]["severity"] == "HIGH"
 
 
-def test_closed_vocabulary_enum_is_reference_plus_graph_values():
-    schema = v.load_card_schema("AI_Model", {"Severity": ["Very Low"]})
-    enum = schema["properties"]["risk"]["properties"]["severity"]["anyOf"][0]["enum"]
-    assert "High" in enum and "Very Low" in enum
-    open_field = schema["properties"]["intended_use"]["properties"]["use_types"]["items"]
-    assert open_field == {"type": "string"}
+def test_every_vocabulary_is_open():
+    schema = v.load_card_schema("AI_Model")
+    assert schema["properties"]["risk"]["properties"]["severity"] == {"type": ["string", "null"]}
+    assert schema["properties"]["risk"]["properties"]["factors"]["items"] == {"type": "string"}
+    assert schema["properties"]["intended_use"]["properties"]["use_types"]["items"] == {"type": "string"}
+
+
+def test_project_vocabulary_has_one_entry_per_value_label():
+    import json
+    from cardgraph.graph.schema import NODE_PROPERTY
+    doc = json.loads((v._DIR / "vocabularies.json").read_text(encoding="utf-8"))
+    assert set(doc["vocabularies"]) == set(NODE_PROPERTY)
+    assert all(isinstance(entry["values"], list) for entry in doc["vocabularies"].values())
+
+
+def test_learned_values_come_after_reference_values_and_before_graph_values(monkeypatch):
+    monkeypatch.setattr(v, "LEARNED", {"Mitigation_Type": ["Llama Guard safeguard"], "Severity": ["Hi"]})
+    assert v.match_reference("Mitigation_Type", "llama guard safeguard") == ("Llama Guard safeguard", True)   # learned, exact
+    assert v.match_reference("Mitigation_Type", "the Llama Guard safeguard") == ("Llama Guard safeguard", True)  # learned, similar
+    assert v.match_reference("Severity", "high") == ("High", True)                                           # reference wins
+    assert v.match_known("Mitigation_Type", "Llama Guard safeguard", ["Llama Guard safeguard (graph)"]) == "Llama Guard safeguard"
+
+
+def test_add_learned_adds_only_values_in_neither_file_and_keeps_other_additions():
+    import json
+    added = v.add_learned({"Mitigation_Type": ["Red teaming", "red teaming", "Monitoring and logging"], "Domain": ["time series"]})
+    assert added == {"Mitigation_Type": ["Red teaming"], "Domain": ["time series"]}     # reference value and duplicate skipped
+    doc = json.loads(v.LEARNED_PATH.read_text())
+    doc["vocabularies"]["Domain"]["values"].append("robotics")                         # another process adds a value
+    v.LEARNED_PATH.write_text(json.dumps(doc))
+    assert v.add_learned({"Domain": ["time series", "Finance"]}) == {"Domain": ["Finance"]}
+    stored = json.loads(v.LEARNED_PATH.read_text())["vocabularies"]
+    assert stored["Domain"]["values"] == ["Finance", "robotics", "time series"] and set(stored) == set(v.VOCABULARIES)
+    assert v.learned_values("Domain") == ["Finance", "robotics", "time series"]
