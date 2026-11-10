@@ -9,7 +9,13 @@ SYSTEM_PROMPT = (
     "quote (a contiguous substring) copied character-for-character from the source text "
     "that supports it. Never infer, guess, or normalise a value that is not directly "
     "stated. If the source text does not support any value for a field, return an empty "
-    "list for that field rather than inventing one."
+    "list for that field rather than inventing one.\n"
+    + "In a list field, each item names exactly one concept. When the text lists several "
+    "concepts (separated by commas, 'and', 'or' or 'and/or'), return one item per concept and "
+    "repeat a shared word in each. For example (an illustration only, not from this card): "
+    "'X and Y testing' gives two items, 'X testing' and 'Y testing'; 'A, B, and C' gives three "
+    "items, 'A', 'B' and 'C'. Each of these items may use the same quote. Do not split a single "
+    "established term that contains 'and', such as 'Monitoring and logging'."
 )
 
 _SECTION_INSTRUCTIONS = {
@@ -44,7 +50,7 @@ def _list_field_schema(description: str) -> dict:
             "required": ["value", "quote"],
             "additionalProperties": False,
             "properties": {
-                "value": {"type": "string", "description": "the extracted term, in your own concise words"},
+                "value": {"type": "string", "description": "one concept, in your own concise words (a list of concepts is several items)"},
                 "quote": {"type": "string", "description": "exact verbatim substring copied from the source text that supports 'value'"},
             },
         },
@@ -56,7 +62,10 @@ def _value_quote(description: str) -> dict:
         "type": "object",
         "required": ["value", "quote"],
         "additionalProperties": False,
-        "properties": {"value": {"type": "string", "description": description}, "quote": {"type": "string"}},
+        "properties": {
+            "value": {"type": "string", "description": description},
+            "quote": {"type": "string", "description": "exact verbatim substring copied from the source text that supports 'value'"},
+        },
     }
 
 
@@ -67,7 +76,15 @@ SECTIONS = ["intended_use", "misuse", "bias", "risk"]
 
 def section_tool_schema(section: str) -> dict:
     if section in ("intended_use", "misuse"):
-        fields = {"use_types": "use cases", "domains": "usage domains", "user_types": "user types"}
+        # Defined, because without definitions a model put licence terms ("commercial use") in
+        # domains and machines ("robots") in user types.
+        fields = {
+            "use_types": "what it is used for: a task or purpose (e.g. 'image classification'); not a sector or "
+                         "subject area, not a kind of user, not a licence condition",
+            "domains": "the sector or subject area it is applied in (e.g. 'healthcare', 'finance'); not a task, not a "
+                       "kind of user, not a licence condition such as commercial or research use",
+            "user_types": "kinds of people or roles who use it (e.g. 'clinicians'); not machines or systems",
+        }
     elif section == "bias":
         fields = {"bias_types": "bias types", "mitigation_types": "bias-mitigation types"}
     elif section == "risk":
@@ -169,7 +186,11 @@ def identity_tool_schema() -> dict:
         "required": ["element_name", "core_name", "organization_name"],
         "additionalProperties": False,
         "properties": {
-            "element_name": field("the name this document itself gives the element it documents (model/dataset/component/user name), verbatim, exactly as headed"),
+            "element_name": field(
+                "the name of the element this document documents (model/dataset/component/user), as written in the "
+                "document, without a card-type descriptor such as '-- Model Card' or '-- Internal Software User Card' "
+                "and without a repository path or id in brackets"
+            ),
             "core_name": field(
                 "the same element's bare descriptive name with any organization/publisher prefix and any "
                 "trailing descriptor (e.g. '-- Internal Software Component Card') removed -- just the name "

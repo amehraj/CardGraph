@@ -121,7 +121,7 @@ def quoted(text, field_path, value, quote):
 
 def stub_models(monkeypatch, identity=None, card=None, component=None, user=None):
     """Replace every model call. card(text, label, doc_id) -> (values, claims)."""
-    monkeypatch.setattr(cards, "extract_identity", lambda text: {"element_name": "", "core_name": "", "organization_name": "", **(identity or {})})
+    monkeypatch.setattr(cards, "extract_identity", lambda text: ({"element_name": "", "core_name": "", "organization_name": "", **(identity or {})}, []))
 
     def fake_card(text, label, doc_id):
         values, claims = card(text, label, doc_id) if card else (copy.deepcopy(EMPTY), [])
@@ -129,8 +129,8 @@ def stub_models(monkeypatch, identity=None, card=None, component=None, user=None
         return ExtractionResult(label, doc_id, "run-1", "test-model", "v1", values,
                                 {s: FieldProvenance(s, "DOCUMENTED" if values[s] else "NOT_DOCUMENTED") for s in values}, normalized_doc=doc, claims=claims)
 
-    def fake_k(text, label, doc_id, k):
-        return fake_card(text, label, doc_id), None
+    def fake_k(text, label, doc_id, k, extract_fn):
+        return extract_fn(text, label, doc_id), None
 
     monkeypatch.setattr(cards, "extract_card_from_text", fake_card)
     monkeypatch.setattr(cards, "run_k_consistency", fake_k)

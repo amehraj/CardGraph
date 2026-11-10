@@ -1,0 +1,83 @@
+{
+  "description": "Values learned from cards: every value of a card written to the graph that was neither a reference value (vocabularies.json) nor already learned. Written by the application; values are only added, never removed. Matched after the reference values.",
+  "vocabularies": {
+    "Severity": {
+      "values": []
+    },
+    "Bias_Type": {
+      "values": [
+        "biased responses"
+      ]
+    },
+    "Mitigation_Type": {
+      "values": [
+        "combining human-generated data from vendors with synthetic data",
+        "deploying system safeguards",
+        "Direct Preference Optimization (DPO)",
+        "evaluating systems composed of Llama models and Purple Llama safeguards to filter input prompt and output response",
+        "large language model (LLM)-based classifiers for prompt and response selection",
+        "modifying safety data responses to follow tone guidelines",
+        "Purple Llama safeguards to filter input prompts and output responses",
+        "refining model refusals and tone with borderline and adversarial prompts",
+        "Rejection Sampling (RS)",
+        "safety fine-tuning",
+        "safety in mind",
+        "supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF)"
+      ]
+    },
+    "Factor": {
+      "values": [
+        "CBRNE (Chemical, Biological, Radiological, Nuclear, and Explosive Weapons)",
+        "Child Safety",
+        "Cyber Attacks",
+        "Generative AI models can make mistakes",
+        "physical robots can cause damage"
+      ]
+    },
+    "Use_Type": {
+      "values": [
+        "agentic applications",
+        "assistant-like chat",
+        "batch inference",
+        "chat with humans",
+        "evaluation of Chronos forecasting models",
+        "knowledge retrieval",
+        "mobile AI powered writing assistance",
+        "multi-step-ahead quantile forecasting",
+        "natural language generation",
+        "plan multi-step tasks",
+        "query and prompt rewriting",
+        "real-time inference",
+        "serverless inference",
+        "summarization",
+        "training of Chronos forecasting models",
+        "understand the physical world",
+        "use in languages beyond explicitly referenced supported languages",
+        "use prohibited by the Acceptable Use Policy and Llama 3.2 Community License",
+        "violating applicable laws or regulations",
+        "zero-shot forecasting"
+      ]
+    },
+    "Domain": {
+      "values": [
+        "commercial and research",
+        "robotics",
+        "time series forecasting",
+        "violations of applicable laws or regulations"
+      ]
+    },
+    "User_Type": {
+      "values": [
+        "adversarial users"
+      ]
+    },
+    "Function_Type": {
+      "values": []
+    },
+    "Software_User_Role_Type": {
+      "values": [
+        "analyst"
+      ]
+    }
+  }
+}

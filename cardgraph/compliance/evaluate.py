@@ -17,7 +17,7 @@ In systems mode the result also counts cards a system links to but not at D
 """
 import copy
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from .. import vocabulary
 from ..graph.schema import CARD_LABELS, NODE_PROPERTY, SYSTEM_EDGE
@@ -36,6 +36,7 @@ class Result:
     system_id: Optional[str] = None
     applicable: int = 0
     violators: List[Dict[str, Any]] = field(default_factory=list)
+    satisfying: List[Dict[str, Any]] = field(default_factory=list)  # applicable elements that meet the rule, with quotes
     not_yet_valid: int = 0
     ended: int = 0
     warnings: List[str] = field(default_factory=list)
@@ -61,13 +62,16 @@ def _stale_links(one_system: bool) -> str:
         "RETURN DISTINCT v.card_id AS source, type(x) AS rel, t.card_id AS target, s.software_system AS system")
 
 
-def _evidence(run: Runner, queries: RuleQueries, violator: Dict[str, Any], params: Dict[str, Any]) -> List[Dict[str, str]]:
+def _evidence(run: Runner, queries: RuleQueries, element: Dict[str, Any], params: Dict[str, Any],
+              block_names: Tuple[str, ...]) -> List[Dict[str, str]]:
+    """Quotes behind an element's matches of the given blocks: for a violator what made it applicable
+    and what it must not have; for an element that meets the rule what made it applicable and what it has."""
     found, seen = [], set()
-    for block_name in ("applies_to", "must_not"):
+    for block_name in block_names:
         if block_name not in queries.blocks:
             continue
         block = queries.blocks[block_name]
-        rows = run(evidence_query(queries, block_name), cid=violator["element"], sid=violator["system_id"], **params)
+        rows = run(evidence_query(queries, block_name), cid=element["element"], sid=element["system_id"], **params)
         for row in rows:
             for i, (_, description) in enumerate(block.edges):
                 quote = row.get(f"q{i}")
@@ -111,7 +115,10 @@ def evaluate_rule(run: Runner, rule: dict, mode: str = "systems", asof: Optional
     result = Result(mode, asof if mode == "systems" else None, "MET", system_id, notes=notes, warnings=value_warnings)
     result.applicable = run(queries.applicable, **params)[0]["n"]
     for v in run(queries.violators, **params):
-        result.violators.append({**v, "evidence": _evidence(run, queries, v, params)})
+        result.violators.append({**v, "evidence": _evidence(run, queries, v, params, ("applies_to", "must_not"))})
+    for e in run(queries.satisfying, **params):
+        e = {k: e[k] for k in ("element", "system", "system_id")}
+        result.satisfying.append({**e, "evidence": _evidence(run, queries, e, params, ("applies_to", "must"))})
     if result.violators:
         result.status = "NOT_MET"
     elif result.applicable == 0:

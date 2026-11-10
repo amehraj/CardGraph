@@ -267,16 +267,22 @@ def render_result(r, system_name=None) -> None:
     {"MET": st.success, "NOT_MET": st.error, "NO_MATCH": st.info}[r.status](chat.headline(r))
     st.caption("every card (catalog)" if r.mode == "catalog"
                else f"as of {r.asof}, {system_name or 'all systems'}")
-    if r.violators:
+    for heading, rows, absent in (("Violate the requirement", r.violators,
+                                    "No quote: the element fails because a required condition is absent."),
+                                   ("Meet the requirement", r.satisfying,
+                                    "No quote: the element meets it because a forbidden condition is absent.")):
+        if not rows:
+            continue
+        st.markdown(f"**{heading}**")
         st.dataframe([{"card": v["element"], **({"system": v["system"]} if r.mode == "systems" else {})}
-                      for v in r.violators], hide_index=True)
-        for v in r.violators:
+                      for v in rows], hide_index=True)
+        for v in rows:
             title = v["element"] + (f" in {v['system']}" if v.get("system") else "")
             with st.expander(f"Source quotes for {title}"):
                 for e in v["evidence"] or []:
                     st.text(f"{e['block']}: {e['condition']}\n\"{e['quote']}\"")
                 if not v["evidence"]:
-                    st.text("No quote: the element fails because a required condition is absent.")
+                    st.text(absent)
     if r.not_yet_valid or r.ended:
         st.caption(f"Linked but not in use at this moment: {r.not_yet_valid} not started yet, {r.ended} ended.")
     for note in r.notes:

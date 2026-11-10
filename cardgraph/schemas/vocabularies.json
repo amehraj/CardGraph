@@ -1,9 +1,8 @@
 {
-  "template_version": "v1",
-  "description": "Reference values (the starting vocabulary) per graph value-node label, from the PROFES 2026 graph model. An extracted value is matched first against these values and synonyms, then against values already in the graph; otherwise it becomes a new node. 'closed' vocabularies count a value outside reference + graph values as a C1 violation (the value is still kept); 'open' vocabularies accept new values.",
+  "template_version": "v2",
+  "description": "Reference values (the starting vocabulary) per graph value-node label, from the PROFES 2026 graph model. An extracted value is matched first against these values and synonyms, then against values already in the graph; otherwise it becomes a new node. Every vocabulary is open: a new value is accepted and reported as a new term (v2, 2026-11-10; in v1 Severity, Bias_Type, Mitigation_Type and Factor were closed and a new value made C1 invalid).",
   "vocabularies": {
     "Severity": {
-      "type": "closed",
       "values": [
         "Low",
         "Moderate",
@@ -26,7 +25,6 @@
       }
     },
     "Bias_Type": {
-      "type": "closed",
       "values": [
         "Selection/Sampling",
         "Historical",
@@ -54,7 +52,6 @@
       }
     },
     "Mitigation_Type": {
-      "type": "closed",
       "values": [
         "Privacy protection",
         "Security hardening",
@@ -76,7 +73,6 @@
       }
     },
     "Factor": {
-      "type": "closed",
       "values": [
         "Bias-related",
         "Privacy",
@@ -98,8 +94,7 @@
       }
     },
     "Use_Type": {
-      "type": "open",
-      "seed_values": [
+      "values": [
         "Medical Diagnosis",
         "Treatment Planning",
         "Person Detection",
@@ -114,8 +109,7 @@
       ]
     },
     "Domain": {
-      "type": "open",
-      "seed_values": [
+      "values": [
         "Machine Learning",
         "Object Recognition",
         "Healthcare",
@@ -124,8 +118,7 @@
       ]
     },
     "User_Type": {
-      "type": "open",
-      "seed_values": [
+      "values": [
         "Doctor",
         "Researcher",
         "Developer",
@@ -136,8 +129,7 @@
       ]
     },
     "Function_Type": {
-      "type": "open",
-      "seed_values": [
+      "values": [
         "Insert Record",
         "Update Record",
         "Delete Record",
@@ -157,8 +149,7 @@
       }
     },
     "Software_User_Role_Type": {
-      "type": "open",
-      "seed_values": [
+      "values": [
         "Doctor",
         "Patient"
       ],

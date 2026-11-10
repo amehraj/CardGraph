@@ -61,7 +61,7 @@ class ExtractionResult:
     values: Dict[str, Any]
     provenance: Dict[str, FieldProvenance]
     unsupported_items: List[UnsupportedItem] = field(default_factory=list)
-    failed_sections: List[str] = field(default_factory=list)
+    failed_sections: List[str] = field(default_factory=list)  # "<section>: <reason>" per section whose call failed
     normalized_doc: NormalizedDocument = None
     claims: List[Claim] = field(default_factory=list)
 
@@ -78,6 +78,11 @@ def as_item(raw: Any) -> Dict[str, Any]:
     return raw if isinstance(raw, dict) else {}
 
 
+def as_text(value: Any) -> str:
+    """A field that should be a string: anything else (a list, a number, null) counts as empty."""
+    return value if isinstance(value, str) else ""
+
+
 def resolve_items(doc: NormalizedDocument, field_path: str, vocab: str, raw_items: List[Any],
                   unsupported: List[UnsupportedItem]) -> Tuple[List[str], List[Span]]:
     """Keep the items whose quote occurs in the card; match their values to the reference values."""
@@ -85,17 +90,29 @@ def resolve_items(doc: NormalizedDocument, field_path: str, vocab: str, raw_item
         raise ExtractionCallFailed(f"{field_path}: model returned {len(raw_items)} items (> {MAX_ITEMS_PER_FIELD})")
     values: List[str] = []
     spans: List[Span] = []
-    for raw_item in raw_items:
-        item = as_item(raw_item)
-        quote = item.get("quote", "")
+    for item in _split_items(raw_items):
+        quote = as_text(item.get("quote"))
         span = resolve_span(doc.text, quote)
-        if span is None:
-            unsupported.append(UnsupportedItem(field_path, item.get("value", ""), quote))
+        if span is None or not item["value"].strip():
+            unsupported.append(UnsupportedItem(field_path, item["value"], quote))
             continue
         span.source_doc_id = doc.doc_id
-        values.append(vocabulary.match_reference(vocab, item.get("value", ""))[0])
+        values.append(vocabulary.match_reference(vocab, item["value"])[0])
         spans.append(span)
     return values, spans
+
+
+def _split_items(raw_items: List[Any]) -> List[Dict[str, Any]]:
+    """{value, quote} items with a string value. Asked for one concept per item, a model has
+    returned several in one item as a list of strings; each becomes its own item with the
+    same quote. Any other non-string value counts as empty (dropped as unsupported)."""
+    items = []
+    for raw_item in raw_items:
+        item = as_item(raw_item)
+        value = item.get("value", "")
+        parts = [v for v in value if isinstance(v, str)] if isinstance(value, list) else [value if isinstance(value, str) else ""]
+        items += [{**item, "value": v} for v in parts]
+    return items
 
 
 def _extract_section(doc: NormalizedDocument, node_label: str, section: str,
@@ -111,7 +128,8 @@ def _extract_section(doc: NormalizedDocument, node_label: str, section: str,
     claims: List[Claim] = []
     if section == "risk":
         severity = as_item(raw.get("severity", {}))
-        quote = severity.get("quote", "")
+        severity = {"value": as_text(severity.get("value")), "quote": as_text(severity.get("quote"))}
+        quote = severity["quote"]
         span = resolve_span(doc.text, quote) if quote else None
         values["severity"] = None
         if span is not None and severity.get("value", "").strip():
@@ -144,8 +162,8 @@ def extract_card_from_text(raw_text: str, node_label: str, doc_id: str) -> Extra
     for section in prompts.SECTIONS:
         try:
             section_values, spans, section_claims = _extract_section(doc, node_label, section, unsupported)
-        except ExtractionCallFailed:
-            failed.append(section)
+        except ExtractionCallFailed as exc:
+            failed.append(str(exc)[:300])  # "<section>: <reason>", so the cause is visible on the card
             values[section] = {k: (list(v) if isinstance(v, list) else v) for k, v in _EMPTY_VALUES[section].items()}
             provenance[section] = FieldProvenance(section, NOT_DOCUMENTED, [])
             continue
@@ -156,7 +174,17 @@ def extract_card_from_text(raw_text: str, node_label: str, doc_id: str) -> Extra
                             values, provenance, unsupported, failed, doc, claims)
 
 
-def extract_identity(text: str) -> Dict[str, str]:
-    """The card's own name, its bare core name, and its organisation ("" when not stated)."""
-    result = extract_structured("", prompts.build_identity_prompt(text), prompts.identity_tool_schema(), tool_name="emit_identity")
-    return {key: (as_item(result.get(key)).get("value") or "").strip() for key in ("element_name", "core_name", "organization_name")}
+def extract_identity(text: str) -> Tuple[Dict[str, str], List[UnsupportedItem]]:
+    """The card's own name, its bare core name, and its organisation ("" when not stated),
+    and the values dropped because their quote does not occur in the text (C2, as for claims)."""
+    result = extract_structured(prompts.SYSTEM_PROMPT, prompts.build_identity_prompt(text), prompts.identity_tool_schema(), tool_name="emit_identity")
+    identity: Dict[str, str] = {}
+    unsupported: List[UnsupportedItem] = []
+    for key in ("element_name", "core_name", "organization_name"):
+        item = as_item(result.get(key))
+        value, quote = as_text(item.get("value")).strip(), as_text(item.get("quote"))
+        if value and resolve_span(text, quote) is None:
+            unsupported.append(UnsupportedItem(f"identity.{key}", value, quote))
+            value = ""
+        identity[key] = value
+    return identity, unsupported

@@ -17,12 +17,15 @@ from openai import OpenAI
 from .. import config
 
 _client: Optional[OpenAI] = None
+MAX_RETRIES = 6
 
 
 def _get_client() -> OpenAI:
     global _client
     if _client is None:
-        _client = OpenAI(base_url=config.LOCAL_MODEL_BASE_URL, api_key=config.LOCAL_MODEL_API_KEY)
+        # 6 retries instead of the SDK's 2: a free hosted tier answers a burst of calls with
+        # rate-limit errors, and the SDK waits longer before each retry.
+        _client = OpenAI(base_url=config.LOCAL_MODEL_BASE_URL, api_key=config.LOCAL_MODEL_API_KEY, max_retries=MAX_RETRIES)
     return _client
 
 

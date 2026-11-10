@@ -2,10 +2,13 @@
 Reference values, card schemas, and how an extracted value is matched (point 6).
 
 Every value-node label (Severity, Use_Type, Function_Type, ...) has reference
-values (the starting vocabulary in schemas/vocabularies.json, with synonyms).
+values (the starting vocabulary in schemas/vocabularies.json, with synonyms) and
+learned values (schemas/learned_vocabularies.json: every value a written card
+brought that was in neither file; values are only ever added, never removed).
 An extracted value is resolved in this order; the first hit wins:
-  1. reference value: exact (case-insensitive, trimmed) or a listed synonym
-  2. reference value: similar enough (similarity() >= MERGE_THRESHOLD)
+  1. reference value: exact (case-insensitive, trimmed) or a listed synonym,
+     then similar enough (similarity() >= MERGE_THRESHOLD)
+  2. learned value: exact, then similar enough
   3. a value that already exists as a node in the graph: exact, then similar
   4. otherwise the value is new and becomes a new node
 Steps 1-2 need no graph and run inside extraction (match_reference); step 3
@@ -13,11 +16,13 @@ runs when the card is written, against the graph's current values
 (match_known). Nothing is ever deleted: an unknown value is kept.
 
 Card JSON Schemas name their vocabulary with "x-vocab" / "x-vocab-nullable"
-markers; load_card_schema() turns a closed vocabulary into an enum of reference
-plus graph values, so C1 counts a value outside both as a violation.
+markers; load_card_schema() turns them into strings. Every vocabulary is open: a
+value outside the reference and graph values is accepted and reported as a new
+term (C1), never refused.
 """
 import difflib
 import json
+import os
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -28,6 +33,54 @@ with open(_DIR / "vocabularies.json", "r", encoding="utf-8") as _f:
 
 VOCABULARIES: Dict[str, Any] = _DOC["vocabularies"]
 TEMPLATE_VERSION: str = _DOC["template_version"]
+
+LEARNED_PATH = _DIR / "learned_vocabularies.json"
+_LEARNED_DESCRIPTION = ("Values learned from cards: every value of a card written to the graph that was neither a "
+                        "reference value (vocabularies.json) nor already learned. Written by the application; values "
+                        "are only added, never removed. Matched after the reference values.")
+LEARNED: Dict[str, List[str]] = {}
+
+
+def _read_learned() -> Dict[str, List[str]]:
+    if not LEARNED_PATH.exists():
+        return {}
+    with open(LEARNED_PATH, "r", encoding="utf-8") as f:
+        return {vocab: list(entry.get("values", [])) for vocab, entry in json.load(f).get("vocabularies", {}).items()}
+
+
+def reload_learned() -> None:
+    """Re-read the learned file (another process, the interface or the loader, may have added values)."""
+    global LEARNED
+    LEARNED = _read_learned()
+
+
+def learned_values(vocab: str) -> List[str]:
+    return list(LEARNED.get(vocab, []))
+
+
+def add_learned(values: Dict[str, List[str]]) -> Dict[str, List[str]]:
+    """Add every value that is neither a reference value nor already learned; returns what was added.
+    The file is re-read just before writing so additions from another process are kept, and replaced
+    in one step (a crash never leaves half a file)."""
+    current = _read_learned()
+    added: Dict[str, List[str]] = {}
+    for vocab, vals in values.items():
+        known = {v.lower() for v in reference_values(vocab) + current.get(vocab, [])}
+        for value in vals:
+            if value and value.lower() not in known:
+                known.add(value.lower())
+                added.setdefault(vocab, []).append(value)
+    if added:
+        for vocab, vals in added.items():
+            current[vocab] = sorted(current.get(vocab, []) + vals, key=str.lower)
+        doc = {"description": _LEARNED_DESCRIPTION,
+               "vocabularies": {vocab: {"values": current.get(vocab, [])} for vocab in VOCABULARIES}}
+        tmp = LEARNED_PATH.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, LEARNED_PATH)
+    global LEARNED
+    LEARNED = current
+    return added
 
 _CARD_SCHEMA_FILES = {
     "AI_Model": "ai_model_card.schema.json",
@@ -52,12 +105,7 @@ CARD_FIELDS: Dict[str, Dict[str, str]] = {
 
 
 def reference_values(vocab: str) -> List[str]:
-    v = VOCABULARIES[vocab]
-    return [x.strip() for x in v.get("values", v.get("seed_values", []))]
-
-
-def is_closed(vocab: str) -> bool:
-    return VOCABULARIES[vocab]["type"] == "closed"
+    return [x.strip() for x in VOCABULARIES[vocab]["values"]]
 
 
 def canonicalize(vocab: str, raw_value: str) -> str:
@@ -125,13 +173,18 @@ def best_match(value: str, candidates: List[str]) -> Optional[str]:
 
 
 def match_reference(vocab: str, raw_value: str) -> Tuple[str, bool]:
-    """Steps 1-2. Returns (value, True) when it resolved to a reference value,
+    """Steps 1-2. Returns (value, True) when it resolved to a reference or learned value,
     else (trimmed raw value, False)."""
     canonical = canonicalize(vocab, raw_value)
     refs = reference_values(vocab)
     if canonical in refs:
         return canonical, True
     similar = best_match(canonical, refs)
+    if similar:
+        return similar, True
+    learned = learned_values(vocab)
+    exact = next((v for v in learned if v.lower() == canonical.lower()), None)
+    similar = exact or best_match(canonical, learned)
     return (similar, True) if similar else (canonical, False)
 
 
@@ -174,26 +227,24 @@ def map_values(values: Dict[str, Any], node_label: str, fn: Callable[[str, str, 
 
 # ---- schemas ----------------------------------------------------------------
 
-def _resolve_node(node: Any, graph_values: Dict[str, List[str]]) -> Any:
+def _resolve_node(node: Any) -> Any:
     if isinstance(node, dict):
-        for marker, nullable in (("x-vocab", False), ("x-vocab-nullable", True)):
-            if marker in node:
-                vocab = node[marker]
-                if not is_closed(vocab):
-                    return {"type": ["string", "null"]} if nullable else {"type": "string"}
-                allowed = sorted(set(reference_values(vocab)) | set(graph_values.get(vocab, [])))
-                enum = {"type": "string", "enum": allowed}
-                return {"anyOf": [enum, {"type": "null"}]} if nullable else enum
-        return {k: _resolve_node(v, graph_values) for k, v in node.items()}
+        if "x-vocab" in node:
+            return {"type": "string"}
+        if "x-vocab-nullable" in node:
+            return {"type": ["string", "null"]}
+        return {k: _resolve_node(v) for k, v in node.items()}
     if isinstance(node, list):
-        return [_resolve_node(v, graph_values) for v in node]
+        return [_resolve_node(v) for v in node]
     return node
 
 
-def load_card_schema(node_label: str, graph_values: Optional[Dict[str, List[str]]] = None) -> Dict[str, Any]:
-    """The card's JSON Schema with closed vocabularies as enums of reference + graph values."""
+def load_card_schema(node_label: str) -> Dict[str, Any]:
+    """The card's JSON Schema, vocabulary markers resolved to strings."""
     with open(_DIR / _CARD_SCHEMA_FILES[node_label], "r", encoding="utf-8") as f:
-        return _resolve_node(json.load(f), graph_values or {})
+        return _resolve_node(json.load(f))
 
 
 NODE_LABELS = list(_CARD_SCHEMA_FILES)
+
+reload_learned()

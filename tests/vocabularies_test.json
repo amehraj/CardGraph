@@ -1,0 +1,160 @@
+{
+  "vocabularies": {
+    "Severity": {
+      "values": [
+        "Low",
+        "Moderate",
+        "High",
+        "Critical",
+        "Widespread"
+      ],
+      "synonyms": {
+        "low": "Low",
+        "minor": "Low",
+        "moderate": "Moderate",
+        "medium": "Moderate",
+        "med": "Moderate",
+        "high": "High",
+        "severe": "High",
+        "elevated": "High",
+        "critical": "Critical",
+        "widespread": "Widespread",
+        "systemic": "Widespread"
+      }
+    },
+    "Bias_Type": {
+      "values": [
+        "Selection/Sampling",
+        "Historical",
+        "Reporting",
+        "Measurement",
+        "Exclusion",
+        "Algorithmic",
+        "Evaluation",
+        "Interaction/Content Production",
+        "Automation",
+        "Confirmation",
+        "Group Attribution/Out-group Homogeneity"
+      ],
+      "synonyms": {
+        "sampling bias": "Selection/Sampling",
+        "selection bias": "Selection/Sampling",
+        "historical bias": "Historical",
+        "reporting bias": "Reporting",
+        "measurement bias": "Measurement",
+        "exclusion bias": "Exclusion",
+        "algorithmic bias": "Algorithmic",
+        "evaluation bias": "Evaluation",
+        "automation bias": "Automation",
+        "confirmation bias": "Confirmation"
+      }
+    },
+    "Mitigation_Type": {
+      "values": [
+        "Privacy protection",
+        "Security hardening",
+        "Human-in-the-loop controls",
+        "Usage restrictions",
+        "Monitoring and logging",
+        "Documentation and transparency",
+        "Evaluation under diverse conditions",
+        "Excluding Attributes"
+      ],
+      "synonyms": {
+        "encryption": "Security hardening",
+        "hardware-bound deployment": "Security hardening",
+        "encrypted weights": "Security hardening",
+        "excluded attributes": "Excluding Attributes",
+        "exclude sensitive attributes": "Excluding Attributes",
+        "usage guidance": "Documentation and transparency",
+        "documentation": "Documentation and transparency"
+      }
+    },
+    "Factor": {
+      "values": [
+        "Bias-related",
+        "Privacy",
+        "Misclassification",
+        "Security",
+        "Misuse",
+        "Over-reliance",
+        "Data quality",
+        "Contextual",
+        "Hardware",
+        "Software"
+      ],
+      "synonyms": {
+        "misclassification risk": "Misclassification",
+        "misuse in sensitive domains": "Misuse",
+        "unstable or occluded landmarks": "Contextual",
+        "limited emotion scope": "Contextual",
+        "data quality issues": "Data quality"
+      }
+    },
+    "Use_Type": {
+      "values": [
+        "Medical Diagnosis",
+        "Treatment Planning",
+        "Person Detection",
+        "Fairness Evaluation",
+        "Object Detection",
+        "Gender Classification",
+        "Age Classification",
+        "Educational model training",
+        "Usage in sensitive domains",
+        "Emotion Classification",
+        "Transfer Learning"
+      ]
+    },
+    "Domain": {
+      "values": [
+        "Machine Learning",
+        "Object Recognition",
+        "Healthcare",
+        "General",
+        "Emotion Recognition"
+      ]
+    },
+    "User_Type": {
+      "values": [
+        "Doctor",
+        "Researcher",
+        "Developer",
+        "Video Analytics Engineer",
+        "ML Engineer",
+        "Patient",
+        "Student"
+      ]
+    },
+    "Function_Type": {
+      "values": [
+        "Insert Record",
+        "Update Record",
+        "Delete Record",
+        "Set Value",
+        "Execute API",
+        "Change Status",
+        "View Record",
+        "Check Data Consent",
+        "Use AI Model"
+      ],
+      "synonyms": {
+        "view_record": "View Record",
+        "add_record": "Insert Record",
+        "delete_record": "Delete Record",
+        "use_model": "Use AI Model",
+        "data_consent_check": "Check Data Consent"
+      }
+    },
+    "Software_User_Role_Type": {
+      "values": [
+        "Doctor",
+        "Patient"
+      ],
+      "synonyms": {
+        "doctor": "Doctor",
+        "patient": "Patient"
+      }
+    }
+  }
+}

@@ -17,6 +17,7 @@ def restore():
 
 @pytest.mark.parametrize("value, expected", [(None, "local"), ("", "local"), ("sk-real-key-123", "sk-real-key-123")])
 def test_local_api_key_fallback(monkeypatch, value, expected):
+    monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: None)  # the real .env must not decide the result
     if value is None:
         monkeypatch.delenv("LOCAL_MODEL_API_KEY", raising=False)
     else:
