@@ -1,1 +1,125 @@
 # metadata-card-knowledge-graph-analysis
+
+Turns natural-language cards (AI model, data, software component, software user) into a Neo4j knowledge
+graph and checks compliance questions against it. This file explains how to set it up and run it.
+
+## Requirements
+
+- Python 3.9 or later
+- A Neo4j database: [Neo4j Aura](https://neo4j.com/cloud/aura/) (the free tier works) or a local Neo4j 5
+- A language model that supports tool calling, reached in one of these ways:
+  - any OpenAI-compatible server: a local [Ollama](https://ollama.com), or a hosted API such as Gemini
+  - the Anthropic API
+
+## 1. Clone and install
+
+```
+git clone git@github.com:amehraj/metadata-card-knowledge-graph-analysis.git
+cd metadata-card-knowledge-graph-analysis
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Run every command below from this folder with the environment active (`source .venv/bin/activate`).
+
+## 2. Create `.env`
+
+```
+cp .env.example .env
+```
+
+Then fill in `.env`. It is git-ignored; never commit it.
+
+**Neo4j** (from the Aura console, or your local server):
+```
+NEO4J_URI=neo4j+s://<your-instance>.databases.neo4j.io
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=<password>
+```
+Start with an empty database.
+
+**Model.** Pick one of the following, with only one set of these lines active.
+
+Local Ollama (no key):
+```
+LLM_BACKEND=local
+LOCAL_MODEL_BASE_URL=http://localhost:11434/v1
+LOCAL_MODEL_NAME=qwen2.5:7b-instruct
+LOCAL_MODEL_API_KEY=
+```
+Pull the model (`ollama pull qwen2.5:7b-instruct`). Start Ollama with a large context window, otherwise long
+cards are cut silently:
+```
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve
+```
+
+Gemini (OpenAI-compatible endpoint; a key from [Google AI Studio](https://aistudio.google.com)):
+```
+LLM_BACKEND=local
+LOCAL_MODEL_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+LOCAL_MODEL_NAME=gemini-3.5-flash-lite
+LOCAL_MODEL_API_KEY=<your key>
+```
+
+Any other OpenAI-compatible server: set `LOCAL_MODEL_BASE_URL`, `LOCAL_MODEL_NAME` and `LOCAL_MODEL_API_KEY`
+in the same way.
+
+Anthropic:
+```
+LLM_BACKEND=claude
+ANTHROPIC_API_KEY=<your key>
+CLAUDE_MODEL_SNAPSHOT=<model id>
+```
+
+**Runs per card.** `K_RUN_CONSISTENCY=3` extracts every card three times and takes a majority vote. `1` is
+three times faster and cheaper, but gives no repeatability measure.
+
+Each name may appear only once in `.env`: when a name appears twice, the last line wins, even an empty one.
+
+## 3. Check the installation
+
+```
+python -m pytest tests -q
+```
+This needs no database, model or network.
+
+## 4. Load the cards
+
+```
+python -m cardgraph.load_corpus
+```
+This loads every card in `corpus/` (`corpus/<type>/<card_id>.md` or `.txt`), then the system files in
+`corpus/systems/`. It prints one line per card with its checks, and warnings. Running it again is safe:
+cards already in the graph are skipped.
+
+To load one card only (system files are then skipped):
+```
+python -m cardgraph.load_corpus --card hf_chronos_2
+```
+
+## 5. Start the interface
+
+```
+streamlit run cardgraph/ui/app.py
+```
+Open http://localhost:8501. The pages are **Cards** (list, add, remove), **Systems** (which system uses which card
+and when) and **Compliance check** (ask a question, confirm the rule, see the verdict). Stop the server with
+Ctrl+C. After changing the code, restart it.
+
+## Start again from an empty graph
+
+1. In the Aura console (or Neo4j Browser), run `MATCH (n) DETACH DELETE n`.
+2. Optional: reset the learned values. In `cardgraph/schemas/learned_vocabularies.json`, set every `"values"` list
+   to `[]`.
+3. Run `python -m cardgraph.load_corpus` again.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+|---|---|
+| `Connection refused` from the model | Ollama is not running (`ollama serve`) or `LOCAL_MODEL_BASE_URL` is wrong. |
+| `401 Unauthorized` / `Authentication Error` | The API key is missing or wrong, or a second, empty `LOCAL_MODEL_API_KEY=` line overrides it. |
+| `section failed, nothing was extracted for it (... 429 ...)` | The model's rate limit was hit. The card is stored without that section; remove it on the Cards page (after removing its system links) and load again later, or use a higher tier. |
+| The loader or interface cannot reach Neo4j | Check `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD`; an Aura Free instance is deleted after long inactivity. |
+| Port 8501 is busy | An old interface is still running (`lsof -i :8501`). |
