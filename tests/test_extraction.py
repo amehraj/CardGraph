@@ -64,7 +64,7 @@ def test_a_failed_section_is_recorded_and_left_empty(monkeypatch):
                 "severity": {"value": "", "quote": ""}, "factors": []}
     monkeypatch.setattr(extractor, "extract_structured", fake)
     r = extractor.extract_card_from_text(CARD, "Data", "d@1")
-    assert r.failed_sections == ["misuse: no tool call"] and r.values["misuse"] == {"use_types": [], "domains": [], "user_types": []}
+    assert r.failed_sections == {"misuse": "no tool call"} and r.values["misuse"] == {"use_types": [], "domains": [], "user_types": []}
 
 
 COMPONENT = ("Function\nThis component's function is to use ai model.\nAccess\nIt is accessible to users with the analyst role.\n"
@@ -140,7 +140,7 @@ def test_a_list_value_becomes_one_item_per_string_and_other_types_count_as_empty
     r = extractor.extract_card_from_text(text, "AI_Model", "d")
     assert r.values["intended_use"]["use_types"] == ["commercial use", "research use"]
     assert [c.quote for c in r.claims] == ["commercial and research use"] * 2
-    assert r.values["risk"]["severity"] is None and r.failed_sections == []
+    assert r.values["risk"]["severity"] is None and r.failed_sections == {}
     assert [u.claimed_value for u in r.unsupported_items] == ["", ""]
 
 
@@ -159,10 +159,72 @@ def test_the_element_name_is_asked_without_a_card_type_descriptor():
     assert "without a card-type descriptor" in desc and "verbatim, exactly as headed" not in desc
 
 
-def test_the_local_client_retries_rate_limits_more_than_the_sdk_default(monkeypatch):
+def test_the_rate_limiter_allows_at_most_n_requests_in_any_60_seconds():
+    from cardgraph.extraction.local_client import RateLimiter
+    now, slept = [0.0], []
+    clock = lambda: now[0]                                                # noqa: E731
+    def sleep(seconds):
+        slept.append(round(seconds, 2))
+        now[0] += seconds
+    limiter = RateLimiter(15, clock, sleep)
+    sent = []
+    for _ in range(31):
+        limiter.wait()
+        sent.append(now[0])
+        now[0] += 1.0                                                      # one request per second if allowed
+    assert all(sum(1 for t in sent if start <= t < start + 60) <= 15 for start in sent)
+    assert slept and slept[0] == 45.05                                     # request 16 waits until request 1 is 60 s old
+    RateLimiter(0, clock, lambda s: (_ for _ in ()).throw(AssertionError("must not wait"))).wait()
+
+
+def test_transient_errors_are_retried_through_the_limiter_and_the_sdk_does_not_retry(monkeypatch):
+    import httpx
+    import openai
     from cardgraph.extraction import local_client
-    seen = {}
+    built = {}
     monkeypatch.setattr(local_client, "_client", None)
-    monkeypatch.setattr(local_client, "OpenAI", lambda **kw: seen.update(kw) or object())
+    monkeypatch.setattr(local_client, "OpenAI", lambda **kw: built.update(kw) or object())
     local_client._get_client()
-    assert seen["max_retries"] == 6
+    assert built["max_retries"] == 0
+    waits = []
+    monkeypatch.setattr(local_client, "_limiter", type("L", (), {"wait": lambda self: waits.append(1)})())
+    request = httpx.Request("POST", "https://example.test")
+    failures = [openai.RateLimitError("429", response=httpx.Response(429, request=request), body=None)] * 2
+    class Client:
+        class chat:
+            class completions:
+                @staticmethod
+                def create(**kw):
+                    if failures:
+                        raise failures.pop()
+                    return "ok"
+    assert local_client._create(Client, sleep=lambda s: None, model="m") == "ok" and len(waits) == 3
+
+
+def test_the_servers_retry_after_is_used_and_a_long_one_fails_at_once(monkeypatch):
+    import httpx
+    import openai
+    import pytest
+    from cardgraph.extraction import local_client
+    monkeypatch.setattr(local_client, "_limiter", type("L", (), {"wait": lambda self: None})())
+    request = httpx.Request("POST", "https://example.test")
+
+    def limited(seconds):
+        return openai.RateLimitError("429", response=httpx.Response(429, request=request, headers={"retry-after": seconds}), body=None)
+
+    def client(errors):
+        class C:
+            class chat:
+                class completions:
+                    @staticmethod
+                    def create(**kw):
+                        if errors:
+                            raise errors.pop(0)
+                        return "ok"
+        return C
+    slept = []
+    assert local_client._create(client([limited("7")]), sleep=slept.append, model="m") == "ok" and slept == [7.0]
+    calls = [limited("86400")]
+    with pytest.raises(openai.RateLimitError):
+        local_client._create(client(calls), sleep=slept.append, model="m")
+    assert slept == [7.0]                                                     # no waiting for a day

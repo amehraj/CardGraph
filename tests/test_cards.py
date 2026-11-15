@@ -82,7 +82,7 @@ def test_a_failed_section_is_reported_as_a_warning(store, monkeypatch):
 
     def failing(text, label, doc_id):
         r = real(text, label, doc_id)
-        r.failed_sections = ["risk: Error code: 429 - rate limit"]
+        r.failed_sections = {"risk": "Error code: 429 - rate limit"}
         return r
     monkeypatch.setattr(cards, "extract_card_from_text", failing)
     r = add_card(store, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T1, k=1)
@@ -101,6 +101,27 @@ def test_a_plain_single_word_alias_never_links_cards():
     assert cards.resolve_reference("the Chronos-2 model", "AI_Model", index)["card_id"] == "hf_chronos_2"
     assert [a for a in ["datasets", "chronos", "chronos-2", "llama 3.2", "gemini robotics er 2"] if cards.distinctive(a)] == \
         ["chronos-2", "llama 3.2", "gemini robotics er 2"]
+
+
+def test_a_run_that_failed_a_section_is_reported_and_left_out_of_the_vote(store, monkeypatch):
+    from cardgraph.consistency import arbiter
+    stub_models(monkeypatch, card=model_claims())
+    fake = cards.extract_card_from_text
+    calls = []
+
+    def flaky(text, label, doc_id):
+        r = fake(text, label, doc_id)
+        calls.append(1)
+        if len(calls) == 2:
+            r.values["risk"] = {"severity": None, "factors": [], "mitigation_types": []}
+            r.claims = [c for c in r.claims if not c.field_path.startswith("risk.")]
+            r.failed_sections = {"risk": "Error code: 429"}
+        return r
+    monkeypatch.setattr(cards, "extract_card_from_text", flaky)
+    monkeypatch.setattr(cards, "run_k_consistency", arbiter.run_k_consistency)
+    r = add_card(store, "AI_Model", "hf_chronos_2", MODEL_TEXT, now=T1, k=3)
+    assert r.values["risk"]["severity"] == "High" and r.metrics["failed_sections"] == []
+    assert "run 2 failed for risk and was left out of the vote (Error code: 429)" in r.warnings
 
 
 @pytest.mark.parametrize("label, card_id, text, message", [
@@ -125,11 +146,16 @@ def test_a_duplicate_card_id_is_refused_before_any_model_call(store, monkeypatch
     assert len(store.writes) == 1 and store.cards["m1"]["raw_text"] == MODEL_TEXT
 
 
-def test_values_reuse_graph_values_before_becoming_new(store, monkeypatch):
-    store.vocab = {"Use_Type": ["Time series forecasting"]}
+def test_values_are_matched_against_learned_values_not_the_graph(store, monkeypatch):
+    from cardgraph import vocabulary
+    vocabulary.add_learned({"Use_Type": ["Time series forecasting"]})
+    store.vocab = {"Use_Type": ["Weather nowcasting"]}            # a graph value is not a matching source
     stub_models(monkeypatch, card=model_claims(use="time series forecasting"))
     r = add_card(store, "AI_Model", "m1", MODEL_TEXT, now=T1, k=1)
     assert r.values["intended_use"]["use_types"] == ["Time series forecasting"] and r.metrics["c1_new_terms"] == []
+    stub_models(monkeypatch, card=model_claims(use="weather nowcasting"))
+    r2 = add_card(store, "AI_Model", "m2", MODEL_TEXT, now=T2, k=1)
+    assert r2.values["intended_use"]["use_types"] == ["weather nowcasting"]  # not merged into the graph's spelling
 
 
 def test_a_new_value_is_kept_and_reported(store, monkeypatch):

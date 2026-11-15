@@ -11,22 +11,31 @@
     },
     "Mitigation_Type": {
       "values": [
-        "combining human-generated data from vendors with synthetic data",
-        "deploying system safeguards",
-        "Direct Preference Optimization (DPO)",
+        "adversarial evaluation datasets and Purple Llama safeguards",
+        "attack automation study",
+        "combining human-generated data from our vendors with synthetic data",
+        "cyber attack uplift study",
+        "deployment as part of an overall AI system with additional safety guardrails",
         "evaluating systems composed of Llama models and Purple Llama safeguards to filter input prompt and output response",
-        "large language model (LLM)-based classifiers for prompt and response selection",
+        "expert red teaming sessions",
+        "filtering input prompt and output response using Purple Llama safeguards",
+        "large language model (LLM)-based classifiers",
+        "LLM-based classifiers",
         "modifying safety data responses to follow tone guidelines",
-        "Purple Llama safeguards to filter input prompts and output responses",
-        "refining model refusals and tone with borderline and adversarial prompts",
-        "Rejection Sampling (RS)",
+        "multi-faceted approach to data collection combining human-generated data and synthetic data",
+        "red teaming exercises",
+        "safeguards including Llama Guard, Prompt Guard and Code Shield",
+        "safety data strategy including borderline and adversarial prompts and tone guidelines",
         "safety fine-tuning",
-        "safety in mind",
-        "supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF)"
+        "safety mitigations",
+        "supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF)",
+        "system safeguards",
+        "uplift testing"
       ]
     },
     "Factor": {
       "values": [
+        "CBRNE",
         "CBRNE (Chemical, Biological, Radiological, Nuclear, and Explosive Weapons)",
         "Child Safety",
         "Cyber Attacks",
@@ -37,38 +46,74 @@
     "Use_Type": {
       "values": [
         "agentic applications",
+        "agentic orchestration of robots",
+        "agentic retrieval",
+        "any manner that violates applicable laws or regulations",
+        "any other way that is prohibited by the Acceptable Use Policy and Llama 3.2 Community License",
         "assistant-like chat",
         "batch inference",
         "chat with humans",
-        "evaluation of Chronos forecasting models",
+        "covariate-informed tasks",
+        "evaluation of the Chronos forecasting models",
+        "Extraction",
+        "finding objects in an image",
+        "Generation",
+        "instrument reading",
         "knowledge retrieval",
+        "local inference",
+        "making zero-shot predictions",
         "mobile AI powered writing assistance",
         "multi-step-ahead quantile forecasting",
+        "multilingual dialogue",
+        "multivariate tasks",
         "natural language generation",
         "plan multi-step tasks",
+        "pointing",
+        "prediction",
+        "production use",
+        "progress understanding",
         "query and prompt rewriting",
         "real-time inference",
+        "Recognition",
+        "returning normalized 2D coordinates and labels of objects",
+        "rewriting",
+        "robot video understanding",
         "serverless inference",
+        "spatial reasoning",
+        "success detection",
         "summarization",
-        "training of Chronos forecasting models",
+        "training of the Chronos forecasting models",
         "understand the physical world",
-        "use in languages beyond explicitly referenced supported languages",
-        "use prohibited by the Acceptable Use Policy and Llama 3.2 Community License",
+        "univariate tasks",
+        "use in languages beyond those explicitly referenced as supported in this model card",
+        "use in unsupported languages",
+        "using languages beyond those explicitly referenced as supported",
         "violating applicable laws or regulations",
-        "zero-shot forecasting"
+        "violation of laws or regulations",
+        "violation of the Acceptable Use Policy and Llama 3.2 Community License",
+        "zero-shot forecasting",
+        "zero-shot prediction"
       ]
     },
     "Domain": {
       "values": [
+        "Acceptable Use Policy violation",
+        "applicable laws or regulations violation",
+        "commercial",
         "commercial and research",
+        "Llama 3.2 Community License violation",
+        "research",
         "robotics",
         "time series forecasting",
-        "violations of applicable laws or regulations"
+        "trade compliance laws violation",
+        "unsupported languages use"
       ]
     },
     "User_Type": {
       "values": [
-        "adversarial users"
+        "adversarial users",
+        "humans",
+        "research community"
       ]
     },
     "Function_Type": {

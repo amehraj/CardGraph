@@ -16,6 +16,18 @@ edge-path prefix, so two conditions through the same dataset must hold on the sa
 the final attribute node of every condition is its own alias. applies_to / must /
 must_not are separate EXISTS blocks sharing the analysis element (and system). Values are
 query parameters, never pasted into the string.
+
+Silence never decides a verdict (2026-11-15): every condition also has a value-free twin
+("documented": the same path, with any value at the end). A must / must_not block is *silent*
+for an element when the block does not hold, every one of its conditions either holds on its
+own or has no value at all for its attribute, and at least one has no value at all. An
+applicable element is
+  - a violator     when its must block does not hold and is not silent, or its must_not block holds;
+  - not documented when it is no violator and its must or must_not block is silent (the card says
+                   nothing about that attribute, or that section failed);
+  - meets the rule otherwise.
+So a card that names another value for one must condition violates the rule even if it is
+silent on a second condition.
 """
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Set, Tuple
@@ -53,7 +65,8 @@ class Block:
         return "EXISTS { " + self.match() + " }"
 
 
-def build_block(analysis_node: str, targets: List[dict], tag: str, mode: str) -> Block:
+def build_block(analysis_node: str, targets: List[dict], tag: str, mode: str, any_value: bool = False) -> Block:
+    """any_value: the "documented" twin, the same paths ending at any node of the attribute's label."""
     b = Block()
     root = "s" if analysis_node == "Software_System" else "a"
     nodes: Dict[tuple, str] = {(): root}
@@ -77,9 +90,13 @@ def build_block(analysis_node: str, targets: List[dict], tag: str, mode: str) ->
             nxt = prefix + (edge,)
             src = nodes[prefix]
             if j == len(path) - 1:
+                evar = f"{tag}r{i}"
+                if any_value:
+                    b.edges.append((evar, f"{rel} (any value)"))
+                    b.patterns.append(f"({src})-[{evar}:{rel}]->({tag}t{i}:{to})")
+                    break
                 param = f"{tag}{i}"
                 b.params[param] = target["targetValue"]
-                evar = f"{tag}r{i}"
                 b.edges.append((evar, f"{rel} = {target['targetValue']}"))
                 b.patterns.append(f"({src})-[{evar}:{rel}]->({tag}t{i}:{to} {{{NODE_PROPERTY[to]}: ${param}}})")
                 break
@@ -111,7 +128,9 @@ class RuleQueries:
     mode: str
     violators: str
     applicable: str
-    satisfying: str  # applicable elements that meet the rule (listed, with quotes, so a MET is explained)
+    satisfying: str      # applicable elements that meet the rule (listed, with quotes, so a MET is explained)
+    not_documented: str  # applicable elements silent on an attribute the rule is about
+    silent_applies: str  # count of elements in scope silent on the applies_to attribute(s); "" without applies_to
     params: Dict[str, Any]
     blocks: Dict[str, Block]
     link_rels: Set[str]
@@ -147,21 +166,48 @@ def build_rule_queries(rule: dict, mode: str = "systems", one_system: bool = Fal
     where = list(root_conds)
     if "applies_to" in blocks:
         where.append(blocks["applies_to"].exists())
-    obligations = []
+    extra: List[Block] = []
+
+    def silent(name: str, tag: str) -> str:
+        """The block does not hold, each condition holds alone or has no value at all, and one has none."""
+        parts_ok, parts_absent = [], []
+        for i, target in enumerate(rule[name]):
+            alone = build_block(analysis_node, [target], f"{tag}x{i}", mode)
+            twin = build_block(analysis_node, [target], f"{tag}y{i}", mode, any_value=True)
+            extra.extend([alone, twin])
+            parts_ok.append(f"({alone.exists()} OR NOT {twin.exists()})")
+            parts_absent.append(f"NOT {twin.exists()}")
+        return f"(NOT {blocks[name].exists()} AND {' AND '.join(parts_ok)} AND ({' OR '.join(parts_absent)}))"
+
+    obligations, silences = [], []
     if "must" in blocks:
-        obligations.append("NOT " + blocks["must"].exists())
+        must_silent = silent("must", "mu")
+        obligations.append(f"(NOT {blocks['must'].exists()} AND NOT {must_silent})")
+        silences.append(must_silent)
     if "must_not" in blocks:
         obligations.append(blocks["must_not"].exists())
+        silences.append(silent("must_not", "mn"))
+        # evidence for an element that meets a must_not rule: the values it does state for that attribute
+        blocks["documented"] = build_block(analysis_node, rule["must_not"], "mnd", mode, any_value=True)
+    violation = "(" + (" OR ".join(obligations) or "false") + ")"
+    not_documented_cond = f"NOT {violation} AND (" + (" OR ".join(silences) or "false") + ")"
     keys = "s" if analysis_node == "Software_System" else ("s, a" if mode == "systems" else "a")
-    violators = (f"{root} WHERE {' AND '.join(where + ['(' + ' OR '.join(obligations) + ')'])} "
+    violators = (f"{root} WHERE {' AND '.join(where + [violation])} "
                  f"RETURN DISTINCT {_columns(analysis_node, mode)} ORDER BY element, system")
     applicable = f"{root}{' WHERE ' + ' AND '.join(where) if where else ''} WITH DISTINCT {keys} RETURN count(*) AS n"
-    satisfying = (f"{root} WHERE {' AND '.join(where + ['NOT (' + ' OR '.join(obligations) + ')'])} "
+    satisfying = (f"{root} WHERE {' AND '.join(where + ['NOT ' + violation, 'NOT (' + not_documented_cond + ')'])} "
                   f"RETURN DISTINCT {_columns(analysis_node, mode)}, true AS satisfies ORDER BY element, system")
+    not_documented = (f"{root} WHERE {' AND '.join(where + [not_documented_cond])} "
+                      f"RETURN DISTINCT {_columns(analysis_node, mode)}, true AS undocumented ORDER BY element, system")
+    silent_applies = ""
+    if "applies_to" in blocks:
+        applies_twin = build_block(analysis_node, rule["applies_to"], "apd", mode, any_value=True)
+        silent_applies = (f"{root} WHERE {' AND '.join(root_conds + ['NOT ' + applies_twin.exists()])} "
+                          f"WITH DISTINCT {keys} RETURN count(*) AS silent")
     params: Dict[str, Any] = {}
-    for b in blocks.values():
+    for b in list(blocks.values()) + extra:
         params.update(b.params)
-    return RuleQueries(analysis_node, mode, violators, applicable, satisfying, params, blocks,
+    return RuleQueries(analysis_node, mode, violators, applicable, satisfying, not_documented, silent_applies, params, blocks,
                        set().union(*(b.link_rels for b in blocks.values())) if blocks else set(), root, root_conds)
 
 

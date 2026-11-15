@@ -11,8 +11,8 @@ Adding a card (type, card id, text):
   2. the model extracts the card's name and organisation, then its claims; every value
      (name and organisation included) needs a quote found in the text (C2); the claims
      are extracted k times with a majority vote (C3)
-  3. values are matched: reference values, then learned values, then values already in
-     the graph, else new (vocabulary.match_known)
+  3. values are matched: reference values, then learned values, then new values met earlier
+     in the same card, else new (vocabulary.match_known); the graph is not consulted
   4. C1: schema check with closed vocabularies = reference + graph values
   5. references to other cards (TRAINED_ON, ACCESS_*, ASSIGNED_USER) are resolved by name;
      a name that matches no card is reported, never guessed
@@ -61,10 +61,10 @@ def element_id_for(card_id: str, node_label: str) -> str:
 
 # ---- step 3: values already in the graph --------------------------------------
 
-def match_graph_values(result: ExtractionResult, graph_values: Dict[str, List[str]]) -> None:
-    """Resolve every value in place (reference, then graph, else new) and keep the claims
-    in step. A new value joins the pool, so two similar new values of one card become one."""
-    pool = {vocab: list(values) for vocab, values in graph_values.items()}
+def match_card_values(result: ExtractionResult) -> None:
+    """Resolve every value in place (reference, then learned, then the card's own earlier new
+    values, else new) and keep the claims in step: two similar new values of one card become one."""
+    pool: Dict[str, List[str]] = {}
     renamed: Dict[Tuple[str, str], str] = {}
 
     def resolve(path: str, vocab: str, value: str) -> str:
@@ -228,7 +228,7 @@ def add_card(store: GraphStore, node_label: str, card_id: str, text: str, source
         raise CardError(f"the model call failed, nothing was written: {exc}") from exc
 
     result.unsupported_items += identity_unsupported
-    match_graph_values(result, graph_values)
+    match_card_values(result)
     metrics = card_metrics(result, check(result.values, node_label, graph_values), agreement)
     run_props = {"extraction_run_id": result.extraction_run_id, "model_snapshot": result.model_snapshot,
                  "template_version": result.template_version, "source_doc_id": doc.doc_id}
@@ -236,7 +236,11 @@ def add_card(store: GraphStore, node_label: str, card_id: str, text: str, source
     organization = identity["organization_name"] or None
     if node_label in ("AI_Model", "Data") and not organization:
         warnings.append("the card states no organisation; no owner/developer link")
-    warnings += [f"section failed, nothing was extracted for it ({failure})" for failure in result.failed_sections]
+    warnings += [f"section failed, nothing was extracted for it ({section}: {reason})"
+                 for section, reason in result.failed_sections.items()]
+    warnings += [f"run {i} failed{' for ' + section if section else ''} and was left out of the vote ({reason})"
+                 for i, section, reason in (agreement.run_failures if agreement else [])
+                 if section not in result.failed_sections]
     name = identity["element_name"] or card_id.replace("_", " ")
     aliases = sorted({card_id.replace("_", " "), name.lower(), identity["core_name"].lower()} - {""})
     element_id = element_id_for(card_id, node_label)

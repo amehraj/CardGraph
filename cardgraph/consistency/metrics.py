@@ -23,5 +23,8 @@ def card_metrics(result: ExtractionResult, c1: C1Report, agreement: Optional[Agr
         "c3_agreement": round(agreement.exact_agreement_rate, 3) if agreement else None,
         "c3_k": agreement.k if agreement else None,
         "c3_flagged": list(agreement.flagged_fields) if agreement else [],
-        "failed_sections": list(result.failed_sections),
+        # stored as text on the card node (Neo4j properties hold lists of strings, not of maps)
+        "c3_run_failures": [f"run {i}: {section + ': ' if section else ''}{reason}"
+                            for i, section, reason in (agreement.run_failures if agreement else [])],
+        "failed_sections": [f"{section}: {reason}" for section, reason in result.failed_sections.items()],
     }

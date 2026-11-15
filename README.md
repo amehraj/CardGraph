@@ -14,7 +14,7 @@ graph and checks compliance questions against it. This file explains how to set 
 ## 1. Clone and install
 
 ```
-git clone git@github.com:amehraj/metadata-card-knowledge-graph-analysis.git
+git clone git@github.com:Metadata-Card-Knowledge-Graph-Research/metadata-card-knowledge-graph-analysis.git
 cd metadata-card-knowledge-graph-analysis
 python3 -m venv .venv
 source .venv/bin/activate
@@ -60,7 +60,10 @@ LLM_BACKEND=local
 LOCAL_MODEL_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 LOCAL_MODEL_NAME=gemini-3.5-flash-lite
 LOCAL_MODEL_API_KEY=<your key>
+LOCAL_MODEL_REQUESTS_PER_MINUTE=15
 ```
+`LOCAL_MODEL_REQUESTS_PER_MINUTE` keeps the application under your key's per-minute limit (15 on a free tier): no
+more requests than that are sent in any 60 seconds, and the next one waits. Leave it at `0` for a local server.
 
 Any other OpenAI-compatible server: set `LOCAL_MODEL_BASE_URL`, `LOCAL_MODEL_NAME` and `LOCAL_MODEL_API_KEY`
 in the same way.
@@ -120,6 +123,14 @@ Ctrl+C. After changing the code, restart it.
 |---|---|
 | `Connection refused` from the model | Ollama is not running (`ollama serve`) or `LOCAL_MODEL_BASE_URL` is wrong. |
 | `401 Unauthorized` / `Authentication Error` | The API key is missing or wrong, or a second, empty `LOCAL_MODEL_API_KEY=` line overrides it. |
-| `section failed, nothing was extracted for it (... 429 ...)` | The model's rate limit was hit. The card is stored without that section; remove it on the Cards page (after removing its system links) and load again later, or use a higher tier. |
+| `section failed, nothing was extracted for it (... 429 ...)` | The model's rate limit was hit (set `LOCAL_MODEL_REQUESTS_PER_MINUTE`, or a daily limit was reached). The card is stored without that section; remove it on the Cards page (after removing its system links) and load again later, or use a higher tier. |
 | The loader or interface cannot reach Neo4j | Check `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD`; an Aura Free instance is deleted after long inactivity. |
 | Port 8501 is busy | An old interface is still running (`lsof -i :8501`). |
+
+## License
+
+The code is released under the MIT License (see [LICENSE](LICENSE)). The real model and dataset cards in
+`corpus/raw/` and the copies of them in `corpus/<type>/` are third-party texts: they belong to their
+publishers and keep their own terms; the MIT License does not apply to them. Their sources are listed in
+[corpus/SOURCES.md](corpus/SOURCES.md). The authored Northwind cards and the system files are part of this
+project.

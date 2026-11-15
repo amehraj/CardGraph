@@ -65,12 +65,12 @@ def test_reference_similarity_is_step_two():
     assert v.match_reference("Use_Type", "Time series forecasting") == ("Time series forecasting", False)
 
 
-def test_reference_wins_over_a_graph_value():
+def test_reference_wins_over_an_earlier_value_of_the_card():
     # "researchers" is close to both; the reference value is checked first
     assert v.match_known("User_Type", "researchers", ["Researchers group"]) == "Researcher"
 
 
-def test_graph_value_is_step_three_then_new():
+def test_an_earlier_new_value_of_the_same_card_is_step_three_then_new():
     assert v.match_known("Use_Type", "time series forecasting", ["Time series forecasting"]) == "Time series forecasting"
     assert v.match_known("Use_Type", "Weather nowcasting", ["Time series forecasting"]) == "Weather nowcasting"
 
@@ -114,7 +114,7 @@ def test_learned_values_come_after_reference_values_and_before_graph_values(monk
     assert v.match_reference("Mitigation_Type", "llama guard safeguard") == ("Llama Guard safeguard", True)   # learned, exact
     assert v.match_reference("Mitigation_Type", "the Llama Guard safeguard") == ("Llama Guard safeguard", True)  # learned, similar
     assert v.match_reference("Severity", "high") == ("High", True)                                           # reference wins
-    assert v.match_known("Mitigation_Type", "Llama Guard safeguard", ["Llama Guard safeguard (graph)"]) == "Llama Guard safeguard"
+    assert v.match_known("Mitigation_Type", "Llama Guard safeguard", ["Llama Guard safeguard (earlier)"]) == "Llama Guard safeguard"
 
 
 def test_add_learned_adds_only_values_in_neither_file_and_keeps_other_additions():
@@ -128,3 +128,11 @@ def test_add_learned_adds_only_values_in_neither_file_and_keeps_other_additions(
     stored = json.loads(v.LEARNED_PATH.read_text())["vocabularies"]
     assert stored["Domain"]["values"] == ["Finance", "robotics", "time series"] and set(stored) == set(v.VOCABULARIES)
     assert v.learned_values("Domain") == ["Finance", "robotics", "time series"]
+
+
+def test_single_words_merge_only_as_case_or_plural_variants():
+    for a, b in [("Inclusion", "Exclusion"), ("Supervised", "Unsupervised"), ("Encryption", "Decryption"),
+                 ("Overfitting", "Underfitting"), ("Increase", "Decrease"), ("Allowed", "Disallowed")]:
+        assert similarity(a, b) == 0.0, (a, b)
+    for a, b in [("Researcher", "researchers"), ("Policy", "policies"), ("Process", "processes"), ("Privacy.", "privacy")]:
+        assert similarity(a, b) >= MERGE_THRESHOLD, (a, b)

@@ -123,3 +123,63 @@ def test_user_cards_are_voted_on_roles_and_assigned_user():
     assert result.values["assigned_user"] == "Analyst 2" and report.field_agreement["assigned_user"] == 2 / 3
     assert result.provenance["assigned_user"].spans[0].quote == "Analyst 2"
     assert report.exact_agreement_rate == 0.5
+
+
+def _failed_risk(reason="Error code: 429 - rate limit"):
+    r = _result(None)
+    r.failed_sections = {"risk": reason}
+    return r
+
+
+def test_a_run_whose_section_failed_is_left_out_of_that_sections_vote():
+    runs = iter([_failed_risk(), _result("High", [Claim("risk.severity", "High", "high", 4, 8)]), _failed_risk()])
+    result, report = arbiter.run_k_consistency("text", "AI_Model", "d", 3, extract_fn=lambda *a: next(runs))
+    assert result.values["risk"]["severity"] == "High"                 # two failed runs did not vote "nothing"
+    assert report.field_agreement["risk.severity"] == 1 / 3 and "risk.severity" in report.flagged_fields
+    assert result.failed_sections == {}
+    assert report.run_failures == [(1, "risk", "Error code: 429 - rate limit"), (3, "risk", "Error code: 429 - rate limit")]
+    assert report.field_agreement["bias.bias_types"] == 1.0             # other sections still use every run
+
+
+def test_a_section_that_failed_in_every_run_is_a_failed_section():
+    runs = iter([_failed_risk("a"), _failed_risk("b"), _failed_risk("c")])
+    result, report = arbiter.run_k_consistency("text", "AI_Model", "d", 3, extract_fn=lambda *a: next(runs))
+    assert result.failed_sections == {"risk": "a"} and result.provenance["risk"].status == "NOT_DOCUMENTED"
+    assert not any(p.startswith("risk.") for p in report.field_agreement) and len(report.run_failures) == 3
+    m = card_metrics(result, check(result.values, "AI_Model", {}), report)
+    assert m["c3_run_failures"] == ["run 1: risk: a", "run 2: risk: b", "run 3: risk: c"]
+    assert m["failed_sections"] == ["risk: a"]
+
+
+def test_a_failed_run_of_a_component_card_is_left_out_not_fatal():
+    from cardgraph.extraction.extractor import ExtractionCallFailed
+    good = lambda: _component(["Use AI Model"], [("Chronos-2", "AI_Model", 5)])     # noqa: E731
+    outcomes = iter([good(), ExtractionCallFailed("Software_Component extraction failed: 429"), good()])
+
+    def extract(*a):
+        o = next(outcomes)
+        if isinstance(o, Exception):
+            raise o
+        return o
+    result, report = arbiter.run_k_consistency("text", "Software_Component", "d", 3, extract_fn=extract)
+    assert result.values["functions"] == ["Use AI Model"] and report.field_agreement["functions"] == 2 / 3
+    assert report.run_failures == [(2, "", "Software_Component extraction failed: 429")]
+
+
+def test_a_card_fails_only_when_every_run_failed():
+    import pytest
+    from cardgraph.extraction.extractor import ExtractionCallFailed
+
+    def extract(*a):
+        raise ExtractionCallFailed("down")
+    with pytest.raises(ExtractionCallFailed):
+        arbiter.run_k_consistency("text", "Software_Component", "d", 3, extract_fn=extract)
+
+
+def test_a_reason_that_looks_like_a_section_name_is_not_misread():
+    odd = _result(None)
+    odd.failed_sections = {"bias": "risk: upstream said no"}
+    runs = iter([odd, _result(None), _result(None)])
+    result, report = arbiter.run_k_consistency("text", "AI_Model", "d", 3, extract_fn=lambda *a: next(runs))
+    assert report.run_failures == [(1, "bias", "risk: upstream said no")] and result.failed_sections == {}
+    assert report.field_agreement["risk.severity"] == 1.0          # risk was not treated as failed

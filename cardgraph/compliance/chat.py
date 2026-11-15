@@ -61,13 +61,19 @@ def check_rule(run, rule: dict, mode: str = "systems", asof: Optional[str] = Non
 
 def headline(r: Result) -> str:
     """Templated answer sentence; nothing is generated, so nothing can be invented."""
+    silent = f"; {len(r.not_documented)} not documented" if r.not_documented else ""
+    if r.status == "MET" and r.not_documented:
+        return f"MET: {r.applicable - len(r.not_documented)} of {r.applicable} applicable element(s) satisfy the requirement{silent}."
     if r.status == "MET":
         return f"MET: all {r.applicable} applicable element(s) satisfy the requirement."
+    if r.status == "NOT_DOCUMENTED":
+        return (f"NOT DOCUMENTED: none of the {r.applicable} applicable element(s) states anything about what the "
+                "requirement is about, so it cannot be decided.")
     if r.status == "NO_MATCH" and r.mode == "catalog":
         return "NO MATCH: no card is one the requirement applies to, so nothing was checked."
     if r.status == "NO_MATCH":
         return "NO MATCH: no card the requirement applies to was used by a system at that moment, so nothing was checked."
-    return f"NOT MET: {len(r.violators)} of {r.applicable} applicable element(s) violate the requirement."
+    return f"NOT MET: {len(r.violators)} of {r.applicable} applicable element(s) violate the requirement{silent}."
 
 
 __all__ = ["RegulatoryTranslationError", "UnsupportedRule", "MAX_QUESTION_CHARS", "connect", "make_runner", "known_values",
