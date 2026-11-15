@@ -264,13 +264,15 @@ def discard_pending_rule() -> None:
 
 
 def render_result(r, system_name=None) -> None:
-    {"MET": st.success, "NOT_MET": st.error, "NO_MATCH": st.info}[r.status](chat.headline(r))
+    {"MET": st.success, "NOT_MET": st.error, "NOT_DOCUMENTED": st.warning, "NO_MATCH": st.info}[r.status](chat.headline(r))
     st.caption("every card (catalog)" if r.mode == "catalog"
                else f"as of {r.asof}, {system_name or 'all systems'}")
     for heading, rows, absent in (("Violate the requirement", r.violators,
                                     "No quote: the element fails because a required condition is absent."),
                                    ("Meet the requirement", r.satisfying,
-                                    "No quote: the element meets it because a forbidden condition is absent.")):
+                                    "No quote."),
+                                   ("Not documented (the card says nothing about it; nothing decided)", r.not_documented,
+                                    "No quote: the card is silent on the attribute the requirement is about.")):
         if not rows:
             continue
         st.markdown(f"**{heading}**")
@@ -280,9 +282,13 @@ def render_result(r, system_name=None) -> None:
             title = v["element"] + (f" in {v['system']}" if v.get("system") else "")
             with st.expander(f"Source quotes for {title}"):
                 for e in v["evidence"] or []:
-                    st.text(f"{e['block']}: {e['condition']}\n\"{e['quote']}\"")
+                    label = "states (not the forbidden value)" if e["block"] == "documented" else e["block"]
+                    st.text(f"{label}: {e['condition']}\n\"{e['quote']}\"")
                 if not v["evidence"]:
                     st.text(absent)
+    if r.silent_on_applies_to:
+        st.caption(f"{r.silent_on_applies_to} card(s) state nothing about what the requirement applies to, so whether "
+                   "it applies to them is unknown; they were not checked.")
     if r.not_yet_valid or r.ended:
         st.caption(f"Linked but not in use at this moment: {r.not_yet_valid} not started yet, {r.ended} ended.")
     for note in r.notes:

@@ -111,7 +111,8 @@ def test_systems_mode_starts_from_links_valid_at_the_moment_and_stays_in_the_sys
     assert "(a)-[:TRAINED_ON]->(apc1:Data)" in c
     assert "EXISTS { MATCH (s)-[apl2:HAS_DATA]->(apc1) WHERE apl2.valid_from <= datetime($asof)" in c
     assert "(NOT EXISTS {" in c and "s.software_system AS system" in c
-    assert "Human-in-the-loop" not in c and q.params == {"ap0": "High", "mu0": "Human-in-the-loop controls"}
+    assert "Human-in-the-loop" not in c
+    assert q.params == {"ap0": "High", "mu0": "Human-in-the-loop controls", "mux00": "Human-in-the-loop controls"}
     assert q.link_rels == {"TRAINED_ON"} and "$system" not in c
     assert "s.software_system_id = $system" in build_rule_queries(RULE, "systems", one_system=True).violators
     assert "WITH DISTINCT s, a RETURN count(*)" in q.applicable
@@ -141,7 +142,7 @@ def test_role_access_goes_to_a_component_the_system_uses():
 def test_a_system_rule_goes_through_its_links():
     rule = {"analysisNode": "Software_System", "applies_to": [], "must": [HITL], "must_not": []}
     q = build_rule_queries(rule, "systems")
-    assert q.violators.startswith("MATCH (s:Software_System) WHERE (NOT EXISTS")
+    assert q.violators.startswith("MATCH (s:Software_System) WHERE ((NOT EXISTS")
     assert "(s)-[mul2:HAS_AI_MODEL]->(muc1:AI_Model)" in q.violators and "mul2.valid_from <= datetime($asof)" in q.violators
 
 
@@ -155,9 +156,10 @@ def test_unsupported_analysis_elements_are_refused():
 # ---- evaluator (fake read-only runner) ---------------------------------------------
 
 class FakeRunner:
-    def __init__(self, violators=(), graph=None, applicable=2, satisfying=()):
+    def __init__(self, violators=(), graph=None, applicable=2, satisfying=(), not_documented=()):
         self.violators, self.graph, self.queries, self.applicable = list(violators), graph or {}, [], applicable
-        self.satisfying = list(satisfying)
+        self.satisfying, self.not_documented = list(satisfying), list(not_documented)
+        self.silent = 0
 
     def __call__(self, cypher, **params):
         self.queries.append((cypher, params))
@@ -165,6 +167,11 @@ class FakeRunner:
             return [{"v": v} for v in self.graph.get(cypher.split("MATCH (n:")[1].split(")")[0], [])]
         if "RETURN count(*) AS n" in cypher:
             return [{"n": self.applicable}]
+        if "AS silent" in cypher:
+            return [{"silent": self.silent}]
+        if "AS undocumented" in cypher:
+            return [{"element": e, "system": "Shop", "system_id": "software_system_shop", "undocumented": True}
+                    for e in self.not_documented]
         if "AS satisfies" in cypher:
             return [{"element": e, "system": "Shop", "system_id": "software_system_shop", "satisfies": True}
                     for e in self.satisfying]
@@ -272,3 +279,45 @@ def test_a_met_rule_lists_the_elements_that_meet_it_with_their_quotes():
     q = build_rule_queries(RULE, "catalog")
     assert "AS satisfies" in q.satisfying and "WHERE" in q.satisfying and "NOT (" in q.satisfying
     assert any(p.get("cid") == "kaggle_llama_3_2" for c, p in runner.queries if "AS q0" in c)
+
+
+def test_silence_is_not_documented_never_a_verdict():
+    q = build_rule_queries({"analysisNode": "AI_Model", "applies_to": [], "must": [HITL], "must_not": [HITL]}, "catalog")
+    doc = "(a)-[muy0r0:AI_MODEL_RISK_MITIGATION_TYPE]->(muy0t0:Mitigation_Type)"   # value-free twin of the must condition
+    assert doc in q.violators and doc in q.not_documented and doc in q.satisfying
+    assert "(a)-[mny0r0:AI_MODEL_RISK_MITIGATION_TYPE]->(mny0t0:Mitigation_Type)" in q.not_documented
+    assert "AS undocumented" in q.not_documented and "$muy" not in q.violators     # the twin has no value parameter
+
+
+def test_verdicts_with_not_documented_elements():
+    met = evaluate_rule(FakeRunner(graph=GRAPH, applicable=3, satisfying=["llama"], not_documented=["chronos", "gemini"]),
+                        RULE, "catalog")
+    assert met.status == "MET" and [e["element"] for e in met.not_documented] == ["chronos", "gemini"]
+    assert chat.headline(met) == "MET: 1 of 3 applicable element(s) satisfy the requirement; 2 not documented."
+    silent = evaluate_rule(FakeRunner(graph=GRAPH, applicable=2, not_documented=["chronos", "gemini"]), RULE, "catalog")
+    assert silent.status == "NOT_DOCUMENTED" and chat.headline(silent).startswith("NOT DOCUMENTED: none of the 2")
+    bad = evaluate_rule(FakeRunner(["llama"], GRAPH, applicable=2, not_documented=["gemini"]), RULE, "catalog")
+    assert bad.status == "NOT_MET" and chat.headline(bad) == "NOT MET: 1 of 2 applicable element(s) violate the requirement; 1 not documented."
+
+
+DEV = t("User_Type", "AI_MODEL_INTENDED_USER", "Developer")
+
+
+def test_each_must_condition_is_checked_alone_so_silence_on_one_cannot_hide_a_violation_of_another():
+    q = build_rule_queries({"analysisNode": "AI_Model", "applies_to": [], "must": [DEV, HITL], "must_not": []}, "catalog")
+    for i, rel in enumerate(["AI_MODEL_INTENDED_USER", "AI_MODEL_RISK_MITIGATION_TYPE"]):
+        assert f"(a)-[mux{i}r0:{rel}]->" in q.violators          # the condition on its own, with its value
+        assert f"(a)-[muy{i}r0:{rel}]->(muy{i}t0:" in q.violators  # its value-free twin
+    assert q.params["mux00"] == "Developer" and q.params["mux10"] == "Human-in-the-loop controls"
+
+
+def test_applies_to_silence_is_counted_and_must_not_meets_have_evidence():
+    q = build_rule_queries(RULE, "catalog")
+    assert "AS silent" in q.silent_applies and "NOT EXISTS" in q.silent_applies
+    assert build_rule_queries({**RULE, "applies_to": []}, "catalog").silent_applies == ""
+    mn = build_rule_queries({"analysisNode": "AI_Model", "applies_to": [], "must": [], "must_not": [HITL]}, "catalog")
+    assert "documented" in mn.blocks and mn.blocks["documented"].edges[0][1] == "AI_MODEL_RISK_MITIGATION_TYPE (any value)"
+    runner = FakeRunner(graph=GRAPH, applicable=1, satisfying=["chronos"])
+    runner.silent = 2
+    r = evaluate_rule(runner, RULE, "catalog")
+    assert r.silent_on_applies_to == 2

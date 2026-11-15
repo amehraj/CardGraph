@@ -9,18 +9,20 @@ An extracted value is resolved in this order; the first hit wins:
   1. reference value: exact (case-insensitive, trimmed) or a listed synonym,
      then similar enough (similarity() >= MERGE_THRESHOLD)
   2. learned value: exact, then similar enough
-  3. a value that already exists as a node in the graph: exact, then similar
+  3. a new value met earlier in the same card: exact, then similar (two similar new
+     values of one card become one)
   4. otherwise the value is new and becomes a new node
-Steps 1-2 need no graph and run inside extraction (match_reference); step 3
-runs when the card is written, against the graph's current values
-(match_known). Nothing is ever deleted: an unknown value is kept.
+Steps 1-2 run inside extraction (match_reference); step 3 when the card is written
+(match_known). The graph's value nodes are not consulted: every written value is also
+learned, so the learned file is the one record of known values, and a reload matches
+as the previous load did even after the graph was emptied (owner, 2026-11-15; before,
+graph values were step 3). Nothing is ever deleted: an unknown value is kept.
 
 Card JSON Schemas name their vocabulary with "x-vocab" / "x-vocab-nullable"
 markers; load_card_schema() turns them into strings. Every vocabulary is open: a
 value outside the reference and graph values is accepted and reported as a new
 term (C1), never refused.
 """
-import difflib
 import json
 import os
 from pathlib import Path
@@ -123,13 +125,18 @@ def canonicalize(vocab: str, raw_value: str) -> str:
 # Designed by scoring every real value pair in an earlier live graph. Two traps
 # found that way: "medical" vs "non-medical" (0.78 on character ratio, opposite
 # meanings) and "Gender Classification" vs "Age Classification" (0.87, different
-# categories that share one long word).
+# categories that share one long word). Later (2026-11-15, review): two single words
+# compared by character ratio merged opposites such as Inclusion / Exclusion (0.78),
+# Supervised / Unsupervised (0.91), Encryption / Decryption (0.90); single words now
+# merge only as case or plural variants.
 
 _NEGATION_PREFIXES = ("non-", "non", "un-", "in-", "dis-", "anti-")
 _WORD_STRIP_CHARS = ".,;:!?\"'()[]{}"
 # A short term and a sentence elaborating the same term ("Human-in-the-loop controls"
 # vs "human-in-the-loop controls requiring doctor confirmation"): below exact, above threshold.
 _CONTAINMENT_SCORE = 0.9
+# The same single word in singular and plural (Researcher / researchers).
+_PLURAL_SCORE = 0.9
 MERGE_THRESHOLD = 0.75
 
 
@@ -142,11 +149,18 @@ def _tokenize(s: str) -> List[str]:
     return [w.strip(_WORD_STRIP_CHARS) for w in s.split() if w.strip(_WORD_STRIP_CHARS)]
 
 
+def _plural_pair(a: str, b: str) -> bool:
+    """One word is the regular plural of the other: -s, -es, or -y / -ies."""
+    shorter, longer = (a, b) if len(a) <= len(b) else (b, a)
+    return longer in (shorter + "s", shorter + "es") or (shorter.endswith("y") and longer == shorter[:-1] + "ies")
+
+
 def similarity(a: str, b: str) -> float:
     """How likely a and b name the same term. Negation-prefixed pairs score 0.
     Multi-word values: full word-set containment (shorter side >= 2 words) scores
-    _CONTAINMENT_SCORE, else word Jaccard. Two single words: character ratio
-    (catches case and plural variants such as Researcher / researchers)."""
+    _CONTAINMENT_SCORE, else word Jaccard. Two single words: the same word ignoring case
+    and surrounding punctuation, or its plural (Researcher / researchers); any other pair
+    scores 0, because similar spelling also joins opposites (Inclusion / Exclusion)."""
     a_norm, b_norm = a.strip().lower(), b.strip().lower()
     if a_norm == b_norm:
         return 1.0
@@ -160,7 +174,11 @@ def similarity(a: str, b: str) -> float:
             return _CONTAINMENT_SCORE
         union = a_set | b_set
         return len(a_set & b_set) / len(union) if union else 0.0
-    return difflib.SequenceMatcher(None, a_norm, b_norm).ratio()
+    if not a_words or not b_words:
+        return 0.0
+    if a_words[0] == b_words[0]:
+        return 1.0
+    return _PLURAL_SCORE if _plural_pair(a_words[0], b_words[0]) else 0.0
 
 
 def best_match(value: str, candidates: List[str]) -> Optional[str]:
@@ -188,12 +206,12 @@ def match_reference(vocab: str, raw_value: str) -> Tuple[str, bool]:
     return (similar, True) if similar else (canonical, False)
 
 
-def match_known(vocab: str, raw_value: str, graph_values: List[str]) -> str:
-    """Steps 1-4: reference first, then values already in the graph, else the value itself (new)."""
-    value, is_reference = match_reference(vocab, raw_value)
-    if is_reference:
+def match_known(vocab: str, raw_value: str, card_values: List[str]) -> str:
+    """Steps 1-4: reference, then learned, then the card's own earlier new values, else the value itself."""
+    value, is_known = match_reference(vocab, raw_value)
+    if is_known:
         return value
-    return best_match(value, graph_values) or value
+    return best_match(value, card_values) or value
 
 
 # ---- card values ------------------------------------------------------------

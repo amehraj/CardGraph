@@ -8,25 +8,85 @@ of the code imports extraction/llm_client.py, never this module directly.
 Ollama: its default context window depends on the machine (4k tokens below
 24 GiB VRAM, see docs.ollama.com/context-length) and longer prompts are cut
 silently; start it with OLLAMA_CONTEXT_LENGTH set (e.g. 32768) for long cards.
+
+Rate limit: with LOCAL_MODEL_REQUESTS_PER_MINUTE > 0, at most that many requests are
+sent in any 60 seconds (a sliding window); the next one waits. Retries are made here,
+not by the SDK (its own retries would bypass the window): up to MAX_RETRIES after a
+rate-limit, connection, timeout or server error, each waiting longer and each counted. When
+the server says how long to wait (Retry-After), that wait is used; a wait longer than
+MAX_RETRY_WAIT (e.g. a daily quota) fails at once instead of retrying in vain.
+The window is per process: the loader and the interface running at the same time each
+count their own requests.
 """
 import json
-from typing import Any, Dict, Optional
+import time
+from collections import deque
+from typing import Any, Callable, Deque, Dict, Optional
 
+import openai
 from openai import OpenAI
 
 from .. import config
 
 _client: Optional[OpenAI] = None
 MAX_RETRIES = 6
+MAX_RETRY_WAIT = 120.0  # seconds; a server asking for longer is not a passing rate limit
+_RETRYABLE = (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError)  # timeouts are connection errors
+
+
+class RateLimiter:
+    """At most `per_minute` calls in any 60 seconds; 0 means no limit."""
+
+    def __init__(self, per_minute: int, clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+        self.per_minute, self._clock, self._sleep = per_minute, clock, sleep
+        self._sent: Deque[float] = deque()
+
+    def wait(self) -> None:
+        if self.per_minute <= 0:
+            return
+        while True:
+            now = self._clock()
+            while self._sent and now - self._sent[0] >= 60.0:
+                self._sent.popleft()
+            if len(self._sent) < self.per_minute:
+                self._sent.append(now)
+                return
+            self._sleep(60.0 - (now - self._sent[0]) + 0.05)
+
+
+_limiter = RateLimiter(config.LOCAL_MODEL_REQUESTS_PER_MINUTE)
 
 
 def _get_client() -> OpenAI:
     global _client
     if _client is None:
-        # 6 retries instead of the SDK's 2: a free hosted tier answers a burst of calls with
-        # rate-limit errors, and the SDK waits longer before each retry.
-        _client = OpenAI(base_url=config.LOCAL_MODEL_BASE_URL, api_key=config.LOCAL_MODEL_API_KEY, max_retries=MAX_RETRIES)
+        _client = OpenAI(base_url=config.LOCAL_MODEL_BASE_URL, api_key=config.LOCAL_MODEL_API_KEY, max_retries=0)
     return _client
+
+
+def _retry_after(exc: Exception) -> Optional[float]:
+    """Seconds the server asked to wait (Retry-After-Ms or Retry-After in seconds), if it said."""
+    response = getattr(exc, "response", None)
+    headers = getattr(response, "headers", None) or {}
+    for name, scale in (("retry-after-ms", 0.001), ("retry-after", 1.0)):
+        try:
+            return float(headers[name]) * scale
+        except (KeyError, TypeError, ValueError):
+            continue
+    return None
+
+
+def _create(client: OpenAI, sleep: Callable[[float], None] = time.sleep, **request):
+    """One chat completion, through the rate limiter, retried on transient errors."""
+    for attempt in range(MAX_RETRIES + 1):
+        _limiter.wait()
+        try:
+            return client.chat.completions.create(**request)
+        except _RETRYABLE as exc:
+            hint = _retry_after(exc)
+            if attempt == MAX_RETRIES or (hint is not None and hint > MAX_RETRY_WAIT):
+                raise
+            sleep(hint if hint is not None else min(2 ** attempt, 60))
 
 
 def extract_structured(
@@ -71,7 +131,8 @@ def extract_structured(
     # error the caller should see rather than silently swallow.
     last_message = None
     for attempt in range(2):
-        response = client.chat.completions.create(
+        response = _create(
+            client,
             model=config.LOCAL_MODEL_NAME,
             temperature=temperature,
             messages=messages,

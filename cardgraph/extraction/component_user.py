@@ -29,7 +29,7 @@ def _call(prompt: str, schema: dict, what: str) -> dict:
 
 def _result(node_label: str, doc, values, provenance, unsupported, claims) -> ExtractionResult:
     return ExtractionResult(node_label, doc.doc_id, uuid.uuid4().hex, config.ACTIVE_MODEL_SNAPSHOT, vocabulary.TEMPLATE_VERSION,
-                            values, provenance, unsupported, [], doc, claims)
+                            values, provenance, unsupported, {}, doc, claims)
 
 
 def extract_component_from_text(raw_text: str, doc_id: str, graph_values: Dict[str, List[str]]) -> ExtractionResult:

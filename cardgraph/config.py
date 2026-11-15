@@ -16,6 +16,8 @@ LOCAL_MODEL_NAME = os.environ.get("LOCAL_MODEL_NAME", "qwen2.5:7b-instruct")
 # `or`, not a get() default: a blank `LOCAL_MODEL_API_KEY=` line must also fall back,
 # because the openai SDK rejects an empty api_key.
 LOCAL_MODEL_API_KEY = os.environ.get("LOCAL_MODEL_API_KEY") or "local"
+# Most requests per minute to the local backend's server (e.g. a free hosted tier); 0 = no limit.
+LOCAL_MODEL_REQUESTS_PER_MINUTE = int(os.environ.get("LOCAL_MODEL_REQUESTS_PER_MINUTE") or "0")
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 CLAUDE_MODEL_SNAPSHOT = os.environ.get("CLAUDE_MODEL_SNAPSHOT") or "claude-sonnet-5-5"
 ACTIVE_MODEL_SNAPSHOT = LOCAL_MODEL_NAME if LLM_BACKEND == "local" else CLAUDE_MODEL_SNAPSHOT

@@ -61,7 +61,7 @@ class ExtractionResult:
     values: Dict[str, Any]
     provenance: Dict[str, FieldProvenance]
     unsupported_items: List[UnsupportedItem] = field(default_factory=list)
-    failed_sections: List[str] = field(default_factory=list)  # "<section>: <reason>" per section whose call failed
+    failed_sections: Dict[str, str] = field(default_factory=dict)  # section -> reason, per section whose call failed
     normalized_doc: NormalizedDocument = None
     claims: List[Claim] = field(default_factory=list)
 
@@ -157,13 +157,13 @@ def extract_card_from_text(raw_text: str, node_label: str, doc_id: str) -> Extra
     values: Dict[str, Any] = {}
     provenance: Dict[str, FieldProvenance] = {}
     unsupported: List[UnsupportedItem] = []
-    failed: List[str] = []
+    failed: Dict[str, str] = {}
     claims: List[Claim] = []
     for section in prompts.SECTIONS:
         try:
             section_values, spans, section_claims = _extract_section(doc, node_label, section, unsupported)
         except ExtractionCallFailed as exc:
-            failed.append(str(exc)[:300])  # "<section>: <reason>", so the cause is visible on the card
+            failed[section] = str(exc).removeprefix(f"{section}: ")[:300]  # the cause, visible on the card
             values[section] = {k: (list(v) if isinstance(v, list) else v) for k, v in _EMPTY_VALUES[section].items()}
             provenance[section] = FieldProvenance(section, NOT_DOCUMENTED, [])
             continue

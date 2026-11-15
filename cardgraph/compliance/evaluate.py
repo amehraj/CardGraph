@@ -6,11 +6,14 @@ query from the rule and it runs read-only. Two modes (see cypher.py):
   is one card in one system.
 - "catalog": every card, no systems and no date.
 
-- MET       at least one element is applicable and every applicable element satisfies the rule
-- NOT_MET   at least one applicable element violates it; each violator comes with the
-            source quotes of the claims that made it applicable / violating
-- NO_MATCH  nothing the rule applies to was found (at that moment), so nothing was checked
-            (not reported as MET: "all of none" would read like a pass)
+- MET            no applicable element violates it and at least one meets it; elements silent
+                 on the attribute are listed as not documented
+- NOT_MET        at least one applicable element violates it; each violator comes with the
+                 source quotes of the claims that made it applicable / violating
+- NOT_DOCUMENTED elements are applicable, but every one is silent on the attribute the rule is
+                 about (no value at all, or that section failed): silence decides nothing
+- NO_MATCH       nothing the rule applies to was found (at that moment), so nothing was checked
+                 (not reported as MET: "all of none" would read like a pass)
 In systems mode the result also counts cards a system links to but not at D
 (link not started yet / ended), and warns about references a system cannot resolve at D
 (the referenced card is not used by that system then; the reference is ignored).
@@ -37,6 +40,8 @@ class Result:
     applicable: int = 0
     violators: List[Dict[str, Any]] = field(default_factory=list)
     satisfying: List[Dict[str, Any]] = field(default_factory=list)  # applicable elements that meet the rule, with quotes
+    not_documented: List[Dict[str, Any]] = field(default_factory=list)  # applicable elements silent on the rule's attribute
+    silent_on_applies_to: int = 0  # elements in scope that state nothing about the applies_to attribute(s)
     not_yet_valid: int = 0
     ended: int = 0
     warnings: List[str] = field(default_factory=list)
@@ -118,9 +123,18 @@ def evaluate_rule(run: Runner, rule: dict, mode: str = "systems", asof: Optional
         result.violators.append({**v, "evidence": _evidence(run, queries, v, params, ("applies_to", "must_not"))})
     for e in run(queries.satisfying, **params):
         e = {k: e[k] for k in ("element", "system", "system_id")}
-        result.satisfying.append({**e, "evidence": _evidence(run, queries, e, params, ("applies_to", "must"))})
+        result.satisfying.append({**e, "evidence": _evidence(run, queries, e, params, ("applies_to", "must", "documented"))})
+    for e in run(queries.not_documented, **params):
+        e = {k: e[k] for k in ("element", "system", "system_id")}
+        result.not_documented.append({**e, "evidence": _evidence(run, queries, e, params, ("applies_to",))})
+    if queries.silent_applies:
+        result.silent_on_applies_to = run(queries.silent_applies, **params)[0]["silent"]
     if result.violators:
         result.status = "NOT_MET"
+    elif result.satisfying:
+        result.status = "MET"
+    elif result.not_documented:
+        result.status = "NOT_DOCUMENTED"
     elif result.applicable == 0:
         result.status = "NO_MATCH"
     if mode == "systems":
