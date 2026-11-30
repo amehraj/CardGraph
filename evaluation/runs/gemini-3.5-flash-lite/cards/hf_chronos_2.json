@@ -1,0 +1,85 @@
+{
+  "card_id": "hf_chronos_2",
+  "label": "AI_Model",
+  "name": "Chronos-2",
+  "organization": "Amazon",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "chronos-2",
+      "hf chronos 2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/ai_model/hf_chronos_2.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types"
+    ],
+    "ai_model_id": "ai_model_hf_chronos_2",
+    "card_id": "hf_chronos_2",
+    "extraction_run_id": "bb2977d7-fb1d-4e6c-9223-e2e521de640a",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-11-30T08:56:13.442308000+00:00",
+    "c2_claims": 7,
+    "c3_agreement": 0.909,
+    "name": "Chronos-2",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "zero-shot forecasting",
+      "quote": "Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "univariate tasks",
+      "quote": "It supports univariate, multivariate, and covariate-informed tasks within a single architecture."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multivariate tasks",
+      "quote": "It supports univariate, multivariate, and covariate-informed tasks within a single architecture."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "covariate-informed tasks",
+      "quote": "It supports univariate, multivariate, and covariate-informed tasks within a single architecture."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multi-step-ahead quantile forecasting",
+      "quote": "Chronos-2 produces multi-step-ahead quantile forecasts and uses a group attention mechanism for efficient in-context learning across related series and covariates."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "time series forecasting",
+      "quote": "Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "If you find Chronos-2 useful for your research, please consider citing the associated paper:"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "TRAINED_ON",
+      "target": "hf_chronos_datasets",
+      "quote": "Chronos Datasets"
+    }
+  ],
+  "access_roles": []
+}

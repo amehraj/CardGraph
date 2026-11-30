@@ -1,0 +1,181 @@
+{
+  "card_id": "hf_qwen3_0_6b",
+  "label": "AI_Model",
+  "name": "Qwen3-0.6B",
+  "organization": "Qwen",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "hf qwen3 0 6b",
+      "qwen3-0.6b"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/ai_model/hf_qwen3_0_6b.md",
+    "c2_unsupported": 1,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "intended_use.user_types",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_hf_qwen3_0_6b",
+    "card_id": "hf_qwen3_0_6b",
+    "extraction_run_id": "a85db9d3-1293-4b68-b26a-3dfb4d1e5e0d",
+    "c2_unsupported_rate": 0.048,
+    "c3_k": 3,
+    "added_at": "2026-11-30T08:58:12.291145000+00:00",
+    "c2_claims": 20,
+    "c3_agreement": 0.545,
+    "name": "Qwen3-0.6B",
+    "c1_new_terms": [
+      "intended_use.use_types: general-purpose dialogue",
+      "intended_use.use_types: code generation",
+      "intended_use.use_types: translation",
+      "intended_use.use_types: multilingual instruction following",
+      "intended_use.use_types: agent-based tasks",
+      "intended_use.domains: coding",
+      "intended_use.domains: math",
+      "intended_use.domains: complex logical reasoning",
+      "intended_use.domains: creative writing",
+      "intended_use.domains: role-playing",
+      "intended_use.domains: multi-turn dialogues",
+      "intended_use.domains: instruction following",
+      "intended_use.domains: programming competitions",
+      "risk.factors: greedy decoding",
+      "risk.factors: language mixing",
+      "risk.factors: decrease in model performance",
+      "risk.mitigation_types: presence penalty setting",
+      "risk.mitigation_types: sampling parameters setting",
+      "risk.mitigation_types: presence penalty adjustment"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "general-purpose dialogue",
+      "quote": "efficient, general-purpose dialogue"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "code generation",
+      "quote": "code generation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "translation",
+      "quote": "multilingual instruction following and translation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multilingual instruction following",
+      "quote": "multilingual instruction following and translation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agent-based tasks",
+      "quote": "complex agent-based tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Developer",
+      "quote": "developers"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "greedy decoding",
+      "quote": "greedy decoding, as it can lead to performance degradation and endless repetitions."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "language mixing",
+      "quote": "language mixing"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "decrease in model performance",
+      "quote": "slight decrease in model performance"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "presence penalty setting",
+      "quote": "set the `presence_penalty` to 1.5."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "sampling parameters setting",
+      "quote": "optimal sampling parameters"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "presence penalty adjustment",
+      "quote": "adjust the presence_penalty parameter between 0 and 2 to reduce endless repetitions."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "programming competitions",
+      "quote": "math and programming competitions"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "coding",
+      "quote": "complex logical reasoning, math, and coding"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "math",
+      "quote": "complex logical reasoning, math, and coding"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "complex logical reasoning",
+      "quote": "complex logical reasoning, math, and coding"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "creative writing",
+      "quote": "creative writing, role-playing, multi-turn dialogues, and instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "role-playing",
+      "quote": "creative writing, role-playing, multi-turn dialogues, and instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "multi-turn dialogues",
+      "quote": "creative writing, role-playing, multi-turn dialogues, and instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "instruction following",
+      "quote": "creative writing, role-playing, multi-turn dialogues, and instruction following"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

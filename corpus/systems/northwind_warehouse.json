@@ -1,0 +1,14 @@
+{
+  "system": "Northwind Warehouse Automation",
+  "organization": "Northwind Retail",
+  "links": [
+    {"card": "mg_gemini_robotics_er_2",  "valid_from": "2026-02-01", "valid_to": null},
+    {"card": "picking_robot_controller", "valid_from": "2026-02-01", "valid_to": null},
+    {"card": "kaggle_segment_anything",  "valid_from": "2026-03-01", "valid_to": null},
+    {"card": "shelf_image_inspector",    "valid_from": "2026-03-01", "valid_to": null},
+    {"card": "hf_deepseek_v4_pro",       "valid_from": "2026-04-01", "valid_to": null},
+    {"card": "operations_report_writer", "valid_from": "2026-04-01", "valid_to": null},
+    {"card": "warehouse_operator_1",     "valid_from": "2026-02-01", "valid_to": null},
+    {"card": "analyst_1",                "valid_from": "2026-04-01", "valid_to": null}
+  ]
+}

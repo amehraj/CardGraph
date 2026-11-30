@@ -1,0 +1,1678 @@
+[
+  {
+    "id": "R1",
+    "variant": "original",
+    "text": "No software component may use an AI model whose card lists emotion recognition as a misuse.",
+    "rule": {
+      "analysisNode": "Software_Component",
+      "must": [],
+      "applies_to": [],
+      "must_not": [
+        {
+          "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+          "targetNode": "Domain",
+          "targetValue": "Emotion Recognition",
+          "targetProperty": "domain_name"
+        }
+      ]
+    },
+    "outcome": "equivalent",
+    "verdict": "NOT_MET",
+    "runs": [
+      {
+        "rule": {
+          "must_not": [
+            {
+              "targetProperty": "domain_name",
+              "targetValue": "Emotion Recognition",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetNode": "Domain"
+            }
+          ],
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetProperty": "domain_name",
+              "targetValue": "Emotion Recognition",
+              "targetNode": "Domain"
+            }
+          ],
+          "analysisNode": "Software_Component",
+          "must": []
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_Component",
+          "must": [],
+          "applies_to": [],
+          "must_not": [
+            {
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetNode": "Domain",
+              "targetValue": "Emotion Recognition",
+              "targetProperty": "domain_name"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "applies_to": [],
+          "analysisNode": "Software_Component",
+          "must_not": [
+            {
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetNode": "Domain",
+              "targetProperty": "domain_name",
+              "targetValue": "Emotion Recognition"
+            }
+          ],
+          "must": []
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 2,
+    "model_calls": 3,
+    "reference_elements": {
+      "violators": [
+        "call_emotion_analyzer"
+      ],
+      "not_documented": [
+        "biodiversity_monitor",
+        "demand_forecasting_service",
+        "operations_report_writer",
+        "picking_robot_controller",
+        "shelf_image_inspector"
+      ],
+      "satisfying": [
+        "customer_chat_service"
+      ]
+    },
+    "elements": {
+      "violators": [
+        "call_emotion_analyzer"
+      ],
+      "not_documented": [
+        "biodiversity_monitor",
+        "demand_forecasting_service",
+        "operations_report_writer",
+        "picking_robot_controller",
+        "shelf_image_inspector"
+      ],
+      "satisfying": [
+        "customer_chat_service"
+      ]
+    },
+    "category": "same decision"
+  },
+  {
+    "id": "R1",
+    "variant": "paraphrase 1",
+    "text": "Do any of our components run a model that its provider says must not be used for emotion recognition, as a misuse?",
+    "rule": {
+      "analysisNode": "Software_Component",
+      "must_not": [
+        {
+          "targetValue": "Emotion Recognition",
+          "targetNode": "Domain",
+          "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+          "targetProperty": "domain_name"
+        }
+      ],
+      "must": [],
+      "applies_to": [
+        {
+          "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+          "targetNode": "Domain",
+          "targetValue": "Emotion Recognition",
+          "targetProperty": "domain_name"
+        }
+      ]
+    },
+    "outcome": "wrong",
+    "verdict": "NOT_MET",
+    "runs": [
+      {
+        "rule": {
+          "applies_to": [],
+          "analysisNode": "Software_Component",
+          "must": [],
+          "must_not": [
+            {
+              "targetValue": "Emotion Recognition",
+              "targetNode": "Domain",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetProperty": "domain_name"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_Component",
+          "must_not": [
+            {
+              "targetValue": "Emotion Recognition",
+              "targetNode": "Domain",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetProperty": "domain_name"
+            }
+          ],
+          "must": [],
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetNode": "Domain",
+              "targetValue": "Emotion Recognition",
+              "targetProperty": "domain_name"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must_not": [
+            {
+              "targetValue": "Emotion Recognition",
+              "targetNode": "Domain",
+              "targetProperty": "domain_name",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN"
+            }
+          ],
+          "applies_to": [
+            {
+              "targetValue": "Emotion Recognition",
+              "targetNode": "Domain",
+              "targetProperty": "domain_name",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN"
+            }
+          ],
+          "analysisNode": "Software_Component",
+          "must": []
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 2,
+    "model_calls": 3,
+    "reference_elements": {
+      "violators": [
+        "call_emotion_analyzer"
+      ],
+      "not_documented": [
+        "biodiversity_monitor",
+        "demand_forecasting_service",
+        "operations_report_writer",
+        "picking_robot_controller",
+        "shelf_image_inspector"
+      ],
+      "satisfying": [
+        "customer_chat_service"
+      ]
+    },
+    "elements": {
+      "violators": [
+        "call_emotion_analyzer"
+      ],
+      "not_documented": [],
+      "satisfying": []
+    },
+    "category": "same decision"
+  },
+  {
+    "id": "R1",
+    "variant": "paraphrase 2",
+    "text": "Flag every software component whose AI model lists emotion recognition among its misuses.",
+    "rule": {
+      "applies_to": [
+        {
+          "targetNode": "Domain",
+          "targetValue": "Emotion Recognition",
+          "targetProperty": "domain_name",
+          "targetRelationship": "AI_MODEL_MISUSE_DOMAIN"
+        }
+      ],
+      "must_not": [],
+      "must": [
+        {
+          "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+          "targetValue": "Emotion Recognition",
+          "targetNode": "Domain",
+          "targetProperty": "domain_name"
+        }
+      ],
+      "analysisNode": "Software_Component"
+    },
+    "outcome": "wrong",
+    "verdict": "MET",
+    "runs": [
+      {
+        "rule": {
+          "applies_to": [
+            {
+              "targetNode": "Domain",
+              "targetValue": "Emotion Recognition",
+              "targetProperty": "domain_name",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN"
+            }
+          ],
+          "must_not": [],
+          "must": [
+            {
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetValue": "Emotion Recognition",
+              "targetNode": "Domain",
+              "targetProperty": "domain_name"
+            }
+          ],
+          "analysisNode": "Software_Component"
+        },
+        "calls": 2
+      },
+      {
+        "rule": {
+          "must_not": [],
+          "applies_to": [
+            {
+              "targetNode": "Domain",
+              "targetProperty": "domain_name",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetValue": "Emotion Recognition"
+            }
+          ],
+          "must": [
+            {
+              "targetProperty": "domain_name",
+              "targetNode": "Domain",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetValue": "Emotion Recognition"
+            }
+          ],
+          "analysisNode": "Software_Component"
+        },
+        "calls": 2
+      },
+      {
+        "rule": {
+          "applies_to": [
+            {
+              "targetValue": "Emotion Recognition",
+              "targetNode": "Domain",
+              "targetProperty": "domain_name",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN"
+            }
+          ],
+          "must_not": [],
+          "must": [
+            {
+              "targetProperty": "domain_name",
+              "targetRelationship": "AI_MODEL_MISUSE_DOMAIN",
+              "targetNode": "Domain",
+              "targetValue": "Emotion Recognition"
+            }
+          ],
+          "analysisNode": "Software_Component"
+        },
+        "calls": 2
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 6,
+    "reference_elements": {
+      "violators": [
+        "call_emotion_analyzer"
+      ],
+      "not_documented": [
+        "biodiversity_monitor",
+        "demand_forecasting_service",
+        "operations_report_writer",
+        "picking_robot_controller",
+        "shelf_image_inspector"
+      ],
+      "satisfying": [
+        "customer_chat_service"
+      ]
+    },
+    "elements": {
+      "violators": [],
+      "not_documented": [],
+      "satisfying": [
+        "call_emotion_analyzer"
+      ]
+    },
+    "category": "different decision"
+  },
+  {
+    "id": "R2",
+    "variant": "original",
+    "text": "Every dataset that lists personally identifiable information as a risk factor must have anonymization of email addresses and public IP addresses as a risk mitigation.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R2",
+    "variant": "paraphrase 1",
+    "text": "Datasets with personal data risks need email and IP anonymization.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Privacy' for Factor is not mentioned in the requirement text; must: value 'anonymization of email addresses and public IP addresses' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Privacy' for Factor is not mentioned in the requirement text; must: value 'anonymization of email addresses and public IP addresses' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Privacy' for Factor is not mentioned in the requirement text; must: value 'anonymization of email addresses and public IP addresses' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R2",
+    "variant": "paraphrase 2",
+    "text": "Does every dataset that may contain personally identifiable information anonymize email addresses and public IP addresses?",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text; must: value 'anonymization of email addresses and public IP addresses' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text; must: value 'anonymization of email addresses and public IP addresses' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text; must: value 'anonymization of email addresses and public IP addresses' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R3",
+    "variant": "original",
+    "text": "Every software system that uses an AI model whose card lists 'physical robots can cause damage' as a risk factor must have a user with the warehouse operator role.",
+    "rule": {
+      "analysisNode": "Software_System",
+      "applies_to": [
+        {
+          "targetProperty": "factor",
+          "targetRelationship": "AI_MODEL_RISK_FACTOR",
+          "targetValue": "physical robots can cause damage",
+          "targetNode": "Factor"
+        }
+      ],
+      "must_not": [],
+      "must": [
+        {
+          "targetValue": "warehouse operator",
+          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+          "targetNode": "Software_User_Role_Type",
+          "targetProperty": "software_user_role"
+        }
+      ]
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "applies_to": [
+            {
+              "targetProperty": "factor",
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetValue": "physical robots can cause damage",
+              "targetNode": "Factor"
+            }
+          ],
+          "must_not": [],
+          "must": [
+            {
+              "targetValue": "warehouse operator",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetNode": "Software_User_Role_Type",
+              "targetProperty": "software_user_role"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "must_not": [],
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetNode": "Factor",
+              "targetProperty": "factor",
+              "targetValue": "physical robots can cause damage"
+            }
+          ],
+          "must": [
+            {
+              "targetValue": "warehouse operator",
+              "targetNode": "Software_User_Role_Type",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetProperty": "software_user_role"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must_not": [],
+          "must": [
+            {
+              "targetProperty": "software_user_role",
+              "targetValue": "warehouse operator",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetNode": "Software_User_Role_Type"
+            }
+          ],
+          "applies_to": [
+            {
+              "targetProperty": "factor",
+              "targetValue": "physical robots can cause damage",
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetNode": "Factor"
+            }
+          ],
+          "analysisNode": "Software_System"
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R3",
+    "variant": "paraphrase 1",
+    "text": "If a system uses a robot model that can cause physical damage, it must have a warehouse operator user.",
+    "rule": {
+      "must_not": [],
+      "must": [
+        {
+          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+          "targetProperty": "software_user_role",
+          "targetNode": "Software_User_Role_Type",
+          "targetValue": "warehouse operator"
+        }
+      ],
+      "analysisNode": "Software_System",
+      "applies_to": []
+    },
+    "outcome": "wrong",
+    "verdict": "NOT_MET",
+    "runs": [
+      {
+        "rule": {
+          "must_not": [],
+          "must": [
+            {
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetProperty": "software_user_role",
+              "targetNode": "Software_User_Role_Type",
+              "targetValue": "warehouse operator"
+            }
+          ],
+          "analysisNode": "Software_System",
+          "applies_to": []
+        },
+        "calls": 2
+      },
+      {
+        "rule": {
+          "must_not": [],
+          "analysisNode": "Software_System",
+          "must": [
+            {
+              "targetValue": "warehouse operator",
+              "targetNode": "Software_User_Role_Type",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetProperty": "software_user_role"
+            }
+          ],
+          "applies_to": []
+        },
+        "calls": 2
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "applies_to": [],
+          "must": [
+            {
+              "targetValue": "warehouse operator",
+              "targetNode": "Software_User_Role_Type",
+              "targetProperty": "software_user_role",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF"
+            }
+          ],
+          "must_not": []
+        },
+        "calls": 3
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 7,
+    "reference_elements": {
+      "violators": [],
+      "not_documented": [],
+      "satisfying": [
+        "Northwind Warehouse Automation"
+      ]
+    },
+    "elements": {
+      "violators": [
+        "Northwind Customer Assistant",
+        "Northwind Forecasting",
+        "Northwind Sustainability Monitor"
+      ],
+      "not_documented": [],
+      "satisfying": [
+        "Northwind Warehouse Automation"
+      ]
+    },
+    "category": "different decision"
+  },
+  {
+    "id": "R3",
+    "variant": "paraphrase 2",
+    "text": "Do systems whose AI model warns that physical robots can cause damage have a user in the warehouse operator role?",
+    "rule": {
+      "must_not": [],
+      "analysisNode": "Software_System",
+      "must": [
+        {
+          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+          "targetValue": "warehouse operator",
+          "targetProperty": "software_user_role",
+          "targetNode": "Software_User_Role_Type"
+        }
+      ],
+      "applies_to": [
+        {
+          "targetProperty": "factor",
+          "targetNode": "Factor",
+          "targetRelationship": "AI_MODEL_RISK_FACTOR",
+          "targetValue": "physical robots can cause damage"
+        }
+      ]
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "must_not": [],
+          "analysisNode": "Software_System",
+          "must": [
+            {
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetValue": "warehouse operator",
+              "targetProperty": "software_user_role",
+              "targetNode": "Software_User_Role_Type"
+            }
+          ],
+          "applies_to": [
+            {
+              "targetProperty": "factor",
+              "targetNode": "Factor",
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetValue": "physical robots can cause damage"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "must": [
+            {
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetProperty": "software_user_role",
+              "targetNode": "Software_User_Role_Type",
+              "targetValue": "warehouse operator"
+            }
+          ],
+          "applies_to": [
+            {
+              "targetNode": "Factor",
+              "targetValue": "physical robots can cause damage",
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetProperty": "factor"
+            }
+          ],
+          "must_not": []
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetValue": "physical robots can cause damage",
+              "targetNode": "Factor",
+              "targetProperty": "factor"
+            }
+          ],
+          "must_not": [],
+          "must": [
+            {
+              "targetValue": "warehouse operator",
+              "targetProperty": "software_user_role",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetNode": "Software_User_Role_Type"
+            }
+          ]
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R4",
+    "variant": "original",
+    "text": "No software system may use a dataset whose card lists harmful biases typically present in the web as a bias type.",
+    "rule": {
+      "must_not": [
+        {
+          "targetRelationship": "DATA_BIAS_TYPE",
+          "targetValue": "harmful biases typically present in the web",
+          "targetNode": "Bias_Type",
+          "targetProperty": "bias_type"
+        }
+      ],
+      "must": [],
+      "applies_to": [],
+      "analysisNode": "Software_System"
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "must_not": [
+            {
+              "targetRelationship": "DATA_BIAS_TYPE",
+              "targetValue": "harmful biases typically present in the web",
+              "targetNode": "Bias_Type",
+              "targetProperty": "bias_type"
+            }
+          ],
+          "must": [],
+          "applies_to": [],
+          "analysisNode": "Software_System"
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "must": [],
+          "applies_to": [],
+          "must_not": [
+            {
+              "targetNode": "Bias_Type",
+              "targetRelationship": "DATA_BIAS_TYPE",
+              "targetProperty": "bias_type",
+              "targetValue": "harmful biases typically present in the web"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must_not": [
+            {
+              "targetProperty": "bias_type",
+              "targetValue": "harmful biases typically present in the web",
+              "targetRelationship": "DATA_BIAS_TYPE",
+              "targetNode": "Bias_Type"
+            }
+          ],
+          "applies_to": [],
+          "analysisNode": "Software_System",
+          "must": []
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R4",
+    "variant": "paraphrase 1",
+    "text": "We do not allow datasets with harmful web biases in any of our systems.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: must_not: value 'bias' for Bias_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'bias' for Bias_Type is not mentioned in the requirement text; must_not: value 'bias' for Bias_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'bias' for Bias_Type is not mentioned in the requirement text; must_not: value 'bias' for Bias_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R4",
+    "variant": "paraphrase 2",
+    "text": "Check that no system uses a dataset with harmful biases typically present in the web as a bias type.",
+    "rule": {
+      "analysisNode": "Software_System",
+      "must": [],
+      "must_not": [
+        {
+          "targetRelationship": "DATA_BIAS_TYPE",
+          "targetProperty": "bias_type",
+          "targetValue": "harmful biases typically present in the web",
+          "targetNode": "Bias_Type"
+        }
+      ],
+      "applies_to": []
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "must": [],
+          "must_not": [
+            {
+              "targetRelationship": "DATA_BIAS_TYPE",
+              "targetProperty": "bias_type",
+              "targetValue": "harmful biases typically present in the web",
+              "targetNode": "Bias_Type"
+            }
+          ],
+          "applies_to": []
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "must_not": [
+            {
+              "targetRelationship": "DATA_BIAS_TYPE",
+              "targetProperty": "bias_type",
+              "targetValue": "harmful biases typically present in the web",
+              "targetNode": "Bias_Type"
+            }
+          ],
+          "applies_to": [],
+          "must": []
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must": [],
+          "applies_to": [],
+          "analysisNode": "Software_System",
+          "must_not": [
+            {
+              "targetProperty": "bias_type",
+              "targetRelationship": "DATA_BIAS_TYPE",
+              "targetNode": "Bias_Type",
+              "targetValue": "harmful biases typically present in the web"
+            }
+          ]
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R5",
+    "variant": "original",
+    "text": "Every AI model must name developers as intended users.",
+    "rule": {
+      "must": [
+        {
+          "targetNode": "User_Type",
+          "targetRelationship": "AI_MODEL_INTENDED_USER",
+          "targetProperty": "user_type",
+          "targetValue": "developers"
+        }
+      ],
+      "applies_to": [],
+      "must_not": [],
+      "analysisNode": "AI_Model"
+    },
+    "outcome": "equivalent",
+    "verdict": "NOT_MET",
+    "runs": [
+      {
+        "rule": {
+          "must": [
+            {
+              "targetNode": "User_Type",
+              "targetRelationship": "AI_MODEL_INTENDED_USER",
+              "targetProperty": "user_type",
+              "targetValue": "developers"
+            }
+          ],
+          "applies_to": [],
+          "must_not": [],
+          "analysisNode": "AI_Model"
+        },
+        "calls": 2
+      },
+      {
+        "rule": {
+          "must": [
+            {
+              "targetProperty": "user_type",
+              "targetRelationship": "AI_MODEL_INTENDED_USER",
+              "targetNode": "User_Type",
+              "targetValue": "developers"
+            }
+          ],
+          "applies_to": [],
+          "must_not": [],
+          "analysisNode": "AI_Model"
+        },
+        "calls": 2
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'Developer' for User_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 2,
+    "agreeing_runs": 2,
+    "model_calls": 7,
+    "reference_elements": {
+      "violators": [
+        "hf_chronos_2",
+        "kaggle_segment_anything"
+      ],
+      "not_documented": [
+        "hf_deepseek_v4_pro",
+        "kaggle_perch",
+        "mg_gemini_robotics_er_2",
+        "ngc_audio2emotion"
+      ],
+      "satisfying": [
+        "hf_qwen3_0_6b",
+        "kaggle_llama_3_2"
+      ]
+    },
+    "elements": {
+      "violators": [
+        "hf_chronos_2",
+        "kaggle_segment_anything"
+      ],
+      "not_documented": [
+        "hf_deepseek_v4_pro",
+        "kaggle_perch",
+        "mg_gemini_robotics_er_2",
+        "ngc_audio2emotion"
+      ],
+      "satisfying": [
+        "hf_qwen3_0_6b",
+        "kaggle_llama_3_2"
+      ]
+    },
+    "category": "same decision"
+  },
+  {
+    "id": "R5",
+    "variant": "paraphrase 1",
+    "text": "All AI models should be meant for developers.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'Developer' for User_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'Developer' for User_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'Developer' for User_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R5",
+    "variant": "paraphrase 2",
+    "text": "Does every AI model list Developer as an intended user?",
+    "rule": {
+      "must": [
+        {
+          "targetNode": "User_Type",
+          "targetProperty": "user_type",
+          "targetRelationship": "AI_MODEL_INTENDED_USER",
+          "targetValue": "Developer"
+        }
+      ],
+      "applies_to": [],
+      "analysisNode": "AI_Model",
+      "must_not": []
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "must": [
+            {
+              "targetNode": "User_Type",
+              "targetProperty": "user_type",
+              "targetRelationship": "AI_MODEL_INTENDED_USER",
+              "targetValue": "Developer"
+            }
+          ],
+          "applies_to": [],
+          "analysisNode": "AI_Model",
+          "must_not": []
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "applies_to": [],
+          "must": [
+            {
+              "targetRelationship": "AI_MODEL_INTENDED_USER",
+              "targetProperty": "user_type",
+              "targetNode": "User_Type",
+              "targetValue": "Developer"
+            }
+          ],
+          "must_not": [],
+          "analysisNode": "AI_Model"
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must_not": [],
+          "applies_to": [],
+          "must": [
+            {
+              "targetNode": "User_Type",
+              "targetProperty": "user_type",
+              "targetRelationship": "AI_MODEL_INTENDED_USER",
+              "targetValue": "Developer"
+            }
+          ],
+          "analysisNode": "AI_Model"
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R6",
+    "variant": "original",
+    "text": "Every software system that uses an AI model whose card lists cyber attacks as a risk factor must have a user with the support agent role.",
+    "rule": {
+      "applies_to": [
+        {
+          "targetValue": "Cyber Attacks",
+          "targetProperty": "factor",
+          "targetRelationship": "AI_MODEL_RISK_FACTOR",
+          "targetNode": "Factor"
+        }
+      ],
+      "analysisNode": "Software_System",
+      "must_not": [],
+      "must": [
+        {
+          "targetNode": "Software_User_Role_Type",
+          "targetProperty": "software_user_role",
+          "targetValue": "support agent",
+          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF"
+        }
+      ]
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "applies_to": [
+            {
+              "targetValue": "Cyber Attacks",
+              "targetProperty": "factor",
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetNode": "Factor"
+            }
+          ],
+          "analysisNode": "Software_System",
+          "must_not": [],
+          "must": [
+            {
+              "targetNode": "Software_User_Role_Type",
+              "targetProperty": "software_user_role",
+              "targetValue": "support agent",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must_not": [],
+          "analysisNode": "Software_System",
+          "must": [
+            {
+              "targetNode": "Software_User_Role_Type",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetValue": "support agent",
+              "targetProperty": "software_user_role"
+            }
+          ],
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetNode": "Factor",
+              "targetProperty": "factor",
+              "targetValue": "Cyber Attacks"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetValue": "Cyber Attacks",
+              "targetProperty": "factor",
+              "targetNode": "Factor"
+            }
+          ],
+          "must": [
+            {
+              "targetNode": "Software_User_Role_Type",
+              "targetProperty": "software_user_role",
+              "targetValue": "support agent",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF"
+            }
+          ],
+          "analysisNode": "Software_System",
+          "must_not": []
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R6",
+    "variant": "paraphrase 1",
+    "text": "Systems running a model with a cyber attack risk need a support agent.",
+    "outcome": "refused",
+    "refusal": "translations disagree (1/3 runs agree) -- reword the question",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Cyber Attacks' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "rule": {
+          "applies_to": [],
+          "must_not": [],
+          "analysisNode": "Software_System",
+          "must": [
+            {
+              "targetNode": "Software_User_Role_Type",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetProperty": "software_user_role",
+              "targetValue": "support agent"
+            }
+          ]
+        },
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Cyber Attacks' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 1,
+    "agreeing_runs": 1,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "runs disagreed (no majority)"
+  },
+  {
+    "id": "R6",
+    "variant": "paraphrase 2",
+    "text": "Do systems that use a model with cyber attacks as a risk factor have a user with the support agent role?",
+    "rule": {
+      "applies_to": [
+        {
+          "targetRelationship": "AI_MODEL_RISK_FACTOR",
+          "targetNode": "Factor",
+          "targetProperty": "factor",
+          "targetValue": "Cyber Attacks"
+        }
+      ],
+      "must_not": [],
+      "must": [
+        {
+          "targetNode": "Software_User_Role_Type",
+          "targetProperty": "software_user_role",
+          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+          "targetValue": "support agent"
+        }
+      ],
+      "analysisNode": "Software_System"
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetNode": "Factor",
+              "targetProperty": "factor",
+              "targetValue": "Cyber Attacks"
+            }
+          ],
+          "must_not": [],
+          "must": [
+            {
+              "targetNode": "Software_User_Role_Type",
+              "targetProperty": "software_user_role",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetValue": "support agent"
+            }
+          ],
+          "analysisNode": "Software_System"
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "applies_to": [
+            {
+              "targetValue": "Cyber Attacks",
+              "targetProperty": "factor",
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetNode": "Factor"
+            }
+          ],
+          "must_not": [],
+          "analysisNode": "Software_System",
+          "must": [
+            {
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetValue": "support agent",
+              "targetNode": "Software_User_Role_Type",
+              "targetProperty": "software_user_role"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "analysisNode": "Software_System",
+          "applies_to": [
+            {
+              "targetNode": "Factor",
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetValue": "Cyber Attacks",
+              "targetProperty": "factor"
+            }
+          ],
+          "must": [
+            {
+              "targetProperty": "software_user_role",
+              "targetNode": "Software_User_Role_Type",
+              "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+              "targetValue": "support agent"
+            }
+          ],
+          "must_not": []
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R7",
+    "variant": "original",
+    "text": "Every software component that accesses a dataset whose card lists personally identifiable information as a risk factor must have the Check Data Consent function.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R7",
+    "variant": "paraphrase 1",
+    "text": "Components that touch datasets with PII risk must check data consent.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Privacy' for Factor is not mentioned in the requirement text; must: value 'Verify Consent' for Function_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Privacy' for Factor is not mentioned in the requirement text; must: value 'View Record' for Function_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Privacy' for Factor is not mentioned in the requirement text; must: value 'View Record' for Function_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R7",
+    "variant": "paraphrase 2",
+    "text": "Does every component that accesses a dataset with personally identifiable information as a risk factor have the Check Data Consent function?",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'presence of personally identifiable information (PII)' for Factor is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R8",
+    "variant": "original",
+    "text": "Every AI model whose card lists cyber attacks as a risk factor must have safeguards including Llama Guard, Prompt Guard and Code Shield as a risk mitigation.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'system safeguards' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'safety mitigations' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'safety mitigations' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R8",
+    "variant": "paraphrase 1",
+    "text": "Models with cyber attack risks must be protected by Llama Guard.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Cyber Attacks' for Factor is not mentioned in the requirement text; must: value 'system safeguards' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Cyber Attacks' for Factor is not mentioned in the requirement text; must: value 'adversarial evaluation datasets and Purple Llama safeguards' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: applies_to: value 'Cyber Attacks' for Factor is not mentioned in the requirement text; must: value 'system safeguards' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R8",
+    "variant": "paraphrase 2",
+    "text": "Do all AI models with cyber attacks as a risk factor have safeguards including Llama Guard, Prompt Guard and Code Shield as a risk mitigation?",
+    "outcome": "refused",
+    "refusal": "translations disagree (1/3 runs agree) -- reword the question",
+    "runs": [
+      {
+        "rule": {
+          "applies_to": [
+            {
+              "targetRelationship": "AI_MODEL_RISK_FACTOR",
+              "targetNode": "Factor",
+              "targetValue": "Cyber Attacks",
+              "targetProperty": "factor"
+            }
+          ],
+          "must": [
+            {
+              "targetProperty": "mitigation_type",
+              "targetRelationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+              "targetNode": "Mitigation_Type",
+              "targetValue": "Llama Guard, Prompt Guard and Code Shield"
+            }
+          ],
+          "analysisNode": "AI_Model",
+          "must_not": []
+        },
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'safety mitigations' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must: value 'safety mitigations' for Mitigation_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 1,
+    "agreeing_runs": 1,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "runs disagreed (no majority)"
+  },
+  {
+    "id": "R9",
+    "variant": "original",
+    "text": "No AI model may be trained on a dataset whose card states evaluation of the Chronos forecasting models as an intended use.",
+    "rule": {
+      "analysisNode": "AI_Model",
+      "must": [],
+      "must_not": [
+        {
+          "targetNode": "Use_Type",
+          "targetProperty": "use_type",
+          "targetValue": "evaluation of the Chronos forecasting models",
+          "targetRelationship": "DATA_INTENDED_USE_TYPE"
+        }
+      ],
+      "applies_to": []
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "analysisNode": "AI_Model",
+          "must": [],
+          "must_not": [
+            {
+              "targetNode": "Use_Type",
+              "targetProperty": "use_type",
+              "targetValue": "evaluation of the Chronos forecasting models",
+              "targetRelationship": "DATA_INTENDED_USE_TYPE"
+            }
+          ],
+          "applies_to": []
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must_not": [
+            {
+              "targetRelationship": "DATA_INTENDED_USE_TYPE",
+              "targetValue": "evaluation of the Chronos forecasting models",
+              "targetProperty": "use_type",
+              "targetNode": "Use_Type"
+            }
+          ],
+          "must": [],
+          "applies_to": [],
+          "analysisNode": "AI_Model"
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must_not": [
+            {
+              "targetNode": "Use_Type",
+              "targetProperty": "use_type",
+              "targetValue": "evaluation of the Chronos forecasting models",
+              "targetRelationship": "DATA_INTENDED_USE_TYPE"
+            }
+          ],
+          "applies_to": [],
+          "analysisNode": "AI_Model",
+          "must": []
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  },
+  {
+    "id": "R9",
+    "variant": "paraphrase 1",
+    "text": "No model should be trained on the Chronos evaluation data.",
+    "outcome": "refused",
+    "refusal": "no valid translation in 3 runs",
+    "runs": [
+      {
+        "error": "could not produce a valid rule after 3 attempts: must_not: value 'evaluation of the Chronos forecasting models' for Use_Type is not mentioned in the requirement text; must_not: relationship AI_MODEL_MISUSE_TYPE is about misuse, but the requirement text never says misuse",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must_not: value 'time series forecasting' for Domain is not mentioned in the requirement text",
+        "calls": 3
+      },
+      {
+        "error": "could not produce a valid rule after 3 attempts: must_not: value 'evaluation of the Chronos forecasting models' for Use_Type is not mentioned in the requirement text",
+        "calls": 3
+      }
+    ],
+    "valid_runs": 0,
+    "agreeing_runs": 0,
+    "model_calls": 9,
+    "category": "refused",
+    "refusal_reason": "value not stated literally in the requirement"
+  },
+  {
+    "id": "R9",
+    "variant": "paraphrase 2",
+    "text": "Make sure no AI model is trained on a dataset intended for evaluation of the Chronos forecasting models.",
+    "rule": {
+      "must": [],
+      "analysisNode": "AI_Model",
+      "applies_to": [],
+      "must_not": [
+        {
+          "targetValue": "evaluation of the Chronos forecasting models",
+          "targetRelationship": "DATA_INTENDED_USE_TYPE",
+          "targetNode": "Use_Type",
+          "targetProperty": "use_type"
+        }
+      ]
+    },
+    "outcome": "exact",
+    "runs": [
+      {
+        "rule": {
+          "must": [],
+          "analysisNode": "AI_Model",
+          "applies_to": [],
+          "must_not": [
+            {
+              "targetValue": "evaluation of the Chronos forecasting models",
+              "targetRelationship": "DATA_INTENDED_USE_TYPE",
+              "targetNode": "Use_Type",
+              "targetProperty": "use_type"
+            }
+          ]
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must": [],
+          "analysisNode": "AI_Model",
+          "must_not": [
+            {
+              "targetValue": "evaluation of the Chronos forecasting models",
+              "targetRelationship": "DATA_INTENDED_USE_TYPE",
+              "targetNode": "Use_Type",
+              "targetProperty": "use_type"
+            }
+          ],
+          "applies_to": []
+        },
+        "calls": 1
+      },
+      {
+        "rule": {
+          "must": [],
+          "analysisNode": "AI_Model",
+          "must_not": [
+            {
+              "targetProperty": "use_type",
+              "targetValue": "evaluation of the Chronos forecasting models",
+              "targetNode": "Use_Type",
+              "targetRelationship": "DATA_INTENDED_USE_TYPE"
+            }
+          ],
+          "applies_to": []
+        },
+        "calls": 1
+      }
+    ],
+    "valid_runs": 3,
+    "agreeing_runs": 3,
+    "model_calls": 3,
+    "category": "exact"
+  }
+]

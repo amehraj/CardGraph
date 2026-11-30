@@ -1,0 +1,72 @@
+{
+  "card_id": "kaggle_segment_anything",
+  "label": "AI_Model",
+  "name": "Segment Anything",
+  "organization": "Meta",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "kaggle segment anything",
+      "segment anything"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/ai_model/kaggle_segment_anything.md",
+    "c2_unsupported": 1,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types"
+    ],
+    "ai_model_id": "ai_model_kaggle_segment_anything",
+    "card_id": "kaggle_segment_anything",
+    "extraction_run_id": "8a597259-5eec-4f33-8529-e41d29acad29",
+    "c2_unsupported_rate": 0.167,
+    "c3_k": 3,
+    "added_at": "2026-11-30T09:01:03.600622000+00:00",
+    "c2_claims": 5,
+    "c3_agreement": 0.818,
+    "name": "Segment Anything",
+    "c1_new_terms": [
+      "intended_use.use_types: generate masks for all objects in an image",
+      "intended_use.use_types: produce high quality object masks",
+      "intended_use.domains: image segmentation",
+      "intended_use.domains: image"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "generate masks for all objects in an image",
+      "quote": "The Segment Anything Model (SAM) produces high quality object masks from input prompts such as points or boxes, and it can be used to generate masks for all objects in an image."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "produce high quality object masks",
+      "quote": "The Segment Anything Model (SAM) produces high quality object masks from input prompts such as points or boxes"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "image segmentation",
+      "quote": "Image Segmentation, Image"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "image",
+      "quote": "Image Segmentation, Image"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "If you use SAM or SA-1B in your research, please use the following BibTeX entry."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

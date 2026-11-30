@@ -1,0 +1,27 @@
+{
+  "card_id": "hf_chronos_datasets",
+  "source": "hand-written from the card text",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "training of the Chronos forecasting models",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "evaluation of the Chronos forecasting models",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [],
+    "risk.mitigation_types": []
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

@@ -1,0 +1,58 @@
+{
+  "card_id": "mg_gemini_robotics_er_2",
+  "source": "model-card-odrl-converter corpus/mg-gemini-robotics-er-2.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Agentic orchestration of robots, for example using vision-language-action models",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "robot video understanding including progress understanding and success detection",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "instrument reading",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "pointing and spatial reasoning",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "task orchestration with custom robot APIs for long-horizon tasks",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [
+      {
+        "item": "Robotics",
+        "source_field": "intendedUse.primaryIntendedDomain"
+      }
+    ],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [
+      {
+        "item": "Generative AI models can make mistakes, and physical robots can cause damage",
+        "source_field": "ethicalConsiderations.riskFactors"
+      }
+    ],
+    "risk.mitigation_types": [
+      {
+        "item": "Built with safety in mind",
+        "source_field": "ethicalConsiderations.safetyMeasures"
+      },
+      {
+        "item": "the Google DeepMind robotics safety page gives more information",
+        "source_field": "ethicalConsiderations.safetyMeasures"
+      }
+    ]
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

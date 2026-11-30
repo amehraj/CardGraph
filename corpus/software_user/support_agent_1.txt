@@ -1,0 +1,6 @@
+Support Agent 1 -- Internal Software User Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; no external publication).
+
+Role
+Support Agent 1 has the support agent role in the Northwind Retail software system.

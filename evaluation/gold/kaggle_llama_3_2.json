@@ -1,0 +1,83 @@
+{
+  "card_id": "kaggle_llama_3_2",
+  "source": "model-card-odrl-converter corpus/kaggle-llama-3.2.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Commercial and research use in multiple languages",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "assistant-like chat and agentic applications such as knowledge retrieval and summarization",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "mobile AI-powered writing assistants",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "query and prompt rewriting",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "pretrained models can be adapted to other natural language generation tasks",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [
+      {
+        "item": "Use in any manner that violates applicable laws or regulations (including trade compliance laws)",
+        "source_field": "ethicalConsiderations.misuseCases"
+      },
+      {
+        "item": "use prohibited by the Acceptable Use Policy and the Llama 3.2 Community License",
+        "source_field": "ethicalConsiderations.misuseCases"
+      },
+      {
+        "item": "use in languages beyond those explicitly supported",
+        "source_field": "ethicalConsiderations.misuseCases"
+      }
+    ],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [
+      {
+        "item": "The model may in some instances produce inaccurate, biased or other objectionable responses",
+        "source_field": "ethicalConsiderations.typeOfBias"
+      }
+    ],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [
+      {
+        "item": "Testing has not covered all scenarios and outputs cannot be predicted in advance",
+        "source_field": "ethicalConsiderations.riskFactors"
+      },
+      {
+        "item": "critical risk areas are chemical, biological, radiological, nuclear and explosive weapons, child safety and cyber attacks",
+        "source_field": "ethicalConsiderations.riskFactors"
+      },
+      {
+        "item": "small models in constrained environments have a different safety and helpfulness tradeoff",
+        "source_field": "ethicalConsiderations.riskFactors"
+      }
+    ],
+    "risk.mitigation_types": [
+      {
+        "item": "Recurring red teaming exercises whose findings improve benchmarks and safety tuning datasets",
+        "source_field": "ethicalConsiderations.riskMitigation"
+      },
+      {
+        "item": "an output reporting mechanism and a bug bounty program",
+        "source_field": "ethicalConsiderations.riskMitigation"
+      },
+      {
+        "item": "Safety fine-tuning with human-generated and synthetic data, LLM-based classifiers to select prompts and responses, refusal and tone tuning, and safeguards provided to the community (Llama Guard, Prompt Guard and Code Shield)",
+        "source_field": "ethicalConsiderations.safetyMeasures"
+      }
+    ]
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

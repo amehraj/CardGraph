@@ -1,0 +1,38 @@
+# Evaluation (JSS paper)
+
+Scripts and data for evaluating the transformation (Sub-RQ1, Sub-RQ2), the compliance analysis (Sub-RQ3) and change
+handling (discussion; the former Sub-RQ4 was folded into Sub-RQ3). Every script except the load is read-only on the graph and makes no model calls, unless noted.
+
+## Inputs
+
+| Path | What |
+|---|---|
+| `../corpus/` | The cards that are loaded: 8 real AI model cards, 3 real data cards, 7 authored components, 5 authored users, 4 systems (`systems/*.json`). Sources in `../corpus/SOURCES.md`. |
+| `gold/` | `structure.json`: names, organisations and relationships (authored cards, training data). Other files: reference values per real card and field. Model cards: from the hand-typed structured versions of the earlier model-card-to-ODRL study (`build_gold.py`). Data cards: written from the card text. |
+| `adjudication.json` | Manual decisions for items the automatic word-overlap match could not decide, each with a reason. |
+| `compliance/requirements.json` | Compliance requirements: text, related provision, reference rule, mode and date, expected verdict. |
+
+## Running one model
+
+Set the model in `.env`, empty the graph, then:
+
+```bash
+.venv/bin/python -m cardgraph.load_corpus > evaluation/runs/<run>/load.log      # model calls
+.venv/bin/python -m evaluation.export_run <run>                                   # graph -> runs/<run>/cards/*.json
+.venv/bin/python -m evaluation.score <run>                                        # extraction.csv, trust.csv, summary.json, review.md
+.venv/bin/python -m evaluation.compliance_eval <run> [--translate]                # compliance.json/.csv (--translate: model calls)
+.venv/bin/python -m evaluation.inventory <run> 2026-03-01 2026-07-01              # inventory.md (use cases A, E)
+.venv/bin/python -m evaluation.documentation_gaps <run>                          # documentation_gaps.md (use case F)
+.venv/bin/python -m evaluation.score_structure <run>                             # structure.md: names, organisations, relationships
+.venv/bin/python -m evaluation.requirement_change <run>                          # requirement_change.json (change handling)
+.venv/bin/python -m evaluation.translation_eval <run> [--rescore]                # translation.json: chat translation incl. paraphrases (model calls; --rescore: none)
+```
+
+`review.md` lists the items still undecided; decide them in `adjudication.json` and rerun `score`.
+Results per run are in `results/<run>/`, with a written summary in `results/<run>/SUMMARY.md`.
+
+## Change handling (discussion)
+
+- Run `load_corpus` again without changes: every card and link is reported unchanged and no model call is made.
+- Remove a card (after its system links) and run `load_corpus`: only that card is extracted again.
+- Run a requirement at two dates (`R1`/`R1-early`, `R6`/`R6-early`) to see verdicts follow the dated system links.

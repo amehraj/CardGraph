@@ -1,0 +1,45 @@
+{
+  "card_id": "hf_fleurs",
+  "source": "hand-written from the card text",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "speech recognition (ASR)",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "language identification",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "retrieval",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "development of speech technology in more languages",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [
+      {
+        "item": "the benchmark misses many languages",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [
+      {
+        "item": "focus on read speech; performance may not carry over to noisy production settings",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "risk.mitigation_types": []
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

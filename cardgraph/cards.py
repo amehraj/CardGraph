@@ -96,17 +96,35 @@ def distinctive(alias: str) -> bool:
     return len(words) > 1 or (len(words) == 1 and not words[0].isalpha())
 
 
+# Words that only say what kind of element a reference names ("the Perch model", "the FineWeb dataset").
+_GENERIC_WORDS = {"the", "a", "an", "model", "dataset", "data"}
+
+
+def _name_form(text: str) -> str:
+    """A name for comparison: lower case, a parenthetical removed ("Audio2Emotion (A2E)"), punctuation as
+    spaces ("Robotics-ER" and "Robotics ER" are the same name)."""
+    text = re.sub(r"\([^)]*\)", " ", text.lower())
+    return " ".join(re.sub(r"[^a-z0-9.]+", " ", text).split())
+
+
+def _core(text: str) -> str:
+    return " ".join(w for w in _name_form(text).split() if w not in _GENERIC_WORDS)
+
+
 def resolve_reference(reference: str, node_label: str, index: Dict[str, Dict[str, Any]], exclude: str = "") -> Optional[Dict[str, Any]]:
-    """The card of this type that `reference` names: an exact alias first, then a distinctive
-    alias contained in the reference or the other way round. None if no card matches."""
-    ref = reference.strip().lower()
+    """The card of this type that `reference` names: an exact alias first (ignoring case, punctuation,
+    a parenthetical and generic words such as "model"), then a distinctive alias contained in the
+    reference or the other way round. None if no card matches."""
+    ref, ref_core = _name_form(reference), _core(reference)
     candidates = [(card_id, c) for card_id, c in sorted(index.items()) if c["label"] == node_label and card_id != exclude]
     for card_id, c in candidates:
-        if ref in [a.lower() for a in c["aliases"]] or ref == card_id:
+        if ref_core and (ref_core in {_core(a) for a in c["aliases"]} or ref == _name_form(card_id)):
             return c
     for _card_id, c in candidates:
-        if any(distinctive(a) and (a.lower() in ref or ref in a.lower()) for a in c["aliases"]):
-            return c
+        for alias in c["aliases"]:
+            a = _name_form(alias)
+            if a and distinctive(a) and (a in ref or ref in a):
+                return c
     return None
 
 

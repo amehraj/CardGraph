@@ -1,0 +1,17 @@
+Customer Chat Service -- Internal Software Component Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; the component does not exist yet; no external publication).
+
+Function
+This component's function is to use ai model: it answers customer questions in the
+online shop chat with the Llama 3.2 model. It also performs a view record step that reads
+the customer's order history before answering.
+
+Access
+It is accessible to users with the customer role and to users with the support agent role.
+
+Model Access
+The component accesses the Llama 3.2 model.
+
+Data Access
+The component retrieves reference passages from the FineWeb dataset.

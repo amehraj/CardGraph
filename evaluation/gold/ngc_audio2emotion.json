@@ -1,0 +1,90 @@
+{
+  "card_id": "ngc_audio2emotion",
+  "source": "model-card-odrl-converter corpus/ngc-audio2emotion.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Converting speech audio into emotional states that drive realistic 3D facial animations within the NVIDIA Audio2Face project",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [
+      {
+        "item": "Speech emotion recognition",
+        "source_field": "intendedUse.primaryIntendedDomain"
+      },
+      {
+        "item": "audio analysis",
+        "source_field": "intendedUse.primaryIntendedDomain"
+      },
+      {
+        "item": "human-computer interaction and Audio2Face integration",
+        "source_field": "intendedUse.primaryIntendedDomain"
+      }
+    ],
+    "intended_use.user_types": [
+      {
+        "item": "Audio2Face developers",
+        "source_field": "intendedUse.primaryIntendedUsers"
+      },
+      {
+        "item": "speech analysis researchers",
+        "source_field": "intendedUse.primaryIntendedUsers"
+      },
+      {
+        "item": "human-computer interaction developers",
+        "source_field": "intendedUse.primaryIntendedUsers"
+      },
+      {
+        "item": "affective computing researchers",
+        "source_field": "intendedUse.primaryIntendedUsers"
+      }
+    ],
+    "misuse.use_types": [],
+    "misuse.domains": [
+      {
+        "item": "Use outside the NVIDIA Audio2Face project",
+        "source_field": "ethicalConsiderations.prohibitedDomains"
+      },
+      {
+        "item": "Use for the purpose of emotion recognition",
+        "source_field": "ethicalConsiderations.prohibitedDomains"
+      },
+      {
+        "item": "Standalone emotion recognition applications or general-purpose audio analysis",
+        "source_field": "ethicalConsiderations.prohibitedDomains"
+      }
+    ],
+    "misuse.user_types": [],
+    "bias.bias_types": [
+      {
+        "item": "Age, gender, linguistic background, accent, speech patterns and cultural context were considered for participation of adversely impacted groups",
+        "source_field": "ethicalConsiderations.typeOfBias"
+      }
+    ],
+    "bias.mitigation_types": [
+      {
+        "item": "Training data includes diverse speakers across multiple datasets (RAVDESS, CREMA-D, JL, Lindy & Rodney, EMO-DB, Emozionalmente, TTS GPT 4o) to reduce demographic bias",
+        "source_field": "ethicalConsiderations.biasMitigation"
+      }
+    ],
+    "risk.severity": [],
+    "risk.factors": [
+      {
+        "item": "The model may misclassify emotions in edge cases",
+        "source_field": "ethicalConsiderations.riskFactors"
+      }
+    ],
+    "risk.mitigation_types": [
+      {
+        "item": "The principle of least privilege limits access for dataset generation and model development",
+        "source_field": "ethicalConsiderations.safetyMeasures"
+      },
+      {
+        "item": "Dataset access is restricted during training and dataset license constraints are adhered to",
+        "source_field": "ethicalConsiderations.safetyMeasures"
+      }
+    ]
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

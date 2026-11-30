@@ -110,6 +110,17 @@ Open http://localhost:8501. The pages are **Cards** (list, add, remove), **Syste
 and when) and **Compliance check** (ask a question, confirm the rule, see the verdict). Stop the server with
 Ctrl+C. After changing the code, restart it.
 
+## 6. Evaluation (JSS paper)
+
+`evaluation/` holds the scripts, gold data and results for evaluating the transformation, the trust measures, the
+compliance analysis and change handling. How to run it for one model: [evaluation/README.md](evaluation/README.md).
+Results of the Gemini 3.5 flash-lite run: [evaluation/results/gemini-3.5-flash-lite/SUMMARY.md](evaluation/results/gemini-3.5-flash-lite/SUMMARY.md).
+Paper plan, outline and first draft (a preview of the paper's shape; numbers final after the second model run): [docs/JSS_PAPER_PLAN.md](docs/JSS_PAPER_PLAN.md),
+[docs/JSS_PAPER_OUTLINE.md](docs/JSS_PAPER_OUTLINE.md), [docs/jss_manuscript/main.tex](docs/jss_manuscript/main.tex).
+
+Current state of the evaluation and the paper, decisions and the next steps: section 0b of
+[docs/HANDOVER.md](docs/HANDOVER.md).
+
 ## Start again from an empty graph
 
 1. In the Aura console (or Neo4j Browser), run `MATCH (n) DETACH DELETE n`.
@@ -126,6 +137,7 @@ Ctrl+C. After changing the code, restart it.
 | `section failed, nothing was extracted for it (... 429 ...)` | The model's rate limit was hit (set `LOCAL_MODEL_REQUESTS_PER_MINUTE`, or a daily limit was reached). The card is stored without that section; remove it on the Cards page (after removing its system links) and load again later, or use a higher tier. |
 | The loader or interface cannot reach Neo4j | Check `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD`; an Aura Free instance is deleted after long inactivity. |
 | Port 8501 is busy | An old interface is still running (`lsof -i :8501`). |
+| A model call fails after about 3 minutes (timeout) | The server stalled; each request times out after 180 s and is retried. Repeated timeouts usually mean a daily quota or an overloaded server. |
 
 ## License
 

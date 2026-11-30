@@ -31,6 +31,9 @@ from .. import config
 _client: Optional[OpenAI] = None
 MAX_RETRIES = 6
 MAX_RETRY_WAIT = 120.0  # seconds; a server asking for longer is not a passing rate limit
+# Per-request timeout; the SDK default (600 s) let one stalled request hang a load for half an hour.
+# A timeout is a connection error, so it is retried like one.
+REQUEST_TIMEOUT = 180.0
 _RETRYABLE = (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError)  # timeouts are connection errors
 
 
@@ -60,7 +63,8 @@ _limiter = RateLimiter(config.LOCAL_MODEL_REQUESTS_PER_MINUTE)
 def _get_client() -> OpenAI:
     global _client
     if _client is None:
-        _client = OpenAI(base_url=config.LOCAL_MODEL_BASE_URL, api_key=config.LOCAL_MODEL_API_KEY, max_retries=0)
+        _client = OpenAI(base_url=config.LOCAL_MODEL_BASE_URL, api_key=config.LOCAL_MODEL_API_KEY, max_retries=0,
+                         timeout=REQUEST_TIMEOUT)
     return _client
 
 
