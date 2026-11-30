@@ -103,6 +103,22 @@ def test_a_plain_single_word_alias_never_links_cards():
         ["chronos-2", "llama 3.2", "gemini robotics er 2"]
 
 
+def test_a_reference_matches_a_name_written_with_other_punctuation_or_a_type_word():
+    index = {"mg_gemini_robotics_er_2": {"label": "AI_Model", "card_id": "mg_gemini_robotics_er_2", "element_id": "g",
+                                         "aliases": ["gemini robotics er 2", "mg gemini robotics er 2"]},
+             "ngc_audio2emotion": {"label": "AI_Model", "card_id": "ngc_audio2emotion", "element_id": "a",
+                                   "aliases": ["audio2emotion (a2e)", "ngc audio2emotion"]},
+             "kaggle_perch": {"label": "AI_Model", "card_id": "kaggle_perch", "element_id": "p",
+                              "aliases": ["kaggle perch", "perch (google/bird-vocalization-classifier)"]},
+             "hf_fineweb": {"label": "Data", "card_id": "hf_fineweb", "element_id": "f", "aliases": ["fineweb", "hf fineweb"]}}
+    assert cards.resolve_reference("Gemini Robotics-ER 2 model", "AI_Model", index)["card_id"] == "mg_gemini_robotics_er_2"
+    assert cards.resolve_reference("Audio2Emotion model", "AI_Model", index)["card_id"] == "ngc_audio2emotion"
+    assert cards.resolve_reference("the Perch model", "AI_Model", index)["card_id"] == "kaggle_perch"
+    assert cards.resolve_reference("FineWeb dataset", "Data", index)["card_id"] == "hf_fineweb"
+    assert cards.resolve_reference("our web dataset", "Data", index) is None
+    assert cards.resolve_reference("the model", "AI_Model", index) is None
+
+
 def test_a_run_that_failed_a_section_is_reported_and_left_out_of_the_vote(store, monkeypatch):
     from cardgraph.consistency import arbiter
     stub_models(monkeypatch, card=model_claims())

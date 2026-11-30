@@ -1,0 +1,46 @@
+{
+  "card_id": "customer_1",
+  "label": "Software_User",
+  "name": "Customer 1",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "customer 1"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_user/customer_1.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "customer_1",
+    "extraction_run_id": "073f5327f27c489e97a1bd6618cf941c",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-11-30T09:42:34.676306000+00:00",
+    "software_user_id": "software_user_customer_1",
+    "c2_claims": 2,
+    "c3_agreement": 1.0,
+    "name": "Customer 1",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+      "label": "Software_User_Role_Type",
+      "value": "customer",
+      "quote": "Customer 1 has the customer role in the Northwind Retail software system."
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ASSIGNED_USER",
+      "target": "support_agent_1",
+      "quote": "Customer 1 is assigned to Support Agent 1, who handles the customer's requests."
+    }
+  ],
+  "access_roles": []
+}

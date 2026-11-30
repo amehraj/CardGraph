@@ -1,0 +1,77 @@
+{
+  "card_id": "mg_gemini_robotics_er_2",
+  "label": "AI_Model",
+  "name": "Gemini Robotics ER 2",
+  "organization": "Google DeepMind",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "gemini robotics er 2",
+      "mg gemini robotics er 2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/ai_model/mg_gemini_robotics_er_2.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types"
+    ],
+    "ai_model_id": "ai_model_mg_gemini_robotics_er_2",
+    "card_id": "mg_gemini_robotics_er_2",
+    "extraction_run_id": "adfa3b23-7b20-48c9-b5e9-21adf64575b2",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-11-30T09:01:23.495351000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.909,
+    "name": "Gemini Robotics ER 2",
+    "c1_new_terms": [
+      "intended_use.use_types: chatting with humans",
+      "intended_use.use_types: understanding the physical world",
+      "intended_use.use_types: planning multi-step tasks"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "chatting with humans",
+      "quote": "It allows robots to chat with humans, understand the physical world, and plan multi-step tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "understanding the physical world",
+      "quote": "It allows robots to chat with humans, understand the physical world, and plan multi-step tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "planning multi-step tasks",
+      "quote": "It allows robots to chat with humans, understand the physical world, and plan multi-step tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "robotics",
+      "quote": "Gemini Robotics ER 2 is a vision-language model (VLMs) that lets robots perceive and interact with the physical world."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Generative AI models can make mistakes",
+      "quote": "Generative AI models can make mistakes, and physical robots can cause damage."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "physical robots can cause damage",
+      "quote": "Generative AI models can make mistakes, and physical robots can cause damage."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

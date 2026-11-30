@@ -1,0 +1,6 @@
+Warehouse Operator 1 -- Internal Software User Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; no external publication).
+
+Role
+Warehouse Operator 1 has the warehouse operator role in the Northwind Retail software system.

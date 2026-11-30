@@ -1,0 +1,31 @@
+{
+  "card_id": "kaggle_segment_anything",
+  "source": "model-card-odrl-converter corpus/kaggle-segment-anything.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Producing object masks from input prompts such as points or boxes",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "generating masks for all objects in an image",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "zero-shot segmentation of unfamiliar objects and images without additional training",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [],
+    "risk.mitigation_types": []
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

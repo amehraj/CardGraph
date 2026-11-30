@@ -1,0 +1,35 @@
+{
+  "card_id": "hf_chronos_2",
+  "source": "model-card-odrl-converter corpus/hf-chronos-2.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Zero-shot forecasting of univariate time series",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "multivariate forecasting",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "forecasting informed by past-only and known-future covariates",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "cross-learning across related series",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [],
+    "risk.mitigation_types": []
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

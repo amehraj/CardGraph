@@ -1,0 +1,43 @@
+{
+  "card_id": "hf_chronos_datasets",
+  "label": "Data",
+  "name": "Chronos datasets",
+  "organization": "autogluon",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "chronos datasets",
+      "hf chronos datasets"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/data/hf_chronos_datasets.md",
+    "c2_unsupported": 1,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types"
+    ],
+    "card_id": "hf_chronos_datasets",
+    "extraction_run_id": "e25928c8-d769-411d-a770-f80e0f0ae004",
+    "c2_unsupported_rate": 0.5,
+    "c3_k": 3,
+    "added_at": "2026-11-30T08:54:11.940804000+00:00",
+    "data_id": "data_hf_chronos_datasets",
+    "c2_claims": 1,
+    "c3_agreement": 0.727,
+    "name": "Chronos datasets",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "evaluation of the Chronos forecasting models",
+      "quote": "evaluation of the Chronos forecasting models"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

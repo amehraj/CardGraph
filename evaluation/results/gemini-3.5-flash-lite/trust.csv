@@ -1,0 +1,12 @@
+card_id,type,c1_valid,c1_new_terms,c2_claims,c2_unsupported,c3_agreement,c3_flagged,failed_sections
+hf_chronos_2,AI_Model,True,0,7,0,0.909,intended_use.use_types,
+hf_chronos_datasets,Data,True,0,1,1,0.727,intended_use.use_types,
+hf_deepseek_v4_pro,AI_Model,True,0,0,0,1.0,,
+hf_fineweb,Data,True,9,10,0,0.545,bias.mitigation_types;risk.factors,
+hf_fleurs,Data,True,7,9,3,0.727,intended_use.use_types;intended_use.domains,
+hf_qwen3_0_6b,AI_Model,True,19,20,1,0.545,intended_use.use_types;intended_use.domains;intended_use.user_types;risk.factors;risk.mitigation_types,
+kaggle_llama_3_2,AI_Model,True,4,38,5,0.273,intended_use.use_types;misuse.use_types;misuse.domains;bias.mitigation_types;risk.mitigation_types,
+kaggle_perch,AI_Model,True,8,8,2,0.636,intended_use.use_types;intended_use.user_types;risk.factors;risk.mitigation_types,
+kaggle_segment_anything,AI_Model,True,4,5,1,0.818,intended_use.use_types,
+mg_gemini_robotics_er_2,AI_Model,True,3,6,0,0.909,intended_use.use_types,
+ngc_audio2emotion,AI_Model,True,8,14,1,0.545,,

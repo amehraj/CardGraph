@@ -1,0 +1,108 @@
+{
+  "card_id": "hf_fineweb",
+  "label": "Data",
+  "name": "FineWeb",
+  "organization": "HuggingFaceFW",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "fineweb",
+      "hf fineweb"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/data/hf_fineweb.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "bias.mitigation_types",
+      "risk.factors"
+    ],
+    "card_id": "hf_fineweb",
+    "extraction_run_id": "72d8d3eb-0d67-4716-ab20-814c8cd06cb8",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-11-30T08:55:15.125377000+00:00",
+    "data_id": "data_hf_fineweb",
+    "c2_claims": 10,
+    "c3_agreement": 0.545,
+    "name": "FineWeb",
+    "c1_new_terms": [
+      "intended_use.use_types: pretraining large language models",
+      "intended_use.domains: large language model pretraining",
+      "bias.bias_types: harmful biases typically present in the web",
+      "bias.mitigation_types: URL-level filtering for NSFW and toxic content",
+      "risk.factors: harmful biases present in the web",
+      "risk.factors: toxic or harmful content",
+      "risk.factors: presence of personally identifiable information (PII)",
+      "risk.mitigation_types: anonymization of email addresses and public IP addresses",
+      "risk.mitigation_types: URL-level filtering for NSFW and toxic content"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "pretraining large language models",
+      "quote": "pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "large language model pretraining",
+      "quote": "pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "research artifact on public data in the context of pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "harmful biases typically present in the web",
+      "quote": "harmful biases typically present in it may be reproduced on our dataset."
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering for NSFW and toxic content",
+      "quote": "employing filtering on the URL level."
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "harmful biases present in the web",
+      "quote": "As 🍷 FineWeb was sourced from the web as a whole, any harmful biases typically present in it may be reproduced on our dataset."
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "toxic or harmful content",
+      "quote": "there are still a significant number of documents present in the final dataset that could be considered toxic or contain harmful content."
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "presence of personally identifiable information (PII)",
+      "quote": "it is very likely that some personable identifiable information (PII) will be present."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering for NSFW and toxic content",
+      "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "anonymization of email addresses and public IP addresses",
+      "quote": "We anonymize email addresses and public IP addresses."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

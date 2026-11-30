@@ -1,0 +1,116 @@
+{
+  "card_id": "ngc_audio2emotion",
+  "label": "AI_Model",
+  "name": "Audio2Emotion (A2E)",
+  "organization": "NVIDIA",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "audio2emotion (a2e)",
+      "ngc audio2emotion"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/ai_model/ngc_audio2emotion.md",
+    "c2_unsupported": 1,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "ai_model_id": "ai_model_ngc_audio2emotion",
+    "card_id": "ngc_audio2emotion",
+    "extraction_run_id": "5a2260e6-52a2-47b5-8bd1-e93e60a0a627",
+    "c2_unsupported_rate": 0.067,
+    "c3_k": 3,
+    "added_at": "2026-11-30T09:29:41.480785000+00:00",
+    "c2_claims": 14,
+    "c3_agreement": 0.545,
+    "name": "Audio2Emotion (A2E)",
+    "c1_new_terms": [
+      "intended_use.use_types: converting speech audio into emotional states",
+      "intended_use.use_types: driving realistic 3D facial animations",
+      "misuse.use_types: emotion recognition",
+      "bias.bias_types: bias",
+      "risk.factors: bias",
+      "risk.factors: explainability",
+      "risk.factors: safety",
+      "risk.mitigation_types: additional testing with use-case-specific data"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "converting speech audio into emotional states",
+      "quote": "converting speech audio into emotional states that drive realistic 3D facial animations within Audio2Face"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "driving realistic 3D facial animations",
+      "quote": "converting speech audio into emotional states that drive realistic 3D facial animations within Audio2Face"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Emotion Recognition",
+      "quote": "Audio2Emotion (A2E): speech emotion recognition (SER) classifier embedded in the Audio2Face-3D microservice"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "emotion recognition",
+      "quote": "not for the purpose of emotion recognition"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "Emotion Recognition",
+      "quote": "emotion recognition"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "bias",
+      "quote": "bias"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "bias",
+      "quote": "bias"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "explainability",
+      "quote": "explainability"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "safety",
+      "quote": "safety and security"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Security",
+      "quote": "safety and security"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Privacy",
+      "quote": "privacy"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "additional testing with use-case-specific data",
+      "quote": "Integration requires additional testing with use-case-specific data (V-model)"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

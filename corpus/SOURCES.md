@@ -28,6 +28,8 @@ versions of the same ten cards, usable later as extraction gold). "Captured" is 
 | `mg_google_gemini-robotics-er-2.md` | https://console.cloud.google.com/agent-platform/publishers/google/model-garden/gemini-robotics-er-2-preview-info | 2026-10-29 |
 | `ngc_nim_nvidia_audio2emotion_model.md` | https://catalog.ngc.nvidia.com/orgs/nim/nvidia/models/audio2emotion_model | 2026-10-16 (a summary written while reading the page, not the raw page text) |
 | `hf_autogluon_chronos_datasets.md` | https://huggingface.co/datasets/autogluon/chronos_datasets (dataset card, README.md) | 2026-11-07 |
+| `hf_HuggingFaceFW_fineweb.md` | https://huggingface.co/datasets/HuggingFaceFW/fineweb (dataset card, README.md; ODC-By 1.0) | 2026-11-30 |
+| `hf_google_fleurs.md` | https://huggingface.co/datasets/google/fleurs (dataset card, README.md; CC-BY 4.0) | 2026-11-30 |
 
 ## Loaded set
 

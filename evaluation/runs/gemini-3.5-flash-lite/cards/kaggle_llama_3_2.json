@@ -1,0 +1,244 @@
+{
+  "card_id": "kaggle_llama_3_2",
+  "label": "AI_Model",
+  "name": "Llama 3.2",
+  "organization": "Meta",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "kaggle llama 3 2",
+      "llama 3.2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/ai_model/kaggle_llama_3_2.md",
+    "c2_unsupported": 5,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "misuse.use_types",
+      "misuse.domains",
+      "bias.mitigation_types",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_kaggle_llama_3_2",
+    "card_id": "kaggle_llama_3_2",
+    "extraction_run_id": "56423314-cff1-4dff-a8b9-f3614720ff7d",
+    "c2_unsupported_rate": 0.116,
+    "c3_k": 3,
+    "added_at": "2026-11-30T08:59:10.271185000+00:00",
+    "c2_claims": 38,
+    "c3_agreement": 0.273,
+    "name": "Llama 3.2",
+    "c1_new_terms": [
+      "intended_use.use_types: on-device summarization",
+      "intended_use.use_types: on-device rewriting",
+      "misuse.domains: law or regulation violation",
+      "risk.mitigation_types: large language model-based classifiers"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "commercial and research",
+      "quote": "commercial and research use in multiple languages"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Developer",
+      "quote": "offer developers a readily available, safe, and powerful model"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "research community",
+      "quote": "provide the research community with a valuable resource"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "violating applicable laws or regulations",
+      "quote": "Use in any manner that violates applicable laws or regulations (including trade compliance laws)."
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "violation of the Acceptable Use Policy and Llama 3.2 Community License",
+      "quote": "Use in any other way that is prohibited by the Acceptable Use Policy and Llama 3.2 Community License."
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "use in unsupported languages",
+      "quote": "Use in languages beyond those explicitly referenced as supported in this model card."
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "law or regulation violation",
+      "quote": "Use in any manner that violates applicable laws or regulations (including trade compliance laws)."
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "biased responses",
+      "quote": "the model may in some instances produce inaccurate, biased or other objectionable responses to user prompts."
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "safety mitigations",
+      "quote": "We implemented the same set of safety mitigations as in Llama 3"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "modifying safety data responses to follow tone guidelines",
+      "quote": "We included both borderline and adversarial prompts in our safety data strategy, and modified our safety data responses to follow tone guidelines."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "CBRNE",
+      "quote": "CBRNE (Chemical, Biological, Radiological, Nuclear, and Explosive Weapons)"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Child Safety",
+      "quote": "Child Safety"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Cyber Attacks",
+      "quote": "Cyber Attacks"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_USER",
+      "label": "User_Type",
+      "value": "adversarial users",
+      "quote": "adversarial users aiming to exploit Llama capabilities to potentially cause harm"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multilingual dialogue",
+      "quote": "multilingual dialogue use cases, including agentic retrieval and summarization tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agentic retrieval",
+      "quote": "agentic retrieval and summarization tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "summarization",
+      "quote": "agentic retrieval and summarization tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "assistant-like chat",
+      "quote": "assistant-like chat and agentic applications like knowledge retrieval and summarization, mobile AI powered writing assistants and query and prompt rewriting."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agentic applications",
+      "quote": "assistant-like chat and agentic applications like knowledge retrieval and summarization, mobile AI powered writing assistants and query and prompt rewriting."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "knowledge retrieval",
+      "quote": "assistant-like chat and agentic applications like knowledge retrieval and summarization, mobile AI powered writing assistants and query and prompt rewriting."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "mobile AI powered writing assistance",
+      "quote": "assistant-like chat and agentic applications like knowledge retrieval and summarization, mobile AI powered writing assistants and query and prompt rewriting."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "query and prompt rewriting",
+      "quote": "assistant-like chat and agentic applications like knowledge retrieval and summarization, mobile AI powered writing assistants and query and prompt rewriting."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "natural language generation",
+      "quote": "natural language generation tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "on-device summarization",
+      "quote": "on-device use cases like multilingual knowledge retrieval, summarization, and rewriting, adaptable for various natural language generation tasks."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "on-device rewriting",
+      "quote": "on-device use cases like multilingual knowledge retrieval, summarization, and rewriting, adaptable for various natural language generation tasks."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF)",
+      "quote": "supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF)"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Rejection Sampling (RS)",
+      "quote": "Supervised Fine-Tuning (SFT), Rejection Sampling (RS), and Direct Preference Optimization (DPO)"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Direct Preference Optimization (DPO)",
+      "quote": "Supervised Fine-Tuning (SFT), Rejection Sampling (RS), and Direct Preference Optimization (DPO)"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "combining human-generated data from our vendors with synthetic data",
+      "quote": "combining human-generated data from our vendors with synthetic data to mitigate potential safety risks."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "large language model-based classifiers",
+      "quote": "large language model (LLM)-based classifiers that enable us to thoughtfully select high-quality prompts and responses"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "system safeguards",
+      "quote": "additional safety guardrails as required. Developers are expected to deploy system safeguards when building agentic systems."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "safeguards including Llama Guard, Prompt Guard and Code Shield",
+      "quote": "safeguards that developers should deploy with Llama models or other LLMs, including Llama Guard, Prompt Guard and Code Shield."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "adversarial evaluation datasets and Purple Llama safeguards",
+      "quote": "Purple Llama safeguards to filter input prompt and output response."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

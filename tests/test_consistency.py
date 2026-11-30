@@ -66,6 +66,7 @@ def test_c2_numbers_follow_the_vote_and_count_drops_of_every_run():
                                                                                         ("risk.factors", "Heat")]
     m = card_metrics(result, check(result.values, "AI_Model", {}), None)
     assert (m["c2_claims"], m["c2_unsupported"]) == (1, 2)
+    assert sorted(m["c2_unsupported_items"]) == ["bias.bias_types: Gender | quote: y", "risk.factors: Heat | quote: z"]
 
 
 def test_disagreement_below_threshold_is_flagged():
@@ -77,7 +78,7 @@ def test_disagreement_below_threshold_is_flagged():
 def test_card_metrics():
     r = ExtractionResult("AI_Model", "d", "run", "m", "v1", values("High"),
                          {"risk": FieldProvenance("risk", "DOCUMENTED", [Span("d", 0, 1, "x")]), "bias": FieldProvenance("bias", "NOT_DOCUMENTED")},
-                         unsupported_items=[object()])
+                         unsupported_items=[UnsupportedItem("risk.factors", "Heat", "z")])
     m = card_metrics(r, check(values("High"), "AI_Model", {}), None)
     assert (m["c1_valid"], m["c2_claims"], m["c2_unsupported"], m["c2_unsupported_rate"], m["c2_documented_fields"]) == (True, 1, 1, 0.5, 0.5)
     assert m["c3_agreement"] is None and m["c1_new_terms"] == []

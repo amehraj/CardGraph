@@ -1,0 +1,14 @@
+Operations Report Writer -- Internal Software Component Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; the component does not exist yet; no external publication).
+
+Function
+This component's function is to use ai model: it writes the weekly warehouse operations report
+with the DeepSeek-V4-Pro model. Before writing, it performs a view record step that reads the
+week's picking and restocking records.
+
+Access
+It is accessible to users with the analyst role and to users with the warehouse operator role.
+
+Model Access
+The component accesses the DeepSeek-V4-Pro model.

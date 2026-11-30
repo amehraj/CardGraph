@@ -1,0 +1,39 @@
+{
+  "card_id": "hf_qwen3_0_6b",
+  "source": "model-card-odrl-converter corpus/hf-qwen3-0.6b.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Reasoning in mathematics, code generation and commonsense logic",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "instruction following",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "creative writing, role-playing and multi-turn dialogue",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "agent tasks with external tool calling",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "multilingual instruction following and translation in 100+ languages",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [],
+    "risk.mitigation_types": []
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

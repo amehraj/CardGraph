@@ -1,0 +1,66 @@
+{
+  "card_id": "customer_chat_service",
+  "label": "Software_Component",
+  "name": "Customer Chat Service",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "customer chat service"
+    ],
+    "software_component_id": "software_component_customer_chat_service",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/customer_chat_service.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "customer_chat_service",
+    "extraction_run_id": "56140efa3ce744098a81409164cbd4c2",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-11-30T09:41:44.449389000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.667,
+    "name": "Customer Chat Service",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "View Record",
+      "quote": "view record"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_DATA",
+      "target": "hf_fineweb",
+      "quote": "FineWeb dataset"
+    },
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "kaggle_llama_3_2",
+      "quote": "Llama 3.2 model"
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "support agent",
+      "quote": "support agent role"
+    },
+    {
+      "role": "customer",
+      "quote": "customer role"
+    }
+  ]
+}

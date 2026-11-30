@@ -1,0 +1,136 @@
+{
+  "run": "gemini-3.5-flash-lite",
+  "totals": {
+    "all": {
+      "tp_extracted": 96,
+      "extracted": 109,
+      "gold_found": 45,
+      "gold": 71,
+      "precision": 0.8807339449541285,
+      "recall": 0.6338028169014085,
+      "f1": 0.7371384694138726
+    },
+    "AI_Model": {
+      "tp_extracted": 80,
+      "extracted": 91,
+      "gold_found": 32,
+      "gold": 52,
+      "precision": 0.8791208791208791,
+      "recall": 0.6153846153846154,
+      "f1": 0.7239819004524888
+    },
+    "intended_use.use_types": {
+      "tp_extracted": 38,
+      "extracted": 38,
+      "gold_found": 27,
+      "gold": 42,
+      "precision": 1.0,
+      "recall": 0.6428571428571429,
+      "f1": 0.782608695652174
+    },
+    "intended_use.domains": {
+      "tp_extracted": 17,
+      "extracted": 18,
+      "gold_found": 2,
+      "gold": 2,
+      "precision": 0.9444444444444444,
+      "recall": 1.0,
+      "f1": 0.9714285714285714
+    },
+    "intended_use.user_types": {
+      "tp_extracted": 2,
+      "extracted": 6,
+      "gold_found": 0,
+      "gold": 0,
+      "precision": 0.3333333333333333,
+      "recall": null,
+      "f1": null
+    },
+    "misuse.use_types": {
+      "tp_extracted": 4,
+      "extracted": 4,
+      "gold_found": 3,
+      "gold": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "misuse.domains": {
+      "tp_extracted": 2,
+      "extracted": 2,
+      "gold_found": 2,
+      "gold": 3,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "misuse.user_types": {
+      "tp_extracted": 1,
+      "extracted": 1,
+      "gold_found": 0,
+      "gold": 0,
+      "precision": 1.0,
+      "recall": null,
+      "f1": null
+    },
+    "bias.bias_types": {
+      "tp_extracted": 3,
+      "extracted": 4,
+      "gold_found": 3,
+      "gold": 4,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    },
+    "bias.mitigation_types": {
+      "tp_extracted": 1,
+      "extracted": 3,
+      "gold_found": 1,
+      "gold": 2,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4
+    },
+    "risk.severity": {
+      "tp_extracted": 0,
+      "extracted": 0,
+      "gold_found": 0,
+      "gold": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "risk.factors": {
+      "tp_extracted": 13,
+      "extracted": 18,
+      "gold_found": 4,
+      "gold": 7,
+      "precision": 0.7222222222222222,
+      "recall": 0.5714285714285714,
+      "f1": 0.638036809815951
+    },
+    "risk.mitigation_types": {
+      "tp_extracted": 15,
+      "extracted": 15,
+      "gold_found": 3,
+      "gold": 8,
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1": 0.5454545454545454
+    },
+    "Data": {
+      "tp_extracted": 16,
+      "extracted": 18,
+      "gold_found": 13,
+      "gold": 19,
+      "precision": 0.8888888888888888,
+      "recall": 0.6842105263157895,
+      "f1": 0.7732342007434945
+    }
+  },
+  "values_in_unaddressed_fields": 13,
+  "c3_flagged_fields": 22,
+  "errors_in_c3_flagged_fields": 14,
+  "errors_in_other_fields": 25,
+  "unreviewed_items": 0
+}

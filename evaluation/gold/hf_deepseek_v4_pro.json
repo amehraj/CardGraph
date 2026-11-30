@@ -1,0 +1,47 @@
+{
+  "card_id": "hf_deepseek_v4_pro",
+  "source": "model-card-odrl-converter corpus/hf-deepseek-v4-pro.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Knowledge and reasoning tasks",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "Coding",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "Long-context tasks of up to one million tokens",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "Agentic tasks",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "Non-think mode for routine daily tasks and low-risk decisions",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "Think high mode for complex problem solving and planning",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "Think max mode for exploring the boundary of reasoning capability",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [],
+    "risk.mitigation_types": []
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

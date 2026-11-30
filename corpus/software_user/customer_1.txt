@@ -1,0 +1,9 @@
+Customer 1 -- Internal Software User Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; no external publication).
+
+Role
+Customer 1 has the customer role in the Northwind Retail software system.
+
+Assigned User
+Customer 1 is assigned to Support Agent 1, who handles the customer's requests.

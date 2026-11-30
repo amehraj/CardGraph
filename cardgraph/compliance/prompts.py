@@ -76,9 +76,12 @@ RULE_SYSTEM_PROMPT = (
     "a related element (e.g. a system that must contain an AI model with property P), do not "
     "name that related element as a target: use the attribute P and the relationship into it; "
     "the path from the analysisNode is found automatically.\n"
-    "- A value is ONE term exactly as written in the known values below (for example "
-    "'Monitoring and logging' is a single value, never two). Never put a relationship name "
-    "in targetNode or a node name in targetRelationship.\n\n"
+    "- Write each targetValue in the requirement's own words: copy the words the requirement uses "
+    "for that value, do not replace them with a longer or differently worded known value (the "
+    "value is matched to the graph afterwards, and the user sees that match). Every word of a "
+    "value must appear in the requirement. A value is ONE term (for example 'Monitoring and "
+    "logging' is a single value, never two). Never put a relationship name in targetNode or a "
+    "node name in targetRelationship.\n\n"
     + _TARGET_RULES
     + "\n\nAttribute nodes and the relationships that lead into them (relationship from node):\n"
     + "\n".join(
@@ -94,7 +97,8 @@ def build_rule_user_prompt(requirement_text: str, known_values: Optional[Dict[st
     known = ""
     if known_values:
         known = (
-            "Known values per attribute node (use these exact strings for targetValue when one fits):\n"
+            "Known values per attribute node (to see which attribute a value belongs to; write the "
+            "targetValue itself in the requirement's words):\n"
             + "\n".join(f"{node}: " + "; ".join(values) for node, values in known_values.items() if values)
             + "\n\n"
         )

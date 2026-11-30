@@ -1,0 +1,52 @@
+R1 original: equivalent (valid runs 3/3, agreeing 2, calls 3)
+R1 paraphrase 1: wrong (valid runs 3/3, agreeing 2, calls 3)
+R1 paraphrase 2: wrong (valid runs 3/3, agreeing 3, calls 6)
+R2 original: refused (valid runs 0/3, agreeing 0, calls 9)
+R2 paraphrase 1: refused (valid runs 0/3, agreeing 0, calls 9)
+R2 paraphrase 2: refused (valid runs 0/3, agreeing 0, calls 9)
+R3 original: exact (valid runs 3/3, agreeing 3, calls 3)
+R3 paraphrase 1: wrong (valid runs 3/3, agreeing 3, calls 7)
+R3 paraphrase 2: exact (valid runs 3/3, agreeing 3, calls 3)
+R4 original: exact (valid runs 3/3, agreeing 3, calls 3)
+R4 paraphrase 1: refused (valid runs 0/3, agreeing 0, calls 9)
+R4 paraphrase 2: exact (valid runs 3/3, agreeing 3, calls 3)
+R5 original: equivalent (valid runs 2/3, agreeing 2, calls 7)
+R5 paraphrase 1: refused (valid runs 0/3, agreeing 0, calls 9)
+R5 paraphrase 2: exact (valid runs 3/3, agreeing 3, calls 3)
+R6 original: exact (valid runs 3/3, agreeing 3, calls 3)
+R6 paraphrase 1: refused (valid runs 1/3, agreeing 1, calls 9)
+R6 paraphrase 2: exact (valid runs 3/3, agreeing 3, calls 3)
+R7 original: refused (valid runs 0/3, agreeing 0, calls 9)
+R7 paraphrase 1: refused (valid runs 0/3, agreeing 0, calls 9)
+R7 paraphrase 2: refused (valid runs 0/3, agreeing 0, calls 9)
+R8 original: refused (valid runs 0/3, agreeing 0, calls 9)
+R8 paraphrase 1: refused (valid runs 0/3, agreeing 0, calls 9)
+R8 paraphrase 2: refused (valid runs 1/3, agreeing 1, calls 9)
+R9 original: exact (valid runs 3/3, agreeing 3, calls 3)
+R9 paraphrase 1: refused (valid runs 0/3, agreeing 0, calls 9)
+R9 paraphrase 2: exact (valid runs 3/3, agreeing 3, calls 3)
+{
+  "by_variant": {
+    "original": {
+      "equivalent": 2,
+      "refused": 3,
+      "exact": 4
+    },
+    "paraphrase 1": {
+      "wrong": 2,
+      "refused": 7
+    },
+    "paraphrase 2": {
+      "wrong": 1,
+      "refused": 3,
+      "exact": 5
+    }
+  },
+  "total": {
+    "equivalent": 2,
+    "wrong": 3,
+    "refused": 13,
+    "exact": 9
+  },
+  "model_calls": 170
+}

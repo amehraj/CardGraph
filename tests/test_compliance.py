@@ -321,3 +321,12 @@ def test_applies_to_silence_is_counted_and_must_not_meets_have_evidence():
     runner.silent = 2
     r = evaluate_rule(runner, RULE, "catalog")
     assert r.silent_on_applies_to == 2
+
+
+def test_rule_prompt_asks_for_the_requirements_own_words_not_the_known_values():
+    # The guard accepts only values stated in the requirement; the prompt must not push longer known values
+    # (seen 2026-11-30: 11 of 27 translations refused for "presence of personally identifiable information (PII)").
+    from cardgraph.compliance import prompts
+    user = prompts.build_rule_user_prompt("Every dataset with PII ...", {"Factor": ["presence of personally identifiable information (PII)"]})
+    assert "requirement's own words" in prompts.RULE_SYSTEM_PROMPT
+    assert "use these exact strings" not in user and "in the requirement's words" in user

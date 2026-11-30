@@ -1,0 +1,88 @@
+{
+  "card_id": "hf_fleurs",
+  "label": "Data",
+  "name": "FLEURS",
+  "organization": "pytorch",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "fleurs",
+      "hf fleurs"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/data/hf_fleurs.md",
+    "c2_unsupported": 3,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains"
+    ],
+    "card_id": "hf_fleurs",
+    "extraction_run_id": "218ca342-3ce1-4f14-a5a7-d0cf99421fd2",
+    "c2_unsupported_rate": 0.25,
+    "c3_k": 3,
+    "added_at": "2026-11-30T10:59:55.418148000+00:00",
+    "data_id": "data_hf_fleurs",
+    "c2_claims": 9,
+    "c3_agreement": 0.727,
+    "name": "FLEURS",
+    "c1_new_terms": [
+      "intended_use.use_types: Automatic Speech Recognition",
+      "intended_use.use_types: Language Identification",
+      "intended_use.use_types: Retrieval",
+      "intended_use.use_types: build better cross-lingual fixed-size representations of speech",
+      "intended_use.domains: speech",
+      "intended_use.domains: machine translation",
+      "bias.bias_types: missing languages"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Automatic Speech Recognition",
+      "quote": "Train your own CTC or Seq2Seq Automatic Speech Recognition models on FLEURS with transformers - here."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Language Identification",
+      "quote": "Fine-tune your own Language Identification models on FLEURS with transformers - here"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Retrieval",
+      "quote": "3. Retrieval"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "build better cross-lingual fixed-size representations of speech",
+      "quote": "Users can leverage the training (and dev) sets of FLEURS-Retrieval with a ranking loss to build better cross-lingual fixed-size representations of speech."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "speech",
+      "quote": "FLEURS: Few-shot Learning Evaluation of\nUniversal Representations of Speech"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "machine translation",
+      "quote": "FLoRes machine translation benchmark"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "missing languages",
+      "quote": "the benchmark misses many languages that are all equally important."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

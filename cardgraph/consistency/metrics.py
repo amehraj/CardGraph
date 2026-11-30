@@ -18,6 +18,8 @@ def card_metrics(result: ExtractionResult, c1: C1Report, agreement: Optional[Agr
         "c1_new_terms": [f"{path}: {value}" for path, value in c1.new_terms],
         "c2_claims": claimed,
         "c2_unsupported": unsupported,
+        # the dropped claims themselves, so an evaluation can check whether the quote check dropped correct values
+        "c2_unsupported_items": [f"{u.field_path}: {u.claimed_value} | quote: {u.claimed_quote}" for u in result.unsupported_items],
         "c2_unsupported_rate": round(unsupported / (claimed + unsupported), 3) if claimed + unsupported else 0.0,
         "c2_documented_fields": round(sum(fp.status == "DOCUMENTED" for fp in fields) / len(fields), 3) if fields else None,
         "c3_agreement": round(agreement.exact_agreement_rate, 3) if agreement else None,

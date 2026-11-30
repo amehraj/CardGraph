@@ -1,0 +1,35 @@
+{
+  "card_id": "kaggle_perch",
+  "source": "model-card-odrl-converter corpus/kaggle-perch.json",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "Classifying nearly 15,000 species from audio, mostly birds but also frogs, crickets, grasshoppers and mammals",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "generating audio embeddings for downstream applications such as individual identification and estimating coral reef health",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "detecting critically endangered birds",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      },
+      {
+        "item": "powering audio search engines",
+        "source_field": "intendedUse.primaryIntendedUseCases"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [],
+    "bias.mitigation_types": [],
+    "risk.severity": [],
+    "risk.factors": [],
+    "risk.mitigation_types": []
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

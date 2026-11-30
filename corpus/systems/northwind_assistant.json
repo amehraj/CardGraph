@@ -1,10 +1,51 @@
 {
-  "system": "Northwind Assistant",
+  "system": "Northwind Customer Assistant",
   "organization": "Northwind Retail",
   "links": [
-    {"card": "kaggle_llama_3_2",           "valid_from": "2026-05-01", "valid_to": null},
-    {"card": "mg_gemini_robotics_er_2",    "valid_from": "2026-02-01", "valid_to": "2026-09-01"},
-    {"card": "hf_chronos_2",               "valid_from": "2026-04-01", "valid_to": null},
-    {"card": "demand_forecasting_service", "valid_from": "2026-04-01", "valid_to": null}
+    {
+      "card": "hf_qwen3_0_6b",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-05-01"
+    },
+    {
+      "card": "kaggle_llama_3_2",
+      "valid_from": "2026-05-01",
+      "valid_to": null
+    },
+    {
+      "card": "hf_fineweb",
+      "valid_from": "2026-01-01",
+      "valid_to": null
+    },
+    {
+      "card": "customer_chat_service",
+      "valid_from": "2026-01-01",
+      "valid_to": null
+    },
+    {
+      "card": "ngc_audio2emotion",
+      "valid_from": "2026-06-01",
+      "valid_to": null
+    },
+    {
+      "card": "call_emotion_analyzer",
+      "valid_from": "2026-06-01",
+      "valid_to": null
+    },
+    {
+      "card": "hf_fleurs",
+      "valid_from": "2026-06-01",
+      "valid_to": null
+    },
+    {
+      "card": "support_agent_1",
+      "valid_from": "2026-01-01",
+      "valid_to": null
+    },
+    {
+      "card": "customer_1",
+      "valid_from": "2026-01-01",
+      "valid_to": null
+    }
   ]
 }

@@ -1,0 +1,98 @@
+{
+  "card_id": "kaggle_perch",
+  "label": "AI_Model",
+  "name": "Perch (google/bird-vocalization-classifier)",
+  "organization": "Google",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "bird vocalization classifier",
+      "kaggle perch",
+      "perch (google/bird-vocalization-classifier)"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/ai_model/kaggle_perch.md",
+    "c2_unsupported": 2,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.user_types",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_kaggle_perch",
+    "card_id": "kaggle_perch",
+    "extraction_run_id": "a0efac05-9a3c-44c9-bda1-2553fec6fa4d",
+    "c2_unsupported_rate": 0.2,
+    "c3_k": 3,
+    "added_at": "2026-11-30T09:00:07.002326000+00:00",
+    "c2_claims": 8,
+    "c3_agreement": 0.636,
+    "name": "Perch (google/bird-vocalization-classifier)",
+    "c1_new_terms": [
+      "intended_use.use_types: classify species",
+      "intended_use.use_types: generate audio embeddings",
+      "intended_use.use_types: detect critically endangered birds",
+      "intended_use.use_types: power audio search engines",
+      "intended_use.domains: bioacoustics",
+      "risk.factors: uncalibrated output logits for species",
+      "risk.factors: possibly unreliable outputs for rare species",
+      "risk.mitigation_types: using own data to tune detection thresholds"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "classify species",
+      "quote": "Perch is a bioacoustics model trained to classify nearly 15,000 species and generate audio embeddings that are useful for a variety of downstream applications (such as individual identification or estimating coral reef health)."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "generate audio embeddings",
+      "quote": "Perch is a bioacoustics model trained to classify nearly 15,000 species and generate audio embeddings that are useful for a variety of downstream applications (such as individual identification or estimating coral reef health)."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "detect critically endangered birds",
+      "quote": "It has been used to detect critically endangered birds and power audio search engines."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "power audio search engines",
+      "quote": "It has been used to detect critically endangered birds and power audio search engines."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "bioacoustics",
+      "quote": "It has been used to detect critically endangered birds and power audio search engines."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "uncalibrated output logits for species",
+      "quote": "output logits for species are uncalibrated and possibly unreliable for rare species"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "possibly unreliable outputs for rare species",
+      "quote": "output logits for species are uncalibrated and possibly unreliable for rare species"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "using own data to tune detection thresholds",
+      "quote": "we recommend that you use your own data to tune detection thresholds."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

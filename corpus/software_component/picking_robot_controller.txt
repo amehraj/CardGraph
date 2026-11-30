@@ -1,0 +1,14 @@
+Picking Robot Controller -- Internal Software Component Card
+Source: AUTHORED card written by the Northwind Retail software system team
+(fictional organisation; the component does not exist yet; no external publication).
+
+Function
+This component's function is to use ai model: it plans the grasping and placing steps of the
+warehouse picking robots with the Gemini Robotics-ER 2 model. It also performs an execute api
+step that sends the planned steps to the robot control interface.
+
+Access
+It is accessible to users with the warehouse operator role.
+
+Model Access
+The component accesses the Gemini Robotics-ER 2 model.

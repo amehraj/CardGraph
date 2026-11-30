@@ -1,0 +1,67 @@
+{
+  "card_id": "hf_fineweb",
+  "source": "hand-written from the card text",
+  "fields": {
+    "intended_use.use_types": [
+      {
+        "item": "LLM pretraining",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "model training for the machine learning community",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "intended_use.domains": [],
+    "intended_use.user_types": [],
+    "misuse.use_types": [],
+    "misuse.domains": [],
+    "misuse.user_types": [],
+    "bias.bias_types": [
+      {
+        "item": "harmful biases present on the web may be reproduced",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "toxic or harmful content remains in the dataset",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "bias.mitigation_types": [
+      {
+        "item": "URL-level filtering of NSFW and toxic content",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "no machine-learning quality or toxicity classifiers, to avoid removing content in specific dialects",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "risk.severity": [],
+    "risk.factors": [
+      {
+        "item": "personally identifiable information is likely present",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "toxic or harmful content",
+        "source_field": "hand-written from the card"
+      }
+    ],
+    "risk.mitigation_types": [
+      {
+        "item": "anonymization of email addresses",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "anonymization of public IP addresses",
+        "source_field": "hand-written from the card"
+      },
+      {
+        "item": "PII removal form",
+        "source_field": "hand-written from the card"
+      }
+    ]
+  },
+  "status": "draft, to be spot-checked by the owner"
+}

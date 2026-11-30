@@ -1,0 +1,34 @@
+{
+  "card_id": "hf_deepseek_v4_pro",
+  "label": "AI_Model",
+  "name": "DeepSeek-V4",
+  "organization": "DeepSeek",
+  "properties": {
+    "model_snapshot": "gemini-3.5-flash-lite",
+    "template_version": "v2",
+    "aliases": [
+      "deepseek-v4",
+      "hf deepseek v4 pro"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.0,
+    "source": "corpus/ai_model/hf_deepseek_v4_pro.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "ai_model_id": "ai_model_hf_deepseek_v4_pro",
+    "card_id": "hf_deepseek_v4_pro",
+    "extraction_run_id": "328a3305-b8ec-498d-b5bf-93980cb88bfc",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-11-30T08:57:13.486547000+00:00",
+    "c2_claims": 0,
+    "c3_agreement": 1.0,
+    "name": "DeepSeek-V4",
+    "c1_new_terms": []
+  },
+  "claims": [],
+  "references": [],
+  "access_roles": []
+}
