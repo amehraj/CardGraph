@@ -18,14 +18,17 @@
     "c3_run_failures": [],
     "c3_flagged": [],
     "card_id": "customer_chat_service",
-    "extraction_run_id": "56140efa3ce744098a81409164cbd4c2",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "f81c8528ec6b46b5b12fb4455f2f85e2",
     "c2_unsupported_rate": 0.0,
     "c3_k": 3,
-    "added_at": "2026-11-30T09:41:44.449389000+00:00",
-    "c2_claims": 6,
+    "added_at": "2026-12-02T14:47:20.184604000+00:00",
+    "c2_claims": 7,
     "c3_agreement": 0.667,
     "name": "Customer Chat Service",
-    "c1_new_terms": []
+    "c1_new_terms": [
+      "access_roles: customer"
+    ]
   },
   "claims": [
     {
@@ -56,11 +59,11 @@
   "access_roles": [
     {
       "role": "support agent",
-      "quote": "support agent role"
+      "quote": "users with the support agent role"
     },
     {
       "role": "customer",
-      "quote": "customer role"
+      "quote": "users with the customer role"
     }
   ]
 }

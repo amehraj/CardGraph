@@ -1,0 +1,67 @@
+{
+  "card_id": "operations_report_writer",
+  "label": "Software_Component",
+  "name": "Operations Report Writer",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "operations report writer"
+    ],
+    "software_component_id": "software_component_operations_report_writer",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/operations_report_writer.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "functions"
+    ],
+    "card_id": "operations_report_writer",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "c54f7a49a53b42338b373b857f7fc05b",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:08:10.299926000+00:00",
+    "c2_claims": 8,
+    "c3_agreement": 0.333,
+    "name": "Operations Report Writer",
+    "c1_new_terms": [
+      "functions: Write report",
+      "access_roles: warehouse operator"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "View Record",
+      "quote": "view record step"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Write report",
+      "quote": "it writes the weekly warehouse operations report"
+    }
+  ],
+  "references": [],
+  "access_roles": [
+    {
+      "role": "analyst",
+      "quote": "analyst role"
+    },
+    {
+      "role": "warehouse operator",
+      "quote": "warehouse operator role"
+    }
+  ]
+}

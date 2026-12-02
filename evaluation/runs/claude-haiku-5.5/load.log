@@ -1,0 +1,112 @@
+hf_chronos_datasets: extracting name and organisation
+hf_chronos_datasets: extracting claims (3 runs)
+data/hf_chronos_datasets.md: added as data_hf_chronos_datasets | C1 valid=True new terms=6 | C2 claims=7 unsupported=0 | C3 agreement=0.727
+    warning: the card states no organisation; no owner/developer link
+hf_fineweb: extracting name and organisation
+hf_fineweb: extracting claims (3 runs)
+data/hf_fineweb.md: added as data_hf_fineweb | C1 valid=True new terms=27 | C2 claims=28 unsupported=0 | C3 agreement=0.455
+hf_fleurs: extracting name and organisation
+hf_fleurs: extracting claims (3 runs)
+data/hf_fleurs.md: added as data_hf_fleurs | C1 valid=True new terms=19 | C2 claims=19 unsupported=0 | C3 agreement=0.364
+    warning: the card states no organisation; no owner/developer link
+hf_chronos_2: extracting name and organisation
+hf_chronos_2: extracting claims (3 runs)
+ai_model/hf_chronos_2.md: added as ai_model_hf_chronos_2 | C1 valid=True new terms=15 | C2 claims=17 unsupported=0 | C3 agreement=0.364
+hf_deepseek_v4_pro: extracting name and organisation
+hf_deepseek_v4_pro: extracting claims (3 runs)
+ai_model/hf_deepseek_v4_pro.md: added as ai_model_hf_deepseek_v4_pro | C1 valid=True new terms=6 | C2 claims=6 unsupported=0 | C3 agreement=0.727
+    warning: no data card in the graph is named in this card; no TRAINED_ON link (add the data card first, then remove and re-add this card)
+hf_qwen3_0_6b: extracting name and organisation
+hf_qwen3_0_6b: extracting claims (3 runs)
+ai_model/hf_qwen3_0_6b.md: added as ai_model_hf_qwen3_0_6b | C1 valid=True new terms=24 | C2 claims=26 unsupported=0 | C3 agreement=0.636
+    warning: no data card in the graph is named in this card; no TRAINED_ON link (add the data card first, then remove and re-add this card)
+    warning: run 3 failed for intended_use and was left out of the vote (tool arguments do not match the schema after 2 repairs: (root): 'domains' is a required property; (root): 'user_types' is a required property; use_types: '[{"value": "complex logical reasoning", "quote": "thinking mode (for complex logical reasoning, math, and coding)"}, {"value": "math problem solv)
+kaggle_llama_3_2: extracting name and organisation
+kaggle_llama_3_2: extracting claims (3 runs)
+ai_model/kaggle_llama_3_2.md: added as ai_model_kaggle_llama_3_2 | C1 valid=True new terms=62 | C2 claims=64 unsupported=1 | C3 agreement=0.182
+    warning: no data card in the graph is named in this card; no TRAINED_ON link (add the data card first, then remove and re-add this card)
+kaggle_perch: extracting name and organisation
+kaggle_perch: extracting claims (3 runs)
+ai_model/kaggle_perch.md: added as ai_model_kaggle_perch | C1 valid=True new terms=28 | C2 claims=28 unsupported=0 | C3 agreement=0.364
+    warning: no data card in the graph is named in this card; no TRAINED_ON link (add the data card first, then remove and re-add this card)
+kaggle_segment_anything: extracting name and organisation
+kaggle_segment_anything: extracting claims (3 runs)
+ai_model/kaggle_segment_anything.md: added as ai_model_kaggle_segment_anything | C1 valid=True new terms=6 | C2 claims=6 unsupported=0 | C3 agreement=0.818
+    warning: no data card in the graph is named in this card; no TRAINED_ON link (add the data card first, then remove and re-add this card)
+mg_gemini_robotics_er_2: extracting name and organisation
+mg_gemini_robotics_er_2: extracting claims (3 runs)
+ai_model/mg_gemini_robotics_er_2.md: added as ai_model_mg_gemini_robotics_er_2 | C1 valid=True new terms=19 | C2 claims=19 unsupported=0 | C3 agreement=0.364
+    warning: no data card in the graph is named in this card; no TRAINED_ON link (add the data card first, then remove and re-add this card)
+ngc_audio2emotion: extracting name and organisation
+ngc_audio2emotion: extracting claims (3 runs)
+ai_model/ngc_audio2emotion.md: added as ai_model_ngc_audio2emotion | C1 valid=True new terms=14 | C2 claims=16 unsupported=0 | C3 agreement=0.455
+    warning: no data card in the graph is named in this card; no TRAINED_ON link (add the data card first, then remove and re-add this card)
+biodiversity_monitor: extracting name and organisation
+biodiversity_monitor: extracting claims (3 runs)
+software_component/biodiversity_monitor.txt: added as software_component_biodiversity_monitor | C1 valid=True new terms=1 | C2 claims=4 unsupported=0 | C3 agreement=1.0
+call_emotion_analyzer: extracting name and organisation
+call_emotion_analyzer: extracting claims (3 runs)
+software_component/call_emotion_analyzer.txt: added as software_component_call_emotion_analyzer | C1 valid=True new terms=1 | C2 claims=5 unsupported=0 | C3 agreement=0.667
+    warning: 'recorded customer service calls' matches no Data card in the graph; no link
+customer_chat_service: extracting name and organisation
+customer_chat_service: extracting claims (3 runs)
+software_component/customer_chat_service.txt: added as software_component_customer_chat_service | C1 valid=True new terms=1 | C2 claims=6 unsupported=0 | C3 agreement=0.667
+demand_forecasting_service: extracting name and organisation
+demand_forecasting_service: extracting claims (3 runs)
+software_component/demand_forecasting_service.txt: added as software_component_demand_forecasting_service | C1 valid=True new terms=1 | C2 claims=5 unsupported=0 | C3 agreement=1.0
+operations_report_writer: extracting name and organisation
+operations_report_writer: extracting claims (3 runs)
+software_component/operations_report_writer.txt: added as software_component_operations_report_writer | C1 valid=True new terms=1 | C2 claims=6 unsupported=0 | C3 agreement=1.0
+    warning: 'the week's picking and restocking records' matches no Data card in the graph; no link
+picking_robot_controller: extracting name and organisation
+picking_robot_controller: extracting claims (3 runs)
+software_component/picking_robot_controller.txt: added as software_component_picking_robot_controller | C1 valid=True new terms=0 | C2 claims=4 unsupported=0 | C3 agreement=0.667
+shelf_image_inspector: extracting name and organisation
+shelf_image_inspector: extracting claims (3 runs)
+software_component/shelf_image_inspector.txt: added as software_component_shelf_image_inspector | C1 valid=True new terms=0 | C2 claims=4 unsupported=0 | C3 agreement=0.667
+analyst_1: extracting name and organisation
+analyst_1: extracting claims (3 runs)
+software_user/analyst_1.txt: added as software_user_analyst_1 | C1 valid=True new terms=0 | C2 claims=1 unsupported=0 | C3 agreement=1.0
+customer_1: extracting name and organisation
+customer_1: extracting claims (3 runs)
+software_user/customer_1.txt: added as software_user_customer_1 | C1 valid=True new terms=0 | C2 claims=2 unsupported=0 | C3 agreement=1.0
+    warning: assigned user 'Support Agent 1' matches no user card in the graph; no link
+support_agent_1: extracting name and organisation
+support_agent_1: extracting claims (3 runs)
+software_user/support_agent_1.txt: added as software_user_support_agent_1 | C1 valid=True new terms=0 | C2 claims=1 unsupported=0 | C3 agreement=1.0
+sustainability_officer_1: extracting name and organisation
+sustainability_officer_1: extracting claims (3 runs)
+software_user/sustainability_officer_1.txt: added as software_user_sustainability_officer_1 | C1 valid=True new terms=0 | C2 claims=1 unsupported=0 | C3 agreement=1.0
+warehouse_operator_1: extracting name and organisation
+warehouse_operator_1: extracting claims (3 runs)
+software_user/warehouse_operator_1.txt: added as software_user_warehouse_operator_1 | C1 valid=True new terms=0 | C2 claims=1 unsupported=0 | C3 agreement=1.0
+done: 23 added, 0 unchanged, 0 warned, 0 failed
+northwind_assistant.json: created system 'Northwind Customer Assistant' owned by 'Northwind Retail'
+Northwind Customer Assistant: hf_qwen3_0_6b from 2026-01-01: linked until 2026-05-01
+Northwind Customer Assistant: kaggle_llama_3_2 from 2026-05-01: linked (still in use)
+Northwind Customer Assistant: hf_fineweb from 2026-01-01: linked (still in use)
+Northwind Customer Assistant: customer_chat_service from 2026-01-01: linked (still in use)
+Northwind Customer Assistant: ngc_audio2emotion from 2026-06-01: linked (still in use)
+Northwind Customer Assistant: call_emotion_analyzer from 2026-06-01: linked (still in use)
+Northwind Customer Assistant: hf_fleurs from 2026-06-01: linked (still in use)
+Northwind Customer Assistant: support_agent_1 from 2026-01-01: linked (still in use)
+Northwind Customer Assistant: customer_1 from 2026-01-01: linked (still in use)
+northwind_forecasting.json: created system 'Northwind Forecasting' owned by 'Northwind Retail'
+Northwind Forecasting: hf_chronos_datasets from 2026-01-01: linked (still in use)
+Northwind Forecasting: hf_chronos_2 from 2026-01-01: linked (still in use)
+Northwind Forecasting: demand_forecasting_service from 2026-03-01: linked (still in use)
+Northwind Forecasting: analyst_1 from 2026-03-01: linked (still in use)
+northwind_sustainability.json: created system 'Northwind Sustainability Monitor' owned by 'Northwind Retail'
+Northwind Sustainability Monitor: kaggle_perch from 2026-03-01: linked (still in use)
+Northwind Sustainability Monitor: biodiversity_monitor from 2026-03-01: linked (still in use)
+Northwind Sustainability Monitor: sustainability_officer_1 from 2026-03-01: linked (still in use)
+northwind_warehouse.json: created system 'Northwind Warehouse Automation' owned by 'Northwind Retail'
+Northwind Warehouse Automation: mg_gemini_robotics_er_2 from 2026-02-01: linked (still in use)
+Northwind Warehouse Automation: picking_robot_controller from 2026-02-01: linked (still in use)
+Northwind Warehouse Automation: kaggle_segment_anything from 2026-03-01: linked (still in use)
+Northwind Warehouse Automation: shelf_image_inspector from 2026-03-01: linked (still in use)
+Northwind Warehouse Automation: hf_deepseek_v4_pro from 2026-04-01: linked (still in use)
+Northwind Warehouse Automation: operations_report_writer from 2026-04-01: linked (still in use)
+Northwind Warehouse Automation: warehouse_operator_1 from 2026-02-01: linked (still in use)
+Northwind Warehouse Automation: analyst_1 from 2026-04-01: linked (still in use)
+systems: 24 links added, 0 updated, 0 unchanged, 0 failed

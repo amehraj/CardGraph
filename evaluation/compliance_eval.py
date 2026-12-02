@@ -18,6 +18,8 @@ from pathlib import Path
 from cardgraph.compliance import chat
 from cardgraph.compliance.translator import _signature
 
+from evaluation.requirements import load_requirements
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -26,7 +28,7 @@ def _names(items):
 
 
 def run_set(run_name: str, translate: bool) -> None:
-    reqs = json.loads((HERE / "compliance" / "requirements.json").read_text(encoding="utf-8"))
+    reqs = load_requirements(run_name)
     out = HERE / "results" / run_name
     out.mkdir(parents=True, exist_ok=True)
     driver = chat.connect()

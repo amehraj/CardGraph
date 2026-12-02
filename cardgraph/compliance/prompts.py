@@ -54,7 +54,7 @@ _EXAMPLES = [
 _RULE_EXAMPLES = "\n".join(f"Requirement: {text}\nRule: {json.dumps(rule)}\n" for text, rule in _EXAMPLES)
 
 RULE_SYSTEM_PROMPT = (
-    "You translate a plain-language compliance requirement into a machine-interpretable "
+    "You translate a plain-language compliance requirement into a structured "
     "RULE over a Neo4j knowledge graph of software systems, AI models, data, components, "
     "and users. A rule has an analysisNode (the type of element the requirement is about "
     "-- every element of that type is checked) and three lists of conditions:\n"

@@ -1,0 +1,82 @@
+{
+  "card_id": "hf_chronos_2",
+  "label": "AI_Model",
+  "name": "Chronos-2",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "chronos-2",
+      "hf chronos 2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/ai_model/hf_chronos_2.md",
+    "c2_unsupported": 3,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types"
+    ],
+    "ai_model_id": "ai_model_hf_chronos_2",
+    "card_id": "hf_chronos_2",
+    "c2_unsupported_items": [
+      "intended_use.use_types: univariate forecasting | quote: univariate ... tasks",
+      "intended_use.use_types: multivariate forecasting | quote: multivariate ... tasks",
+      "intended_use.use_types: production inference | quote: For production use on Amazon SageMaker"
+    ],
+    "extraction_run_id": "2d243325-ddbd-4976-9d96-0c1a8b081416",
+    "c2_unsupported_rate": 0.375,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:01:14.045310000+00:00",
+    "c2_claims": 5,
+    "c3_agreement": 0.909,
+    "name": "Chronos-2",
+    "c1_new_terms": [
+      "intended_use.use_types: zero-shot forecasting",
+      "intended_use.use_types: covariate-informed forecasting",
+      "intended_use.use_types: local inference"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "zero-shot forecasting",
+      "quote": "zero-shot forecasting"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "covariate-informed forecasting",
+      "quote": "covariate-informed tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "local inference",
+      "quote": "For experimentation and local inference"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Time series forecasting",
+      "quote": "time series foundation model"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "for your research"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "TRAINED_ON",
+      "target": "hf_chronos_datasets",
+      "quote": "Chronos Datasets"
+    }
+  ],
+  "access_roles": []
+}

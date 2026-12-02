@@ -1,0 +1,179 @@
+{
+  "card_id": "hf_fleurs",
+  "label": "Data",
+  "name": "FLEURS",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "fleurs",
+      "hf fleurs"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/data/hf_fleurs.md",
+    "c2_unsupported": 3,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "bias.bias_types",
+      "risk.factors"
+    ],
+    "card_id": "hf_fleurs",
+    "c2_unsupported_items": [
+      "intended_use.use_types: Speech retrieval evaluation | quote: We use Retrieval to evaluate the quality of fixed-size representations of speech utterances.",
+      "intended_use.use_types: Retrieval evaluation for speech representations | quote: We use Retrieval to evaluate the quality of fixed-size representations of speech utterances.",
+      "intended_use.domains: Speech retrieval | quote: We use Retrieval to evaluate the quality of fixed-size representations of speech utterances."
+    ],
+    "extraction_run_id": "94f0eaac-db22-4ed9-a772-9dbe7b4762ba",
+    "c2_unsupported_rate": 0.136,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:00:31.504057000+00:00",
+    "data_id": "data_hf_fleurs",
+    "c2_claims": 19,
+    "c3_agreement": 0.455,
+    "name": "FLEURS",
+    "c1_new_terms": [
+      "intended_use.use_types: Automatic speech recognition training",
+      "intended_use.use_types: Language identification model fine-tuning",
+      "intended_use.use_types: Language identification evaluation",
+      "intended_use.use_types: Cross-lingual speech representation training",
+      "intended_use.use_types: Speech technology development",
+      "intended_use.use_types: Speech translation",
+      "intended_use.domains: Speech recognition",
+      "intended_use.domains: Speech translation",
+      "intended_use.domains: Language identification",
+      "intended_use.domains: Speech retrieval",
+      "intended_use.domains: Dubbing",
+      "intended_use.domains: Podcasts",
+      "intended_use.domains: Streaming",
+      "intended_use.domains: Videos",
+      "intended_use.domains: Speech understanding",
+      "bias.bias_types: Language coverage bias from missing languages",
+      "risk.factors: Limited language coverage",
+      "risk.factors: Read-speech focus",
+      "risk.factors: Mismatch between read-speech and noisier production settings"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Automatic speech recognition training",
+      "quote": "Train your own CTC or Seq2Seq Automatic Speech Recognition models on FLEURS with transformers"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Language identification model fine-tuning",
+      "quote": "Fine-tune your own Language Identification models on FLEURS with transformers"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Language identification evaluation",
+      "quote": "making this task particularly relevant for evaluating LangID"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Cross-lingual speech representation training",
+      "quote": "Users can leverage the training (and dev) sets of FLEURS-Retrieval with a ranking loss to build better cross-lingual fixed-size representations of speech"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Speech technology development",
+      "quote": "This dataset is meant to encourage the development of speech technology in a lot more languages of the world"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Speech translation",
+      "quote": "One of the goal is to give equal access to technologies like speech recognition or speech translation to everyone"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Speech recognition",
+      "quote": "technologies like speech recognition or speech translation"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Speech translation",
+      "quote": "technologies like speech recognition or speech translation"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Language identification",
+      "quote": "### 2. Language Identification"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Speech retrieval",
+      "quote": "### 3. Retrieval"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Dubbing",
+      "quote": "meaning better dubbing or better access to content from the internet"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Podcasts",
+      "quote": "content from the internet (like podcasts, streaming or videos)"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Streaming",
+      "quote": "content from the internet (like podcasts, streaming or videos)"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Videos",
+      "quote": "content from the internet (like podcasts, streaming or videos)"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Speech understanding",
+      "quote": "actual progress made for speech understanding"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Language coverage bias from missing languages",
+      "quote": "the benchmark misses many languages that are all equally important."
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Limited language coverage",
+      "quote": "the benchmark misses many languages that are all equally important"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Read-speech focus",
+      "quote": "The dataset has a particular focus on read-speech"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Mismatch between read-speech and noisier production settings",
+      "quote": "There is sometimes a known mismatch between performance obtained in a read-speech setting and a more noisy setting (in production for instance)."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

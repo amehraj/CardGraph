@@ -1,0 +1,80 @@
+{
+  "card_id": "kaggle_segment_anything",
+  "label": "AI_Model",
+  "name": "Segment Anything",
+  "organization": "Meta AI Research, FAIR",
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "kaggle segment anything",
+      "segment anything"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/ai_model/kaggle_segment_anything.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains"
+    ],
+    "ai_model_id": "ai_model_kaggle_segment_anything",
+    "card_id": "kaggle_segment_anything",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "a413188d-370c-4734-8765-8d3529af0003",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:05:42.557436000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.818,
+    "name": "Segment Anything",
+    "c1_new_terms": [
+      "intended_use.use_types: object mask generation from prompts",
+      "intended_use.use_types: mask generation for all objects in an image",
+      "intended_use.domains: image segmentation",
+      "intended_use.domains: images"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Research use",
+      "quote": "If you use SAM or SA-1B in your research"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "object mask generation from prompts",
+      "quote": "produces high quality object masks from input prompts such as points or boxes"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "mask generation for all objects in an image",
+      "quote": "it can be used to generate masks for all objects in an image"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "image segmentation",
+      "quote": "Image Segmentation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "images",
+      "quote": "Image"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "If you use SAM or SA-1B in your research"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

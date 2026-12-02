@@ -1,0 +1,87 @@
+{
+  "card_id": "hf_chronos_datasets",
+  "label": "Data",
+  "name": "Chronos datasets",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "chronos datasets",
+      "hf chronos datasets"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/data/hf_chronos_datasets.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types"
+    ],
+    "card_id": "hf_chronos_datasets",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "f7d9f8aa-691f-45df-81cc-c3f5fe2b231a",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:23:56.929270000+00:00",
+    "data_id": "data_hf_chronos_datasets",
+    "c2_claims": 7,
+    "c3_agreement": 0.727,
+    "name": "Chronos datasets",
+    "c1_new_terms": [
+      "intended_use.use_types: training and evaluation of Chronos forecasting models",
+      "intended_use.use_types: time series forecasting",
+      "intended_use.use_types: loading datasets via the 🤗 datasets library",
+      "intended_use.use_types: loading datasets via fev",
+      "intended_use.use_types: training Chronos models with the TSMixup and KernelSynth training corpus",
+      "intended_use.use_types: working with very large datasets via disk loading or streaming"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "training and evaluation of Chronos forecasting models",
+      "quote": "Time series datasets used for training and evaluation of the Chronos forecasting models."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "time series forecasting",
+      "quote": "Time series datasets used for training and evaluation of the Chronos forecasting models."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "loading datasets via the 🤗 datasets library",
+      "quote": "Datasets can be loaded using the 🤗 datasets library"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "loading datasets via fev",
+      "quote": "The recommended way to use these datasets is via https://github.com/autogluon/fev."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "training Chronos models with the TSMixup and KernelSynth training corpus",
+      "quote": "The training corpus used for training the Chronos models can be loaded via the configs training_corpus_tsmixup_10m"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "working with very large datasets via disk loading or streaming",
+      "quote": "we recommend either loading them from disk (files will be downloaded to disk, but won't be all loaded into memory)"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "If you find these datasets useful for your research, please consider citing the associated paper:"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

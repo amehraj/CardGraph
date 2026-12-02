@@ -1,13 +1,7 @@
 {
   "names_correct": "22/23",
-  "organizations_correct": "10/11",
+  "organizations_correct": "9/11",
   "relationships": {
-    "HAS_ACCESS": {
-      "gold": 9,
-      "found": 9,
-      "extracted": 9,
-      "correct": 9
-    },
     "ACCESS_AI_MODEL": {
       "gold": 7,
       "found": 7,
@@ -16,9 +10,15 @@
     },
     "HAS_FUNCTION": {
       "gold": 14,
-      "found": 11,
-      "extracted": 12,
-      "correct": 11
+      "found": 13,
+      "extracted": 13,
+      "correct": 13
+    },
+    "HAS_ACCESS": {
+      "gold": 9,
+      "found": 9,
+      "extracted": 9,
+      "correct": 9
     },
     "ACCESS_DATA": {
       "gold": 2,
@@ -34,9 +34,9 @@
     },
     "ASSIGNED_USER": {
       "gold": 1,
-      "found": 1,
-      "extracted": 1,
-      "correct": 1
+      "found": 0,
+      "extracted": 0,
+      "correct": 0
     },
     "TRAINED_ON": {
       "gold": 1,
@@ -47,15 +47,13 @@
   },
   "relationships_total": {
     "gold": 39,
-    "found": 36,
+    "found": 37,
     "extracted": 37,
-    "correct": 36
+    "correct": 37
   },
   "differences": [
-    "- biodiversity_monitor HAS_FUNCTION: missing use ai model",
-    "- biodiversity_monitor HAS_FUNCTION: extra classify bird vocalizations",
-    "- picking_robot_controller HAS_FUNCTION: missing execute api",
-    "- picking_robot_controller HAS_FUNCTION: missing use ai model"
+    "- biodiversity_monitor HAS_FUNCTION: missing insert record",
+    "- customer_1 ASSIGNED_USER: missing support_agent_1"
   ],
   "identity": [
     {
@@ -74,7 +72,7 @@
     },
     {
       "card_id": "hf_deepseek_v4_pro",
-      "name": "DeepSeek-V4",
+      "name": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
       "name_ok": false,
       "organization": "DeepSeek",
       "organization_ok": true
@@ -97,8 +95,8 @@
       "card_id": "hf_qwen3_0_6b",
       "name": "Qwen3-0.6B",
       "name_ok": true,
-      "organization": "Qwen",
-      "organization_ok": true
+      "organization": null,
+      "organization_ok": false
     },
     {
       "card_id": "kaggle_llama_3_2",

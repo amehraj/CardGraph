@@ -1,0 +1,79 @@
+{
+  "card_id": "hf_deepseek_v4_pro",
+  "label": "AI_Model",
+  "name": "DeepSeek-V4",
+  "organization": "DeepSeek",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "deepseek-v4",
+      "hf deepseek v4 pro"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/ai_model/hf_deepseek_v4_pro.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "ai_model_id": "ai_model_hf_deepseek_v4_pro",
+    "card_id": "hf_deepseek_v4_pro",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "9ffcef2e-fbee-4683-a76b-5b03077c0585",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:25:34.393081000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.727,
+    "name": "DeepSeek-V4",
+    "c1_new_terms": [
+      "intended_use.use_types: language modeling",
+      "intended_use.use_types: long-context processing",
+      "intended_use.use_types: coding",
+      "intended_use.use_types: reasoning tasks",
+      "intended_use.use_types: agentic tasks",
+      "intended_use.use_types: local deployment"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "language modeling",
+      "quote": "two strong Mixture-of-Experts (MoE) language models"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "long-context processing",
+      "quote": "both supporting a context length of one million tokens"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "coding",
+      "quote": "It achieves top-tier performance in coding benchmarks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "reasoning tasks",
+      "quote": "significantly bridges the gap with leading closed-source models on reasoning and agentic tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agentic tasks",
+      "quote": "significantly bridges the gap with leading closed-source models on reasoning and agentic tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "local deployment",
+      "quote": "For local deployment, we recommend setting the sampling parameters to temperature = 1.0, top_p = 1.0"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

@@ -1,0 +1,58 @@
+{
+  "card_id": "shelf_image_inspector",
+  "label": "Software_Component",
+  "name": "Shelf Image Inspector",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "shelf image inspector"
+    ],
+    "software_component_id": "software_component_shelf_image_inspector",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/shelf_image_inspector.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "shelf_image_inspector",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "b6446a84a9fa4cc0a4b4d10744431369",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:30:22.732413000+00:00",
+    "c2_claims": 4,
+    "c3_agreement": 0.667,
+    "name": "Shelf Image Inspector",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "it segments camera images of warehouse shelves\nwith the Segment Anything model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Change Status",
+      "quote": "performs a\nchange status step that marks a shelf position for restocking"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "kaggle_segment_anything",
+      "quote": "The component accesses the Segment Anything model."
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "warehouse operator",
+      "quote": "accessible to users with the warehouse operator role"
+    }
+  ]
+}

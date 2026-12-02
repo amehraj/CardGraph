@@ -1,0 +1,166 @@
+{
+  "card_id": "hf_chronos_2",
+  "label": "AI_Model",
+  "name": "Chronos-2",
+  "organization": "Amazon",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "chronos-2",
+      "hf chronos 2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/ai_model/hf_chronos_2.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "bias.bias_types",
+      "bias.mitigation_types",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_hf_chronos_2",
+    "card_id": "hf_chronos_2",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "8c55bd0d-4093-428d-8f54-d4e7893750da",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:25:15.741466000+00:00",
+    "c2_claims": 17,
+    "c3_agreement": 0.364,
+    "name": "Chronos-2",
+    "c1_new_terms": [
+      "intended_use.use_types: multivariate forecasting",
+      "intended_use.use_types: univariate forecasting",
+      "intended_use.use_types: covariate-informed forecasting",
+      "intended_use.use_types: multi-step-ahead quantile forecasting",
+      "intended_use.use_types: experimentation and local inference",
+      "intended_use.use_types: production inference on Amazon SageMaker",
+      "intended_use.use_types: real-time, serverless, and batch inference",
+      "intended_use.use_types: forecasting related series with covariates",
+      "intended_use.user_types: production deployers",
+      "intended_use.user_types: experimenters",
+      "bias.bias_types: overlap between training data and evaluation benchmark (GIFT-Eval) addressed by excluding test portions",
+      "bias.mitigation_types: excluding test portions of datasets that overlap with evaluation benchmark from training data",
+      "risk.factors: limited serverless inference and batch prediction support for JumpStart deployment",
+      "risk.mitigation_types: recommended AutoGluon-Cloud deployment with real-time, serverless, and batch inference",
+      "risk.mitigation_types: fine-grained deployment configuration control"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multivariate forecasting",
+      "quote": "It supports univariate, multivariate, and covariate-informed tasks within a single architecture."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "univariate forecasting",
+      "quote": "It supports univariate, multivariate, and covariate-informed tasks within a single architecture."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "covariate-informed forecasting",
+      "quote": "It supports univariate, multivariate, and covariate-informed tasks within a single architecture."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multi-step-ahead quantile forecasting",
+      "quote": "produces multi-step-ahead quantile forecasts"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "experimentation and local inference",
+      "quote": "For experimentation and local inference, you can use the inference package."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "production inference on Amazon SageMaker",
+      "quote": "For production use, we recommend deploying Chronos-2 to Amazon SageMaker."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "real-time, serverless, and batch inference",
+      "quote": "Supports real-time, serverless, and batch inference out of the box."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "forecasting related series with covariates",
+      "quote": "uses a group attention mechanism for efficient in-context learning across related series and covariates"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "time series forecasting",
+      "quote": "encoder-only time series foundation model for zero-shot forecasting"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "production deployers",
+      "quote": "For production use, we recommend deploying Chronos-2 to Amazon SageMaker."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "experimenters",
+      "quote": "For experimentation and local inference, you can use the inference package."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "If you find Chronos-2 useful for your research, please consider citing the associated paper:"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "overlap between training data and evaluation benchmark (GIFT-Eval) addressed by excluding test portions",
+      "quote": "excluding test portion of datasets that overlap with GIFT-Eval"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "excluding test portions of datasets that overlap with evaluation benchmark from training data",
+      "quote": "excluding test portion of datasets that overlap with GIFT-Eval"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "limited serverless inference and batch prediction support for JumpStart deployment",
+      "quote": "serverless inference and batch prediction require additional setup"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "recommended AutoGluon-Cloud deployment with real-time, serverless, and batch inference",
+      "quote": "AutoGluon-Cloud (recommended) — minimal setup with a high-level Python API"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "fine-grained deployment configuration control",
+      "quote": "fine-grained control over the deployment configuration"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "TRAINED_ON",
+      "target": "hf_chronos_datasets",
+      "quote": "Chronos Datasets"
+    }
+  ],
+  "access_roles": []
+}

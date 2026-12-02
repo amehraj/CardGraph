@@ -1,0 +1,60 @@
+{
+  "card_id": "call_emotion_analyzer",
+  "label": "Software_Component",
+  "name": "Call Emotion Analyzer",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "call emotion analyzer"
+    ],
+    "software_component_id": "software_component_call_emotion_analyzer",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/call_emotion_analyzer.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "call_emotion_analyzer",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "9aa604d3f5e14b6aaa66459a7222ba6f",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:29:43.749480000+00:00",
+    "c2_claims": 5,
+    "c3_agreement": 0.667,
+    "name": "Call Emotion Analyzer",
+    "c1_new_terms": [
+      "access_roles: support agent"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "it runs the Audio2Emotion model on recorded\ncustomer service calls"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Set Value",
+      "quote": "It also performs a\nset value step that stores the emotion label on the call record."
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "ngc_audio2emotion",
+      "quote": "The component accesses the Audio2Emotion model."
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "support agent",
+      "quote": "It is accessible to users with the support agent role."
+    }
+  ]
+}

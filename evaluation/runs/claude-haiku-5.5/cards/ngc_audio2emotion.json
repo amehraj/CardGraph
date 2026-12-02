@@ -1,0 +1,152 @@
+{
+  "card_id": "ngc_audio2emotion",
+  "label": "AI_Model",
+  "name": "Audio2Emotion (A2E)",
+  "organization": "NVIDIA",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "audio2emotion (a2e)",
+      "ngc audio2emotion"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/ai_model/ngc_audio2emotion.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_ngc_audio2emotion",
+    "card_id": "ngc_audio2emotion",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "116a599a-25fa-478b-88ef-3cdff0e35979",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:29:25.233096000+00:00",
+    "c2_claims": 16,
+    "c3_agreement": 0.455,
+    "name": "Audio2Emotion (A2E)",
+    "c1_new_terms": [
+      "intended_use.use_types: converting speech audio into emotional states",
+      "intended_use.use_types: driving realistic 3D facial animation",
+      "intended_use.domains: 3D facial animation",
+      "misuse.use_types: emotion recognition outside the Audio2Face project",
+      "misuse.use_types: standalone emotion recognition",
+      "misuse.use_types: general-purpose audio analysis",
+      "bias.mitigation_types: Integration requires additional testing with use-case-specific data",
+      "risk.factors: Not for standalone emotion recognition or general-purpose audio analysis",
+      "risk.factors: Bias, explainability, safety and security, privacy documented only in inaccessible subcards",
+      "risk.mitigation_types: Use restricted to NVIDIA Audio2Face project",
+      "risk.mitigation_types: Prohibition on use for emotion recognition purpose",
+      "risk.mitigation_types: Shared responsibility for trustworthy AI",
+      "risk.mitigation_types: Developers work with internal model team to ensure requirements met",
+      "risk.mitigation_types: Additional testing with use-case-specific data required before integration"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "converting speech audio into emotional states",
+      "quote": "converting speech audio into emotional states that drive realistic 3D facial animations within Audio2Face"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "driving realistic 3D facial animation",
+      "quote": "that drive realistic 3D facial animations within Audio2Face"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Emotion Classification",
+      "quote": "speech emotion recognition (SER) classifier embedded in the Audio2Face-3D microservice"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "3D facial animation",
+      "quote": "drive realistic 3D facial animations within Audio2Face"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Emotion Recognition",
+      "quote": "speech emotion recognition (SER) classifier"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "emotion recognition outside the Audio2Face project",
+      "quote": "not for the purpose of emotion recognition"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "standalone emotion recognition",
+      "quote": "not intended for standalone emotion recognition or general-purpose audio analysis"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "general-purpose audio analysis",
+      "quote": "not intended for standalone emotion recognition or general-purpose audio analysis"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Integration requires additional testing with use-case-specific data",
+      "quote": "Integration requires additional testing with use-case-specific data (V-model)."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Not for standalone emotion recognition or general-purpose audio analysis",
+      "quote": "not intended for standalone emotion recognition or general-purpose audio analysis"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Bias, explainability, safety and security, privacy documented only in inaccessible subcards",
+      "quote": "bias, explainability, safety and security, privacy in Model Card++ subcards (not accessible)"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Use restricted to NVIDIA Audio2Face project",
+      "quote": "Only for use in connection with the NVIDIA Audio2Face project; not outside it"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Prohibition on use for emotion recognition purpose",
+      "quote": "not for the purpose of emotion recognition"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Shared responsibility for trustworthy AI",
+      "quote": "trustworthy AI shared responsibility"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Developers work with internal model team to ensure requirements met",
+      "quote": "developers work with internal model team to ensure requirements met"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Additional testing with use-case-specific data required before integration",
+      "quote": "Integration requires additional testing with use-case-specific data (V-model)"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

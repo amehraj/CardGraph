@@ -1,0 +1,60 @@
+{
+  "card_id": "call_emotion_analyzer",
+  "label": "Software_Component",
+  "name": "Call Emotion Analyzer",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "call emotion analyzer"
+    ],
+    "software_component_id": "software_component_call_emotion_analyzer",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/call_emotion_analyzer.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "call_emotion_analyzer",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "0ce70938fb664140b88126c3842fe837",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:07:44.607597000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.667,
+    "name": "Call Emotion Analyzer",
+    "c1_new_terms": [
+      "access_roles: support agent"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Set Value",
+      "quote": "set value step"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "ngc_audio2emotion",
+      "quote": "Audio2Emotion model"
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "support agent",
+      "quote": "support agent role"
+    }
+  ]
+}

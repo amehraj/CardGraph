@@ -1,0 +1,41 @@
+{
+  "card_id": "sustainability_officer_1",
+  "label": "Software_User",
+  "name": "Sustainability Officer 1",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "sustainability officer 1"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/software_user/sustainability_officer_1.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "sustainability_officer_1",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "91502daf06c84d7cbb281efb508530cc",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:30:48.489903000+00:00",
+    "software_user_id": "software_user_sustainability_officer_1",
+    "c2_claims": 1,
+    "c3_agreement": 1.0,
+    "name": "Sustainability Officer 1",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+      "label": "Software_User_Role_Type",
+      "value": "sustainability officer",
+      "quote": "Sustainability Officer 1 has the sustainability officer role in the Northwind Retail software system."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

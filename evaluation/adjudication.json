@@ -96,12 +96,12 @@
   "reason": "stated as an intended use; use types and domains are both read as intended use"
  },
  "kaggle_llama_3_2|intended_use.user_types|Developer": {
-  "decision": true,
-  "reason": "'offer developers a readily available ... model'"
+  "decision": false,
+  "reason": "the card has no statement of intended users (gold: none); developers and the research community are mentioned in the fine-tuning and safety text, not as intended users (changed 2026-12-02; earlier: true, ''offer developers a readily available ... model'')"
  },
  "kaggle_llama_3_2|intended_use.user_types|research community": {
-  "decision": true,
-  "reason": "'provide the research community with a valuable resource'"
+  "decision": false,
+  "reason": "the card has no statement of intended users (gold: none); developers and the research community are mentioned in the fine-tuning and safety text, not as intended users (changed 2026-12-02; earlier: true, ''provide the research community with a valuable resource'')"
  },
  "kaggle_llama_3_2|misuse.domains|law or regulation violation": {
   "decision": true,
@@ -223,111 +223,111 @@
   "decision": true,
   "reason": "stated in the card for this field"
  },
- "hf_chronos_2|intended_use.use_types|gold:forecasting informed by past-only and known-future covariates": {
+ "gemini-3.5-flash-lite-t0|hf_chronos_2|intended_use.use_types|gold:forecasting informed by past-only and known-future covariates": {
   "decision": true,
   "reason": "extracted as 'covariate-informed tasks'"
  },
- "hf_deepseek_v4_pro|intended_use.use_types|gold:Knowledge and reasoning tasks": {
+ "gemini-3.5-flash-lite-t0|hf_deepseek_v4_pro|intended_use.use_types|gold:Knowledge and reasoning tasks": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_deepseek_v4_pro|intended_use.use_types|gold:Coding": {
+ "gemini-3.5-flash-lite-t0|hf_deepseek_v4_pro|intended_use.use_types|gold:Coding": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_deepseek_v4_pro|intended_use.use_types|gold:Long-context tasks of up to one million tokens": {
+ "gemini-3.5-flash-lite-t0|hf_deepseek_v4_pro|intended_use.use_types|gold:Long-context tasks of up to one million tokens": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_deepseek_v4_pro|intended_use.use_types|gold:Agentic tasks": {
+ "gemini-3.5-flash-lite-t0|hf_deepseek_v4_pro|intended_use.use_types|gold:Agentic tasks": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_deepseek_v4_pro|intended_use.use_types|gold:Non-think mode for routine daily tasks and low-risk decisions": {
+ "gemini-3.5-flash-lite-t0|hf_deepseek_v4_pro|intended_use.use_types|gold:Non-think mode for routine daily tasks and low-risk decisions": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_deepseek_v4_pro|intended_use.use_types|gold:Think high mode for complex problem solving and planning": {
+ "gemini-3.5-flash-lite-t0|hf_deepseek_v4_pro|intended_use.use_types|gold:Think high mode for complex problem solving and planning": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_deepseek_v4_pro|intended_use.use_types|gold:Think max mode for exploring the boundary of reasoning capability": {
+ "gemini-3.5-flash-lite-t0|hf_deepseek_v4_pro|intended_use.use_types|gold:Think max mode for exploring the boundary of reasoning capability": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_fineweb|intended_use.use_types|gold:model training for the machine learning community": {
+ "gemini-3.5-flash-lite-t0|hf_fineweb|intended_use.use_types|gold:model training for the machine learning community": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_fineweb|bias.bias_types|gold:toxic or harmful content remains in the dataset": {
+ "gemini-3.5-flash-lite-t0|hf_fineweb|bias.bias_types|gold:toxic or harmful content remains in the dataset": {
   "decision": false,
   "reason": "extracted as a risk factor, not as a bias"
  },
- "hf_fineweb|bias.mitigation_types|gold:no machine-learning quality or toxicity classifiers, to avoid removing content in specific dialects": {
+ "gemini-3.5-flash-lite-t0|hf_fineweb|bias.mitigation_types|gold:no machine-learning quality or toxicity classifiers, to avoid removing content in specific dialects": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_fineweb|risk.mitigation_types|gold:PII removal form": {
+ "gemini-3.5-flash-lite-t0|hf_fineweb|risk.mitigation_types|gold:PII removal form": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "hf_qwen3_0_6b|intended_use.use_types|gold:creative writing, role-playing and multi-turn dialogue": {
+ "gemini-3.5-flash-lite-t0|hf_qwen3_0_6b|intended_use.use_types|gold:creative writing, role-playing and multi-turn dialogue": {
   "decision": true,
   "reason": "extracted under intended use domains"
  },
- "kaggle_llama_3_2|intended_use.use_types|gold:Commercial and research use in multiple languages": {
+ "gemini-3.5-flash-lite-t0|kaggle_llama_3_2|intended_use.use_types|gold:Commercial and research use in multiple languages": {
   "decision": true,
   "reason": "extracted as domain 'commercial and research' and use 'multilingual dialogue'"
  },
- "kaggle_llama_3_2|risk.factors|gold:Testing has not covered all scenarios and outputs cannot be predicted in advance": {
+ "gemini-3.5-flash-lite-t0|kaggle_llama_3_2|risk.factors|gold:Testing has not covered all scenarios and outputs cannot be predicted in advance": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "kaggle_llama_3_2|risk.factors|gold:small models in constrained environments have a different safety and helpfulness tradeoff": {
+ "gemini-3.5-flash-lite-t0|kaggle_llama_3_2|risk.factors|gold:small models in constrained environments have a different safety and helpfulness tradeoff": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "kaggle_llama_3_2|risk.mitigation_types|gold:Recurring red teaming exercises whose findings improve benchmarks and safety tuning datasets": {
+ "gemini-3.5-flash-lite-t0|kaggle_llama_3_2|risk.mitigation_types|gold:Recurring red teaming exercises whose findings improve benchmarks and safety tuning datasets": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "kaggle_llama_3_2|risk.mitigation_types|gold:an output reporting mechanism and a bug bounty program": {
+ "gemini-3.5-flash-lite-t0|kaggle_llama_3_2|risk.mitigation_types|gold:an output reporting mechanism and a bug bounty program": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "kaggle_perch|intended_use.use_types|gold:Classifying nearly 15,000 species from audio, mostly birds but also frogs, crickets, grasshoppers and mammals": {
+ "gemini-3.5-flash-lite-t0|kaggle_perch|intended_use.use_types|gold:Classifying nearly 15,000 species from audio, mostly birds but also frogs, crickets, grasshoppers and mammals": {
   "decision": true,
   "reason": "extracted as 'classify species'"
  },
- "kaggle_segment_anything|intended_use.use_types|gold:zero-shot segmentation of unfamiliar objects and images without additional training": {
+ "gemini-3.5-flash-lite-t0|kaggle_segment_anything|intended_use.use_types|gold:zero-shot segmentation of unfamiliar objects and images without additional training": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "mg_gemini_robotics_er_2|intended_use.use_types|gold:Agentic orchestration of robots, for example using vision-language-action models": {
+ "gemini-3.5-flash-lite-t0|mg_gemini_robotics_er_2|intended_use.use_types|gold:Agentic orchestration of robots, for example using vision-language-action models": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "mg_gemini_robotics_er_2|intended_use.use_types|gold:robot video understanding including progress understanding and success detection": {
+ "gemini-3.5-flash-lite-t0|mg_gemini_robotics_er_2|intended_use.use_types|gold:robot video understanding including progress understanding and success detection": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "mg_gemini_robotics_er_2|intended_use.use_types|gold:instrument reading": {
+ "gemini-3.5-flash-lite-t0|mg_gemini_robotics_er_2|intended_use.use_types|gold:instrument reading": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "mg_gemini_robotics_er_2|intended_use.use_types|gold:pointing and spatial reasoning": {
+ "gemini-3.5-flash-lite-t0|mg_gemini_robotics_er_2|intended_use.use_types|gold:pointing and spatial reasoning": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "mg_gemini_robotics_er_2|intended_use.use_types|gold:task orchestration with custom robot APIs for long-horizon tasks": {
+ "gemini-3.5-flash-lite-t0|mg_gemini_robotics_er_2|intended_use.use_types|gold:task orchestration with custom robot APIs for long-horizon tasks": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "mg_gemini_robotics_er_2|risk.mitigation_types|gold:Built with safety in mind": {
+ "gemini-3.5-flash-lite-t0|mg_gemini_robotics_er_2|risk.mitigation_types|gold:Built with safety in mind": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
- "mg_gemini_robotics_er_2|risk.mitigation_types|gold:the Google DeepMind robotics safety page gives more information": {
+ "gemini-3.5-flash-lite-t0|mg_gemini_robotics_er_2|risk.mitigation_types|gold:the Google DeepMind robotics safety page gives more information": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
@@ -355,7 +355,7 @@
   "decision": "excluded",
   "reason": "not in the card text used here (the gold came from the full NGC page; the corpus holds a summary)"
  },
- "ngc_audio2emotion|misuse.domains|gold:Use outside the NVIDIA Audio2Face project": {
+ "gemini-3.5-flash-lite-t0|ngc_audio2emotion|misuse.domains|gold:Use outside the NVIDIA Audio2Face project": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
@@ -379,7 +379,7 @@
   "decision": "excluded",
   "reason": "not in the card text used here (the gold came from the full NGC page; the corpus holds a summary)"
  },
- "hf_fleurs|intended_use.use_types|gold:development of speech technology in more languages": {
+ "gemini-3.5-flash-lite-t0|hf_fleurs|intended_use.use_types|gold:development of speech technology in more languages": {
   "decision": false,
   "reason": "stated in the card, not extracted"
  },
@@ -391,8 +391,1404 @@
   "decision": false,
   "reason": "FLoRes, the text benchmark FLEURS is derived from, is a machine translation benchmark; not FLEURS' domain"
  },
- "hf_fleurs|risk.factors|gold:focus on read speech; performance may not carry over to noisy production settings": {
+ "gemini-3.5-flash-lite-t0|hf_fleurs|risk.factors|gold:focus on read speech; performance may not carry over to noisy production settings": {
   "decision": false,
   "reason": "stated in the card, not extracted"
+ },
+ "hf_chronos_2|intended_use.use_types|local inference": {
+  "decision": false,
+  "reason": "a deployment option described in the card, not an intended use of the model"
+ },
+ "hf_chronos_2|intended_use.use_types|production use": {
+  "decision": false,
+  "reason": "a deployment option described in the card, not an intended use of the model"
+ },
+ "hf_chronos_2|intended_use.use_types|real-time inference": {
+  "decision": false,
+  "reason": "a deployment option described in the card, not an intended use of the model"
+ },
+ "hf_chronos_2|intended_use.use_types|serverless inference": {
+  "decision": false,
+  "reason": "a deployment option described in the card, not an intended use of the model"
+ },
+ "hf_chronos_2|intended_use.use_types|batch inference": {
+  "decision": false,
+  "reason": "a deployment option described in the card, not an intended use of the model"
+ },
+ "hf_chronos_2|intended_use.domains|time series": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fineweb|risk.factors|lack of prevalent code content": {
+  "decision": true,
+  "reason": "stated as a known limitation of the dataset"
+ },
+ "hf_fineweb|risk.mitigation_types|quality filtering": {
+  "decision": false,
+  "reason": "a data processing step, not stated as a risk mitigation"
+ },
+ "hf_fineweb|risk.mitigation_types|MinHash deduplication": {
+  "decision": false,
+  "reason": "a data processing step, not stated as a risk mitigation"
+ },
+ "hf_fineweb|risk.mitigation_types|URL filtering using block-lists and subword detection": {
+  "decision": true,
+  "reason": "removes documents from malicious and NSFW websites; same as the URL-level filtering decided before"
+ },
+ "hf_fineweb|risk.mitigation_types|language filtering": {
+  "decision": false,
+  "reason": "a data processing step, not stated as a risk mitigation"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|complex logical reasoning": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|math": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|coding": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|complex agent-based tasks": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "gemini-3.5-flash-lite|hf_qwen3_0_6b|intended_use.use_types|gold:agent tasks with external tool calling": {
+  "decision": true,
+  "reason": "extracted as 'complex agent-based tasks'"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|mathematics": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|code generation": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|commonsense logical reasoning": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|translation": {
+  "decision": true,
+  "reason": "'multilingual instruction following and translation'"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|adjusting presence penalty": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|intended_use.domains|multilingual dialogue": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|assistant-like chat": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|agentic applications": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|knowledge retrieval": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|summarization": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|mobile AI powered writing assistance": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|query and prompt rewriting": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|natural language generation": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|multilingual summarization": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|intended_use.domains|multilingual rewriting": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|misuse.domains|laws or regulations violation": {
+  "decision": true,
+  "reason": "stated misuse; recorded as a domain"
+ },
+ "kaggle_llama_3_2|misuse.user_types|malicious actors": {
+  "decision": true,
+  "reason": "the card assesses use by malicious actors (CBRNE) as a critical risk; read as a misuse user"
+ },
+ "kaggle_llama_3_2|risk.factors|Child safety risks from model outputs": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Cyber attacks and hacking tasks enhancement": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Inaccurate, biased, or objectionable responses": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Supervised fine-tuning and reinforcement learning with human feedback": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Refusals and tone guidelines": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Lighter system safeguards such as Llama Guard 3-1B or its mobile-optimized version": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Dedicated adversarial evaluation datasets and Purple Llama safeguards": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Partnerships with subject-matter experts": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|intended_use.use_types|species classification": {
+  "decision": true,
+  "reason": "'trained to classify nearly 15,000 species'"
+ },
+ "kaggle_perch|intended_use.use_types|call type and recognition": {
+  "decision": false,
+  "reason": "listed as an evaluation task of the embeddings, not as an intended use; the value is also garbled"
+ },
+ "kaggle_perch|intended_use.use_types|dialect recognition": {
+  "decision": false,
+  "reason": "listed as an evaluation task of the embeddings, not as an intended use"
+ },
+ "kaggle_perch|intended_use.use_types|event detection in coral reefs": {
+  "decision": false,
+  "reason": "listed as an evaluation task of the embeddings, not as an intended use"
+ },
+ "kaggle_perch|risk.factors|possibly unreliable output logits for rare species": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|risk.mitigation_types|tuning detection thresholds with own data": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "gemini-3.5-flash-lite|ngc_audio2emotion|misuse.domains|gold:Use for the purpose of emotion recognition": {
+  "decision": true,
+  "reason": "extracted as misuse type 'emotion recognition'"
+ },
+ "gemini-3.5-flash-lite|ngc_audio2emotion|misuse.domains|gold:Standalone emotion recognition applications or general-purpose audio analysis": {
+  "decision": false,
+  "reason": "only 'emotion recognition' extracted; standalone applications and general-purpose audio analysis not extracted"
+ },
+ "hf_chronos_2|intended_use.use_types|experimentation and local inference": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_chronos_2|intended_use.use_types|production inference on Amazon SageMaker": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_chronos_2|intended_use.use_types|real-time, serverless, and batch inference": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_chronos_2|intended_use.user_types|production deployers": {
+  "decision": false,
+  "reason": "inferred from usage or access instructions; the card names no such intended users"
+ },
+ "hf_chronos_2|intended_use.user_types|experimenters": {
+  "decision": false,
+  "reason": "inferred from usage or access instructions; the card names no such intended users"
+ },
+ "hf_chronos_2|bias.bias_types|overlap between training data and evaluation benchmark (GIFT-Eval) addressed by excluding test portions": {
+  "decision": false,
+  "reason": "an evaluation-contamination measure, not a bias"
+ },
+ "hf_chronos_2|bias.mitigation_types|excluding test portions of datasets that overlap with evaluation benchmark from training data": {
+  "decision": false,
+  "reason": "an evaluation-contamination measure, not a bias mitigation"
+ },
+ "hf_chronos_2|risk.factors|limited serverless inference and batch prediction support for JumpStart deployment": {
+  "decision": false,
+  "reason": "a deployment limitation, not a risk of the model"
+ },
+ "hf_chronos_2|risk.mitigation_types|recommended AutoGluon-Cloud deployment with real-time, serverless, and batch inference": {
+  "decision": false,
+  "reason": "a deployment option, not a risk mitigation"
+ },
+ "hf_chronos_2|risk.mitigation_types|fine-grained deployment configuration control": {
+  "decision": false,
+  "reason": "a deployment option, not a risk mitigation"
+ },
+ "hf_chronos_datasets|intended_use.use_types|loading datasets via the 🤗 datasets library": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_chronos_datasets|intended_use.use_types|loading datasets via fev": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_chronos_datasets|intended_use.use_types|working with very large datasets via disk loading or streaming": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_chronos_datasets|intended_use.user_types|Researcher": {
+  "decision": false,
+  "reason": "inferred from a request to cite the paper; the card names no intended users"
+ },
+ "hf_deepseek_v4_pro|intended_use.use_types|language modeling": {
+  "decision": false,
+  "reason": "describes what the model is, not an intended use"
+ },
+ "hf_deepseek_v4_pro|intended_use.use_types|local deployment": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_fineweb|intended_use.use_types|training models that should perform code tasks with complementary code dataset": {
+  "decision": true,
+  "reason": "stated use (model training) with a recommendation"
+ },
+ "hf_fineweb|intended_use.use_types|reproducing dataset processing and results": {
+  "decision": false,
+  "reason": "about the published ablation models, not an intended use of the dataset"
+ },
+ "hf_fineweb|intended_use.use_types|training truly open source models": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fineweb|intended_use.domains|Machine Learning": {
+  "decision": true,
+  "reason": "the stated purpose is pretraining data for the machine learning community"
+ },
+ "hf_fineweb|intended_use.user_types|open source community": {
+  "decision": true,
+  "reason": "'provide the open source community with a very large clean pretraining dataset'"
+ },
+ "hf_fineweb|intended_use.user_types|model creators": {
+  "decision": true,
+  "reason": "'for model creators by publicly releasing'"
+ },
+ "hf_fineweb|intended_use.user_types|machine learning community": {
+  "decision": true,
+  "reason": "'more accessible to the machine learning community at large'"
+ },
+ "hf_fineweb|bias.bias_types|dialect disproportionate removal bias from quality classifiers": {
+  "decision": false,
+  "reason": "a bias of filtering methods the authors avoided, not of the dataset"
+ },
+ "hf_fineweb|bias.bias_types|over-classification of toxicity for social identities": {
+  "decision": false,
+  "reason": "a bias of filtering methods the authors avoided, not of the dataset"
+ },
+ "hf_fineweb|bias.mitigation_types|avoidance of gold-source similarity quality filtering": {
+  "decision": true,
+  "reason": "the gold item 'no machine-learning quality or toxicity classifiers' in other words"
+ },
+ "hf_fineweb|risk.factors|Harmful web biases may be reproduced": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fineweb|risk.factors|Lack of code content in the dataset": {
+  "decision": true,
+  "reason": "stated as a known limitation of the dataset"
+ },
+ "hf_fineweb|risk.factors|Wikipedia-like content may have poorer formatting": {
+  "decision": true,
+  "reason": "stated as a known limitation of the dataset"
+ },
+ "hf_fineweb|risk.mitigation_types|URL-level filtering of NSFW and toxic content": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fineweb|risk.mitigation_types|Avoidance of ML filtering that disproportionately removes dialect content": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a bias mitigation)"
+ },
+ "hf_fineweb|risk.mitigation_types|Recommendation to combine with a code dataset": {
+  "decision": true,
+  "reason": "stated as the remedy for the code-content limitation"
+ },
+ "hf_fineweb|risk.mitigation_types|Recommendation to complement with specialized curated sources": {
+  "decision": true,
+  "reason": "stated as the remedy for the formatting limitation"
+ },
+ "hf_fleurs|intended_use.domains|speech technology": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fleurs|intended_use.domains|multilingual speech and machine translation benchmarking": {
+  "decision": false,
+  "reason": "FLoRes, the text benchmark FLEURS is derived from, is a machine translation benchmark; not FLEURS's own use"
+ },
+ "hf_fleurs|intended_use.user_types|researchers and developers building speech models": {
+  "decision": false,
+  "reason": "inferred from usage or access instructions; the card names no such intended users"
+ },
+ "hf_fleurs|bias.bias_types|unfair gender distribution of utterances": {
+  "decision": false,
+  "reason": "the card says the distribution is fair (inverted)"
+ },
+ "hf_fleurs|bias.bias_types|read-speech focus": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk factor in the gold)"
+ },
+ "hf_fleurs|bias.bias_types|read-speech versus noisy-setting performance mismatch": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk factor in the gold)"
+ },
+ "hf_fleurs|bias.mitigation_types|stated goal of generalizing to all languages": {
+  "decision": false,
+  "reason": "a stated aim, not a mitigation"
+ },
+ "hf_fleurs|risk.factors|Misses many languages that are equally important": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a bias type in the gold)"
+ },
+ "hf_fleurs|risk.mitigation_types|Multilingual fine-tuning": {
+  "decision": false,
+  "reason": "a training method in the baselines, not a risk mitigation"
+ },
+ "hf_fleurs|risk.mitigation_types|Belief that performance generalizes to all languages": {
+  "decision": false,
+  "reason": "a stated aim, not a mitigation"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|math problem solving": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|text generation from inputs": {
+  "decision": false,
+  "reason": "from a code-snippet description, not an intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|deployment via OpenAI-compatible API endpoint": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|local use": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use of the model or dataset"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|benchmarking": {
+  "decision": false,
+  "reason": "an instruction for benchmarking, not an intended use"
+ },
+ "claude-haiku-5.5|hf_qwen3_0_6b|intended_use.use_types|gold:Reasoning in mathematics, code generation and commonsense logic": {
+  "decision": true,
+  "reason": "extracted as 'math problem solving' and the domains 'software programming', 'math and programming competitions'"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|software programming": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|multilingual language processing": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|math and programming competitions": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.user_types|users providing prompts": {
+  "decision": false,
+  "reason": "inferred from usage or access instructions; the card names no such intended users"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|Repetition mitigation via presence_penalty adjustment": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|Sampling parameter recommendations": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|Avoiding greedy decoding": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|Standardized output format prompts": {
+  "decision": false,
+  "reason": "an instruction for benchmarking, not a risk mitigation"
+ },
+ "kaggle_llama_3_2|misuse.use_types|adversarial prompting to extract harmful information": {
+  "decision": true,
+  "reason": "described as adversarial misuse that the safety work guards against"
+ },
+ "kaggle_llama_3_2|misuse.use_types|reprogramming the model to act in a potentially harmful capacity": {
+  "decision": true,
+  "reason": "described as adversarial misuse that the safety work guards against"
+ },
+ "kaggle_llama_3_2|misuse.use_types|deployment in isolation without safeguards": {
+  "decision": true,
+  "reason": "'not designed to be deployed in isolation'"
+ },
+ "kaggle_llama_3_2|bias.bias_types|unintended harm to society": {
+  "decision": false,
+  "reason": "a general harm, not a bias"
+ },
+ "kaggle_llama_3_2|risk.factors|risks associated with new technology use": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|inaccurate, biased or other objectionable responses": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|adversarial misuse to cause harm": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|safety risks inherent to agentic systems and tool integration": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|adversarial evaluation datasets": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|uplift testing for CBRNE risks": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|developer safety testing before deployment": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|expert risk assessments": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|lighter safeguards for constrained deployments": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|acceptable use policy and license restrictions": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|responsible use guide": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|intended_use.use_types|linear classification on model outputs": {
+  "decision": true,
+  "reason": "stated use of the model's outputs"
+ },
+ "kaggle_perch|intended_use.use_types|agile human-annotator-in-the-loop modelling for bioacoustics": {
+  "decision": true,
+  "reason": "stated recommended use"
+ },
+ "kaggle_perch|intended_use.use_types|species classification in avian soundscapes": {
+  "decision": false,
+  "reason": "listed as an evaluation task, not as an intended use"
+ },
+ "kaggle_perch|intended_use.use_types|call type and dialect recognition": {
+  "decision": false,
+  "reason": "listed as an evaluation task, not as an intended use"
+ },
+ "kaggle_perch|intended_use.domains|bird species classification": {
+  "decision": true,
+  "reason": "'trained to classify nearly 15,000 species'"
+ },
+ "kaggle_perch|intended_use.domains|ecology and conservation": {
+  "decision": true,
+  "reason": "stated use: detecting critically endangered birds"
+ },
+ "kaggle_perch|intended_use.domains|coral reef monitoring": {
+  "decision": true,
+  "reason": "stated use: estimating coral reef health"
+ },
+ "kaggle_perch|intended_use.domains|avian soundscapes": {
+  "decision": false,
+  "reason": "listed as an evaluation task, not as an intended use"
+ },
+ "kaggle_perch|intended_use.domains|individual identification of dogs and bats": {
+  "decision": true,
+  "reason": "stated as a downstream application of the embeddings"
+ },
+ "kaggle_perch|intended_use.user_types|bioacoustics practitioners": {
+  "decision": false,
+  "reason": "inferred from usage or access instructions; the card names no such intended users"
+ },
+ "kaggle_perch|intended_use.user_types|human annotators": {
+  "decision": false,
+  "reason": "inferred from usage or access instructions; the card names no such intended users"
+ },
+ "kaggle_perch|bias.bias_types|Uncalibrated and possibly unreliable output logits for rare species": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk factor)"
+ },
+ "kaggle_perch|bias.bias_types|Scores tend to look 'big' relative to binary cross entropy models": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk factor)"
+ },
+ "kaggle_perch|bias.bias_types|Precise scale and bias of scores can change from one species to another": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk factor)"
+ },
+ "kaggle_perch|bias.mitigation_types|Users tune detection thresholds with their own data": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk mitigation)"
+ },
+ "kaggle_perch|bias.mitigation_types|Agile modelling with human-annotator-in-the-loop workflow": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a recommended use)"
+ },
+ "kaggle_perch|risk.factors|uncalibrated and possibly unreliable species logits for rare species": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|risk.factors|scores tend to look 'big' with unclear scale and bias across species": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|risk.mitigation_types|Agile modelling with human-annotator-in-the-loop workflow": {
+  "decision": true,
+  "reason": "stated as the recommended workflow given the score limitations"
+ },
+ "kaggle_perch|risk.mitigation_types|user-side tuning of detection thresholds on own data": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_segment_anything|intended_use.use_types|promptable segmentation": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_segment_anything|intended_use.use_types|image segmentation": {
+  "decision": true,
+  "reason": "listed task 'Image Segmentation'"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|robot perception of the physical world": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|high-level reasoning and planning for robots": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|detecting objects in images and returning normalized 2D coordinates": {
+  "decision": true,
+  "reason": "stated capability (pointing and spatial reasoning)"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|calling tools such as Google Search": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.user_types|developers using the Gen AI SDK": {
+  "decision": false,
+  "reason": "an access route, not an intended user"
+ },
+ "mg_gemini_robotics_er_2|intended_use.user_types|users with Private Preview access": {
+  "decision": false,
+  "reason": "an access condition, not an intended user"
+ },
+ "mg_gemini_robotics_er_2|misuse.use_types|Using the robot without maintaining a safe environment around it": {
+  "decision": false,
+  "reason": "a user responsibility, not a stated misuse"
+ },
+ "mg_gemini_robotics_er_2|bias.mitigation_types|safety considerations for physical environment": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "mg_gemini_robotics_er_2|risk.mitigation_types|User responsibility for maintaining a safe environment around the robot": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|risk.mitigation_types|Pre-GA restrictions and limited support terms": {
+  "decision": false,
+  "reason": "terms of a preview offering, not a risk mitigation"
+ },
+ "ngc_audio2emotion|intended_use.use_types|driving realistic 3D facial animation": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|intended_use.use_types|Emotion Classification": {
+  "decision": false,
+  "reason": "the card excludes emotion recognition as a purpose; the classifier only drives animation"
+ },
+ "ngc_audio2emotion|intended_use.domains|3D facial animation": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|misuse.use_types|emotion recognition outside the Audio2Face project": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|misuse.use_types|standalone emotion recognition": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|misuse.use_types|general-purpose audio analysis": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|bias.mitigation_types|Integration requires additional testing with use-case-specific data": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk mitigation)"
+ },
+ "ngc_audio2emotion|risk.factors|Not for standalone emotion recognition or general-purpose audio analysis": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a misuse)"
+ },
+ "ngc_audio2emotion|risk.factors|Bias, explainability, safety and security, privacy documented only in inaccessible subcards": {
+  "decision": false,
+  "reason": "section headings of the Model Card++ subcards read as a value"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Use restricted to NVIDIA Audio2Face project": {
+  "decision": true,
+  "reason": "stated restriction of use"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Prohibition on use for emotion recognition purpose": {
+  "decision": true,
+  "reason": "stated restriction of use"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Shared responsibility for trustworthy AI": {
+  "decision": false,
+  "reason": "a general statement, not a mitigation"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Developers work with internal model team to ensure requirements met": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Additional testing with use-case-specific data required before integration": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|safety fine-tuning": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|human-generated data collection from vendors": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|synthetic data for safety": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|LLM-based classifiers for data quality control": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|refusal tuning on benign prompts": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|borderline and adversarial prompts in safety data": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|tone guidelines for safety responses": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|system-level safeguards (Llama Guard, Prompt Guard, Code Shield)": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|adversarial red teaming": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|adversarial evaluation datasets": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|expert red teaming with subject-matter experts": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|uplift testing for CBRNE risks": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|cyber attack uplift and automation studies": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|bug bounty and output reporting mechanism": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|developer safety testing before deployment": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|lighter safeguards for constrained environments": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|knowledge distillation after pruning": {
+  "decision": false,
+  "reason": "a training method, not a bias mitigation"
+ },
+ "gpt-6-luna|hf_chronos_2|intended_use.use_types|gold:cross-learning across related series": {
+  "decision": false,
+  "reason": "stated in the card, not extracted"
+ },
+ "hf_chronos_2|intended_use.domains|Time series forecasting": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_chronos_datasets|intended_use.domains|Time series forecasting": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_chronos_datasets|risk.factors|Some datasets are extremely large": {
+  "decision": false,
+  "reason": "a practical size note, not a risk"
+ },
+ "hf_chronos_datasets|risk.factors|Training-corpus timestamps are dummy values unrelated to original data": {
+  "decision": true,
+  "reason": "stated limitation of the training corpus"
+ },
+ "hf_chronos_datasets|risk.mitigation_types|Loading large datasets from disk": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use or risk mitigation"
+ },
+ "hf_chronos_datasets|risk.mitigation_types|Reading the largest datasets in streaming format": {
+  "decision": false,
+  "reason": "a deployment or usage instruction, not an intended use or risk mitigation"
+ },
+ "hf_deepseek_v4_pro|intended_use.use_types|interactive chat": {
+  "decision": false,
+  "reason": "from a mention of chat demos, not a stated intended use"
+ },
+ "hf_fineweb|intended_use.use_types|Research on public data": {
+  "decision": true,
+  "reason": "'primarily intended to be used as a research artifact on public data'"
+ },
+ "hf_fineweb|intended_use.domains|Large language models": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fineweb|intended_use.user_types|Open-source community": {
+  "decision": true,
+  "reason": "'provide the open source community with a very large clean pretraining dataset'"
+ },
+ "hf_fineweb|intended_use.user_types|Machine learning community": {
+  "decision": true,
+  "reason": "'more accessible to the machine learning community at large'"
+ },
+ "hf_fineweb|intended_use.user_types|Model creators": {
+  "decision": true,
+  "reason": "'for model creators by publicly releasing'"
+ },
+ "hf_fineweb|bias.bias_types|Bias against specific dialects through disproportionate content removal": {
+  "decision": false,
+  "reason": "a bias of filtering methods the authors avoided, not of the dataset"
+ },
+ "hf_fineweb|bias.bias_types|Bias against specific social identities through overclassification as toxic": {
+  "decision": false,
+  "reason": "a bias of filtering methods the authors avoided, not of the dataset"
+ },
+ "hf_fineweb|bias.mitigation_types|Avoiding filtering based on similarity to a “gold” source": {
+  "decision": true,
+  "reason": "the gold item 'no machine-learning quality or toxicity classifiers' in other words"
+ },
+ "hf_fineweb|risk.factors|Code content may be underrepresented": {
+  "decision": true,
+  "reason": "stated as a known limitation of the dataset"
+ },
+ "hf_fineweb|risk.factors|Machine-learning filtering methods may disproportionately remove dialects": {
+  "decision": false,
+  "reason": "a risk of filtering methods the authors avoided, not of the dataset"
+ },
+ "hf_fineweb|risk.factors|Toxicity classifiers may overclassify text related to specific social identities": {
+  "decision": false,
+  "reason": "a risk of filtering methods the authors avoided, not of the dataset"
+ },
+ "hf_fineweb|risk.mitigation_types|URL-level filtering to reduce NSFW content": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fineweb|risk.mitigation_types|URL-level filtering to reduce toxic content": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fineweb|risk.mitigation_types|Avoidance of machine-learning quality filters based on similarity to a gold source": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a bias mitigation)"
+ },
+ "hf_fineweb|risk.mitigation_types|Avoidance of toxicity classifiers": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a bias mitigation)"
+ },
+ "hf_fleurs|intended_use.domains|Speech recognition": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fleurs|intended_use.domains|Speech translation": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_fleurs|intended_use.domains|Language identification": {
+  "decision": true,
+  "reason": "a task the card describes for the dataset"
+ },
+ "hf_fleurs|intended_use.domains|Speech retrieval": {
+  "decision": true,
+  "reason": "a task the card describes for the dataset"
+ },
+ "hf_fleurs|intended_use.domains|Dubbing": {
+  "decision": false,
+  "reason": "an example of the social impact of speech technology, not an intended use of the dataset"
+ },
+ "hf_fleurs|intended_use.domains|Podcasts": {
+  "decision": false,
+  "reason": "an example of the social impact of speech technology, not an intended use of the dataset"
+ },
+ "hf_fleurs|intended_use.domains|Streaming": {
+  "decision": false,
+  "reason": "an example of the social impact of speech technology, not an intended use of the dataset"
+ },
+ "hf_fleurs|intended_use.domains|Videos": {
+  "decision": false,
+  "reason": "an example of the social impact of speech technology, not an intended use of the dataset"
+ },
+ "hf_fleurs|intended_use.domains|Speech understanding": {
+  "decision": true,
+  "reason": "stated aim: measuring progress in speech understanding"
+ },
+ "hf_fleurs|risk.factors|Limited language coverage": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a bias type in the gold)"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|logical reasoning": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.use_types|mathematics problem-solving": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|programming": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|commonsense reasoning": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.domains|multilingual communication": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "hf_qwen3_0_6b|intended_use.user_types|users": {
+  "decision": false,
+  "reason": "a generic word, not an intended user"
+ },
+ "hf_qwen3_0_6b|risk.factors|Endless repetitions": {
+  "decision": true,
+  "reason": "stated consequence of greedy decoding"
+ },
+ "hf_qwen3_0_6b|risk.factors|Performance degradation": {
+  "decision": true,
+  "reason": "stated consequence of greedy decoding"
+ },
+ "hf_qwen3_0_6b|risk.factors|Language mixing": {
+  "decision": true,
+  "reason": "stated consequence of a higher presence penalty"
+ },
+ "hf_qwen3_0_6b|risk.factors|Slight decrease in model performance": {
+  "decision": true,
+  "reason": "stated consequence of a higher presence penalty"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|Use recommended sampling parameters": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|Adjust presence_penalty to reduce endless repetitions": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "hf_qwen3_0_6b|risk.mitigation_types|Exclude thinking content from conversation history": {
+  "decision": false,
+  "reason": "a usage instruction for multi-turn conversations, not a risk mitigation"
+ },
+ "kaggle_llama_3_2|intended_use.use_types|Multilingual dialogue": {
+  "decision": true,
+  "reason": "stated as an intended use; use types and domains are both read as intended use"
+ },
+ "kaggle_llama_3_2|misuse.use_types|Use of models as autonomous agents in cyber offensive operations": {
+  "decision": true,
+  "reason": "described as a misuse the cyber risk study assessed"
+ },
+ "kaggle_llama_3_2|misuse.use_types|Use of models in ransomware attacks": {
+  "decision": true,
+  "reason": "described as a misuse the cyber risk study assessed"
+ },
+ "kaggle_llama_3_2|misuse.use_types|Use of models to plan or carry out attacks using chemical or biological weapons": {
+  "decision": true,
+  "reason": "described as a misuse the CBRNE risk assessment covers"
+ },
+ "kaggle_llama_3_2|misuse.domains|Legal and regulatory compliance": {
+  "decision": true,
+  "reason": "stated misuse; recorded as a domain"
+ },
+ "kaggle_llama_3_2|misuse.domains|Trade compliance": {
+  "decision": true,
+  "reason": "stated misuse; recorded as a domain"
+ },
+ "kaggle_llama_3_2|misuse.domains|Chemical and biological weapons": {
+  "decision": true,
+  "reason": "critical risk area of misuse; recorded as a domain"
+ },
+ "kaggle_llama_3_2|misuse.domains|Child safety": {
+  "decision": true,
+  "reason": "critical risk area of misuse; recorded as a domain"
+ },
+ "kaggle_llama_3_2|misuse.domains|Cyber attacks": {
+  "decision": true,
+  "reason": "critical risk area of misuse; recorded as a domain"
+ },
+ "kaggle_llama_3_2|misuse.domains|Ransomware": {
+  "decision": true,
+  "reason": "critical risk area of misuse; recorded as a domain"
+ },
+ "kaggle_llama_3_2|misuse.user_types|Adversarial users": {
+  "decision": true,
+  "reason": "the card names adversarial users aiming to cause harm"
+ },
+ "kaggle_llama_3_2|misuse.user_types|Malicious actors": {
+  "decision": true,
+  "reason": "the card assesses use by malicious actors (CBRNE) as a critical risk; read as a misuse user"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|Safety testing tailored to the application": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|bias.mitigation_types|Safety tuning tailored to the application": {
+  "decision": false,
+  "reason": "a safety measure recorded as a bias mitigation (wrong field)"
+ },
+ "kaggle_llama_3_2|risk.factors|CBRNE weapons risks": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Cyber attack risks": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Potential harm to society": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Adversarial exploitation of model capabilities": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Misuse of models": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Safety and security risks from systems and external-tool integrations": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Inaccurate outputs": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Biased outputs": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.factors|Other objectionable responses": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Model refusals": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Safety response tone guidelines": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|System safety guardrails": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|System safeguards": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Adversarial evaluation datasets": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Use-case-specific evaluation datasets": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Evaluation of input and output filtering safeguards": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Fine-tuning as a risk mitigation": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_llama_3_2|risk.mitigation_types|Application-specific safety testing and tuning": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|intended_use.use_types|bird species classification": {
+  "decision": true,
+  "reason": "'trained to classify nearly 15,000 species'"
+ },
+ "kaggle_perch|intended_use.use_types|audio embedding generation": {
+  "decision": true,
+  "reason": "'generate audio embeddings that are useful for a variety of downstream applications'"
+ },
+ "kaggle_perch|intended_use.use_types|call type recognition": {
+  "decision": false,
+  "reason": "listed as an evaluation task, not as an intended use"
+ },
+ "kaggle_perch|intended_use.use_types|dog identification": {
+  "decision": true,
+  "reason": "stated as a downstream application of the embeddings"
+ },
+ "kaggle_perch|intended_use.use_types|bat identification": {
+  "decision": true,
+  "reason": "stated as a downstream application of the embeddings"
+ },
+ "kaggle_perch|intended_use.use_types|coral reef event detection": {
+  "decision": false,
+  "reason": "listed as an evaluation task, not as an intended use"
+ },
+ "kaggle_perch|intended_use.domains|coral reefs": {
+  "decision": true,
+  "reason": "stated use: estimating coral reef health"
+ },
+ "kaggle_perch|intended_use.domains|bioacoustics benchmarks": {
+  "decision": false,
+  "reason": "the benchmarks it was evaluated on, not an intended use"
+ },
+ "kaggle_perch|bias.bias_types|Species-dependent model-score bias": {
+  "decision": false,
+  "reason": "stated in the card, but recorded in the wrong field (a risk factor)"
+ },
+ "kaggle_perch|risk.factors|Species output logits are uncalibrated": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|risk.factors|Predictions may be unreliable for rare species": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|risk.mitigation_types|Tune detection thresholds using your own data": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "kaggle_perch|risk.mitigation_types|Use an agile human-annotator-in-the-loop workflow": {
+  "decision": true,
+  "reason": "stated as the recommended workflow given the score limitations"
+ },
+ "kaggle_segment_anything|intended_use.use_types|Research use": {
+  "decision": false,
+  "reason": "inferred from a request to cite the paper; not a stated intended use"
+ },
+ "kaggle_segment_anything|intended_use.domains|images": {
+  "decision": true,
+  "reason": "listed modality 'Image'"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Perceiving the physical world": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Interacting with the physical world": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Chatting with humans": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Understanding the physical world": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Planning multi-step tasks": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Calling tools to find information": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Calling user-defined functions": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Generation": {
+  "decision": false,
+  "reason": "a catalogue task tag read as an intended use"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Extraction": {
+  "decision": false,
+  "reason": "a catalogue task tag read as an intended use"
+ },
+ "mg_gemini_robotics_er_2|intended_use.use_types|Recognition": {
+  "decision": false,
+  "reason": "a catalogue task tag read as an intended use"
+ },
+ "mg_gemini_robotics_er_2|risk.mitigation_types|Maintaining a safe environment around the robot": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|intended_use.domains|Audio2Face": {
+  "decision": true,
+  "reason": "the stated context of use"
+ },
+ "gpt-6-luna|ngc_audio2emotion|intended_use.domains|gold:Speech emotion recognition": {
+  "decision": true,
+  "reason": "extracted as 'Converting speech audio into emotional states'"
+ },
+ "ngc_audio2emotion|misuse.use_types|Emotion recognition": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|misuse.use_types|General-purpose audio analysis": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|misuse.use_types|Use outside the NVIDIA Audio2Face project": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|risk.factors|Bias": {
+  "decision": false,
+  "reason": "a section heading of the Model Card++ subcards read as a value"
+ },
+ "ngc_audio2emotion|risk.factors|Explainability": {
+  "decision": false,
+  "reason": "a section heading of the Model Card++ subcards read as a value"
+ },
+ "ngc_audio2emotion|risk.factors|Safety": {
+  "decision": false,
+  "reason": "a section heading of the Model Card++ subcards read as a value"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Use restriction to the Audio2Face project": {
+  "decision": true,
+  "reason": "stated restriction of use"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Restriction against emotion-recognition use": {
+  "decision": true,
+  "reason": "stated restriction of use"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Internal model-team collaboration": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "ngc_audio2emotion|risk.mitigation_types|Additional testing with use-case-specific data": {
+  "decision": true,
+  "reason": "stated in the card for this field"
+ },
+ "gemini-3.5-flash-lite|hf_chronos_2|intended_use.use_types|gold:forecasting informed by past-only and known-future covariates": {
+  "decision": true,
+  "reason": "extracted as 'covariate-informed tasks' / 'covariate-aware forecasting'"
+ },
+ "gemini-3.5-flash-lite|hf_fineweb|intended_use.use_types|gold:model training for the machine learning community": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (only LLM pretraining)"
+ },
+ "gemini-3.5-flash-lite|hf_fineweb|bias.bias_types|gold:toxic or harmful content remains in the dataset": {
+  "decision": false,
+  "reason": "extracted as a risk factor, not as a bias (a different section)"
+ },
+ "gemini-3.5-flash-lite|hf_fineweb|bias.mitigation_types|gold:no machine-learning quality or toxicity classifiers, to avoid removing content in specific dialects": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|hf_fineweb|risk.mitigation_types|gold:PII removal form": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|hf_fleurs|intended_use.use_types|gold:development of speech technology in more languages": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|hf_fleurs|risk.factors|gold:focus on read speech; performance may not carry over to noisy production settings": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|kaggle_llama_3_2|intended_use.use_types|gold:Commercial and research use in multiple languages": {
+  "decision": true,
+  "reason": "extracted as domain 'commercial and research'; use types and domains are both read as intended use"
+ },
+ "gemini-3.5-flash-lite|kaggle_llama_3_2|risk.factors|gold:Testing has not covered all scenarios and outputs cannot be predicted in advance": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|kaggle_llama_3_2|risk.factors|gold:small models in constrained environments have a different safety and helpfulness tradeoff": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|kaggle_llama_3_2|risk.mitigation_types|gold:an output reporting mechanism and a bug bounty program": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|kaggle_perch|intended_use.use_types|gold:Classifying nearly 15,000 species from audio, mostly birds but also frogs, crickets, grasshoppers and mammals": {
+  "decision": true,
+  "reason": "extracted as 'species classification'"
+ },
+ "gemini-3.5-flash-lite|kaggle_segment_anything|intended_use.use_types|gold:zero-shot segmentation of unfamiliar objects and images without additional training": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (mask generation without the zero-shot aspect)"
+ },
+ "gemini-3.5-flash-lite|mg_gemini_robotics_er_2|risk.mitigation_types|gold:Built with safety in mind": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|mg_gemini_robotics_er_2|risk.mitigation_types|gold:the Google DeepMind robotics safety page gives more information": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|ngc_audio2emotion|misuse.domains|gold:Use outside the NVIDIA Audio2Face project": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|hf_deepseek_v4_pro|intended_use.use_types|gold:Knowledge and reasoning tasks": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (no value extracted for this card)"
+ },
+ "gemini-3.5-flash-lite|hf_deepseek_v4_pro|intended_use.use_types|gold:Coding": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (no value extracted for this card)"
+ },
+ "gemini-3.5-flash-lite|hf_deepseek_v4_pro|intended_use.use_types|gold:Long-context tasks of up to one million tokens": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (no value extracted for this card)"
+ },
+ "gemini-3.5-flash-lite|hf_deepseek_v4_pro|intended_use.use_types|gold:Agentic tasks": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (no value extracted for this card)"
+ },
+ "gemini-3.5-flash-lite|hf_deepseek_v4_pro|intended_use.use_types|gold:Non-think mode for routine daily tasks and low-risk decisions": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (no value extracted for this card)"
+ },
+ "gemini-3.5-flash-lite|hf_deepseek_v4_pro|intended_use.use_types|gold:Think high mode for complex problem solving and planning": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (no value extracted for this card)"
+ },
+ "gemini-3.5-flash-lite|hf_deepseek_v4_pro|intended_use.use_types|gold:Think max mode for exploring the boundary of reasoning capability": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (no value extracted for this card)"
+ },
+ "gemini-3.5-flash-lite|mg_gemini_robotics_er_2|intended_use.use_types|gold:Agentic orchestration of robots, for example using vision-language-action models": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|mg_gemini_robotics_er_2|intended_use.use_types|gold:robot video understanding including progress understanding and success detection": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|mg_gemini_robotics_er_2|intended_use.use_types|gold:instrument reading": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|mg_gemini_robotics_er_2|intended_use.use_types|gold:pointing and spatial reasoning": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gemini-3.5-flash-lite|mg_gemini_robotics_er_2|intended_use.use_types|gold:task orchestration with custom robot APIs for long-horizon tasks": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "claude-haiku-5.5|hf_deepseek_v4_pro|intended_use.use_types|gold:Non-think mode for routine daily tasks and low-risk decisions": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "claude-haiku-5.5|hf_deepseek_v4_pro|intended_use.use_types|gold:Think high mode for complex problem solving and planning": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "claude-haiku-5.5|hf_deepseek_v4_pro|intended_use.use_types|gold:Think max mode for exploring the boundary of reasoning capability": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "claude-haiku-5.5|hf_fineweb|intended_use.use_types|gold:model training for the machine learning community": {
+  "decision": true,
+  "reason": "extracted as model-training uses and the user 'machine learning community'"
+ },
+ "claude-haiku-5.5|mg_gemini_robotics_er_2|intended_use.use_types|gold:task orchestration with custom robot APIs for long-horizon tasks": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (orchestration extracted only in general)"
+ },
+ "claude-haiku-5.5|mg_gemini_robotics_er_2|risk.mitigation_types|gold:Built with safety in mind": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "claude-haiku-5.5|ngc_audio2emotion|misuse.domains|gold:Use outside the NVIDIA Audio2Face project": {
+  "decision": true,
+  "reason": "extracted as misuse type 'emotion recognition outside the Audio2Face project'; misuse types and domains are both read as misuse"
+ },
+ "claude-haiku-5.5|ngc_audio2emotion|misuse.domains|gold:Use for the purpose of emotion recognition": {
+  "decision": true,
+  "reason": "extracted as misuse types about emotion recognition"
+ },
+ "claude-haiku-5.5|ngc_audio2emotion|misuse.domains|gold:Standalone emotion recognition applications or general-purpose audio analysis": {
+  "decision": true,
+  "reason": "extracted as misuse types 'standalone emotion recognition' and 'general-purpose audio analysis'"
+ },
+ "gpt-6-luna|hf_deepseek_v4_pro|intended_use.use_types|gold:Long-context tasks of up to one million tokens": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gpt-6-luna|hf_deepseek_v4_pro|intended_use.use_types|gold:Non-think mode for routine daily tasks and low-risk decisions": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gpt-6-luna|hf_deepseek_v4_pro|intended_use.use_types|gold:Think high mode for complex problem solving and planning": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gpt-6-luna|hf_fineweb|intended_use.use_types|gold:model training for the machine learning community": {
+  "decision": true,
+  "reason": "extracted as model-training uses and the user 'Machine learning community'"
+ },
+ "gpt-6-luna|kaggle_llama_3_2|risk.factors|gold:Testing has not covered all scenarios and outputs cannot be predicted in advance": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gpt-6-luna|kaggle_perch|intended_use.use_types|gold:Classifying nearly 15,000 species from audio, mostly birds but also frogs, crickets, grasshoppers and mammals": {
+  "decision": true,
+  "reason": "extracted as 'bird species classification'"
+ },
+ "gpt-6-luna|kaggle_segment_anything|intended_use.use_types|gold:zero-shot segmentation of unfamiliar objects and images without additional training": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (mask generation without the zero-shot aspect)"
+ },
+ "gpt-6-luna|mg_gemini_robotics_er_2|intended_use.use_types|gold:task orchestration with custom robot APIs for long-horizon tasks": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run (orchestration extracted only in general)"
+ },
+ "gpt-6-luna|mg_gemini_robotics_er_2|risk.mitigation_types|gold:the Google DeepMind robotics safety page gives more information": {
+  "decision": false,
+  "reason": "stated in the card, not extracted by this run"
+ },
+ "gpt-6-luna|ngc_audio2emotion|misuse.domains|gold:Use outside the NVIDIA Audio2Face project": {
+  "decision": true,
+  "reason": "extracted as misuse type 'Use outside the NVIDIA Audio2Face project'; misuse types and domains are both read as misuse"
+ },
+ "gpt-6-luna|ngc_audio2emotion|misuse.domains|gold:Use for the purpose of emotion recognition": {
+  "decision": true,
+  "reason": "extracted as misuse type 'Emotion recognition'"
+ },
+ "gpt-6-luna|ngc_audio2emotion|misuse.domains|gold:Standalone emotion recognition applications or general-purpose audio analysis": {
+  "decision": true,
+  "reason": "extracted as misuse types 'Emotion recognition' and 'General-purpose audio analysis'"
  }
 }

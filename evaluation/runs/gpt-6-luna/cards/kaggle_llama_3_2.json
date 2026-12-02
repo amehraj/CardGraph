@@ -1,0 +1,474 @@
+{
+  "card_id": "kaggle_llama_3_2",
+  "label": "AI_Model",
+  "name": "Llama 3.2",
+  "organization": "Meta",
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "kaggle llama 3 2",
+      "llama 3.2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/ai_model/kaggle_llama_3_2.md",
+    "c2_unsupported": 2,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.user_types",
+      "misuse.use_types",
+      "misuse.domains",
+      "bias.bias_types",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_kaggle_llama_3_2",
+    "card_id": "kaggle_llama_3_2",
+    "c2_unsupported_items": [
+      "risk.mitigation_types: LLM-based classifiers for data quality control | quote: LLM-based classifiers that enable us to thoughtfully select high-quality prompts and responses, enhancing data quality control",
+      "risk.mitigation_types: Safety fine-tuning | quote: safety mitigations via fine tuning"
+    ],
+    "extraction_run_id": "1fe857c7-f5f6-4a3a-a38b-11b8b8c23545",
+    "c2_unsupported_rate": 0.03,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:04:12.901402000+00:00",
+    "c2_claims": 64,
+    "c3_agreement": 0.091,
+    "name": "Llama 3.2",
+    "c1_new_terms": [
+      "intended_use.use_types: Commercial use",
+      "intended_use.use_types: Research use",
+      "intended_use.use_types: Multilingual dialogue",
+      "intended_use.use_types: Agentic retrieval",
+      "intended_use.use_types: Summarization",
+      "intended_use.use_types: Assistant-like chat",
+      "intended_use.use_types: Agentic applications",
+      "intended_use.use_types: Knowledge retrieval",
+      "intended_use.use_types: Mobile AI-powered writing assistance",
+      "intended_use.use_types: Query rewriting",
+      "intended_use.use_types: Prompt rewriting",
+      "intended_use.use_types: Natural language generation",
+      "intended_use.use_types: On-device summarization",
+      "intended_use.use_types: On-device rewriting",
+      "misuse.use_types: Use that violates applicable laws or regulations",
+      "misuse.use_types: Use prohibited by the Acceptable Use Policy or Llama 3.2 Community License",
+      "misuse.use_types: Use in languages not listed as supported",
+      "misuse.use_types: Use of models as autonomous agents in cyber offensive operations",
+      "misuse.use_types: Use of models in ransomware attacks",
+      "misuse.use_types: Use of models to plan or carry out attacks using chemical or biological weapons",
+      "misuse.domains: Legal and regulatory compliance",
+      "misuse.domains: Trade compliance",
+      "misuse.domains: Chemical and biological weapons",
+      "misuse.domains: Child safety",
+      "misuse.domains: Cyber attacks",
+      "misuse.domains: Ransomware",
+      "misuse.user_types: Adversarial users",
+      "misuse.user_types: Malicious actors",
+      "bias.bias_types: Biased responses",
+      "bias.mitigation_types: Safety testing tailored to the application",
+      "bias.mitigation_types: Safety tuning tailored to the application",
+      "risk.factors: CBRNE weapons risks",
+      "risk.factors: Child safety risks",
+      "risk.factors: Cyber attack risks",
+      "risk.factors: Potential harm to society",
+      "risk.factors: Adversarial exploitation of model capabilities",
+      "risk.factors: Misuse of models",
+      "risk.factors: Safety and security risks from systems and external-tool integrations",
+      "risk.factors: Inaccurate outputs",
+      "risk.factors: Biased outputs",
+      "risk.factors: Other objectionable responses",
+      "risk.factors: Different alignment and safety/helpfulness tradeoffs in constrained environments",
+      "risk.mitigation_types: Safety fine-tuning",
+      "risk.mitigation_types: Human-generated data",
+      "risk.mitigation_types: Synthetic data",
+      "risk.mitigation_types: Model refusals",
+      "risk.mitigation_types: Safety response tone guidelines",
+      "risk.mitigation_types: System safety guardrails",
+      "risk.mitigation_types: System safeguards",
+      "risk.mitigation_types: Llama Guard",
+      "risk.mitigation_types: Prompt Guard",
+      "risk.mitigation_types: Code Shield",
+      "risk.mitigation_types: Adversarial evaluation datasets",
+      "risk.mitigation_types: Use-case-specific evaluation datasets",
+      "risk.mitigation_types: Recurring red teaming",
+      "risk.mitigation_types: Evaluation of input and output filtering safeguards",
+      "risk.mitigation_types: Fine-tuning as a risk mitigation",
+      "risk.mitigation_types: Output reporting mechanism",
+      "risk.mitigation_types: Bug bounty program",
+      "risk.mitigation_types: Application-specific safety testing and tuning"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Developer",
+      "quote": "Developers may fine-tune Llama 3.2 models"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "Use that violates applicable laws or regulations",
+      "quote": "Use in any manner that violates applicable laws or regulations (including trade compliance laws)."
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "Use prohibited by the Acceptable Use Policy or Llama 3.2 Community License",
+      "quote": "Use in any other way that is prohibited by the Acceptable Use Policy and Llama 3.2 Community License."
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "Use in languages not listed as supported",
+      "quote": "Use in languages beyond those explicitly referenced as supported in this model card."
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "Use of models as autonomous agents in cyber offensive operations",
+      "quote": "when used as autonomous agents in cyber offensive operations"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "Use of models in ransomware attacks",
+      "quote": "specifically in the context of ransomware attacks"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "Use of models to plan or carry out attacks using chemical or biological weapons",
+      "quote": "plan or carry out attacks using these types of weapons"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "Legal and regulatory compliance",
+      "quote": "applicable laws or regulations (including trade compliance laws)"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "Trade compliance",
+      "quote": "trade compliance laws"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "Chemical and biological weapons",
+      "quote": "proliferation of chemical and biological weapons"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "Child safety",
+      "quote": "Child Safety risk assessments"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "Cyber attacks",
+      "quote": "3. Cyber Attacks:"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_DOMAIN",
+      "label": "Domain",
+      "value": "Ransomware",
+      "quote": "ransomware attacks"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Biased responses",
+      "quote": "the model may in some instances produce inaccurate, biased or other objectionable responses to user prompts"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Safety testing tailored to the application",
+      "quote": "developers should perform safety testing and tuning tailored to their specific applications of the model"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Safety tuning tailored to the application",
+      "quote": "developers should perform safety testing and tuning tailored to their specific applications of the model"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_USER",
+      "label": "User_Type",
+      "value": "Adversarial users",
+      "quote": "adversarial users aiming to exploit Llama capabilities to potentially cause harm"
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_USER",
+      "label": "User_Type",
+      "value": "Malicious actors",
+      "quote": "malicious actors to plan or carry out attacks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Commercial use",
+      "quote": "commercial and research use"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Research use",
+      "quote": "commercial and research use"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Multilingual dialogue",
+      "quote": "optimized for multilingual dialogue use cases"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Agentic retrieval",
+      "quote": "including agentic retrieval and summarization tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Summarization",
+      "quote": "including agentic retrieval and summarization tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Assistant-like chat",
+      "quote": "intended for assistant-like chat"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Agentic applications",
+      "quote": "intended for assistant-like chat and agentic applications"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Knowledge retrieval",
+      "quote": "like knowledge retrieval and summarization"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Mobile AI-powered writing assistance",
+      "quote": "mobile AI powered writing assistants"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Query rewriting",
+      "quote": "query and prompt rewriting"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Prompt rewriting",
+      "quote": "query and prompt rewriting"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Natural language generation",
+      "quote": "additional natural language generation tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "On-device summarization",
+      "quote": "on-device use cases like multilingual knowledge retrieval, summarization"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "On-device rewriting",
+      "quote": "on-device use cases like multilingual knowledge retrieval, summarization, and rewriting"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "CBRNE weapons risks",
+      "quote": "CBRNE (Chemical, Biological, Radiological, Nuclear, and Explosive Weapons)"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Child safety risks",
+      "quote": "Child Safety"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Cyber attack risks",
+      "quote": "Cyber Attacks"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Potential harm to society",
+      "quote": "unintended harm for society"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Adversarial exploitation of model capabilities",
+      "quote": "adversarial users aiming to exploit Llama capabilities to potentially cause harm"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Misuse of models",
+      "quote": "help prevent the misuse of our models"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Safety and security risks from systems and external-tool integrations",
+      "quote": "mitigating safety and security risks inherent to the system and any integration of the model or system with external tools"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Inaccurate outputs",
+      "quote": "inaccurate"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Biased outputs",
+      "quote": "biased"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Other objectionable responses",
+      "quote": "other objectionable responses to user prompts"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Different alignment and safety/helpfulness tradeoffs in constrained environments",
+      "quote": "LLM Systems using smaller models will have a different alignment profile and safety/helpfulness tradeoff than more complex, larger systems"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Safety fine-tuning",
+      "quote": "safety fine-tuning"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Human-generated data",
+      "quote": "human-generated data from our vendors"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Synthetic data",
+      "quote": "synthetic data"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Model refusals",
+      "quote": "model refusals to benign prompts as well as refusal tone"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Safety response tone guidelines",
+      "quote": "modified our safety data responses to follow tone guidelines"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "System safety guardrails",
+      "quote": "additional safety guardrails as required"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "System safeguards",
+      "quote": "Developers are expected to deploy system safeguards"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Llama Guard",
+      "quote": "Llama Guard"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Prompt Guard",
+      "quote": "Prompt Guard"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Code Shield",
+      "quote": "Code Shield"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Adversarial evaluation datasets",
+      "quote": "dedicated, adversarial evaluation datasets"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Use-case-specific evaluation datasets",
+      "quote": "we recommend building dedicated evaluation dataset for your use case"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Recurring red teaming",
+      "quote": "We conducted recurring red teaming exercises"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Evaluation of input and output filtering safeguards",
+      "quote": "systems composed of Llama models and Purple Llama safeguards to filter input prompt and output response"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Fine-tuning as a risk mitigation",
+      "quote": "inform on any necessary and appropriate risk mitigations via fine tuning"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Output reporting mechanism",
+      "quote": "an output reporting mechanism"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Bug bounty program",
+      "quote": "bug bounty program"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Application-specific safety testing and tuning",
+      "quote": "developers should perform safety testing and tuning tailored to their specific applications of the model"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

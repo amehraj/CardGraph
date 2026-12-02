@@ -1,6 +1,7 @@
 # metadata-card-knowledge-graph-analysis
 
-Turns natural-language cards (AI model, data, software component, software user) into a Neo4j knowledge
+CardGraph (the name used in the JSS paper; package `cardgraph`) turns natural-language cards (AI model, data,
+software component, software user) into a Neo4j knowledge
 graph and checks compliance questions against it. This file explains how to set it up and run it.
 
 ## Requirements
@@ -66,7 +67,17 @@ LOCAL_MODEL_REQUESTS_PER_MINUTE=15
 more requests than that are sent in any 60 seconds, and the next one waits. Leave it at `0` for a local server.
 
 Any other OpenAI-compatible server: set `LOCAL_MODEL_BASE_URL`, `LOCAL_MODEL_NAME` and `LOCAL_MODEL_API_KEY`
-in the same way.
+in the same way. OpenRouter (paid credits), for example Claude Haiku 5.5 or GPT-6 luna:
+```
+LLM_BACKEND=local
+LOCAL_MODEL_BASE_URL=https://openrouter.ai/api/v1
+LOCAL_MODEL_NAME=anthropic/claude-haiku-5.5      # or openai/gpt-6-luna
+LOCAL_MODEL_API_KEY=<your OpenRouter key>
+LOCAL_MODEL_REQUESTS_PER_MINUTE=0
+LOCAL_MODEL_SEND_TEMPERATURE=false
+```
+`LOCAL_MODEL_SEND_TEMPERATURE=false` leaves `temperature` out of the request, for models that reject it (reasoning
+models); the provider's default sampling then applies. The default, `true`, sends temperature 0.
 
 Anthropic:
 ```
@@ -115,8 +126,9 @@ Ctrl+C. After changing the code, restart it.
 `evaluation/` holds the scripts, gold data and results for evaluating the transformation, the trust measures, the
 compliance analysis and change handling. How to run it for one model: [evaluation/README.md](evaluation/README.md).
 Results of the Gemini 3.5 flash-lite run: [evaluation/results/gemini-3.5-flash-lite/SUMMARY.md](evaluation/results/gemini-3.5-flash-lite/SUMMARY.md).
-Paper plan, outline and first draft (a preview of the paper's shape; numbers final after the second model run): [docs/JSS_PAPER_PLAN.md](docs/JSS_PAPER_PLAN.md),
-[docs/JSS_PAPER_OUTLINE.md](docs/JSS_PAPER_OUTLINE.md), [docs/jss_manuscript/main.tex](docs/jss_manuscript/main.tex).
+Paper plan, outline and first draft (a preview of the paper's shape; numbers from three model runs on 2 Dec: Gemini 3.5 flash-lite, Claude Haiku 5.5, GPT-6 luna; comparison in [evaluation/results/COMPARISON.md](evaluation/results/COMPARISON.md)): [docs/JSS_PAPER_PLAN.md](docs/JSS_PAPER_PLAN.md),
+[docs/JSS_PAPER_OUTLINE.md](docs/JSS_PAPER_OUTLINE.md) (current outline and contributions at the top),
+[docs/jss_manuscript/summary.tex](docs/jss_manuscript/summary.tex) (short summary of the whole draft for initial review, same JSS template), [docs/jss_manuscript/main.tex](docs/jss_manuscript/main.tex).
 
 Current state of the evaluation and the paper, decisions and the next steps: section 0b of
 [docs/HANDOVER.md](docs/HANDOVER.md).
@@ -137,6 +149,7 @@ Current state of the evaluation and the paper, decisions and the next steps: sec
 | `section failed, nothing was extracted for it (... 429 ...)` | The model's rate limit was hit (set `LOCAL_MODEL_REQUESTS_PER_MINUTE`, or a daily limit was reached). The card is stored without that section; remove it on the Cards page (after removing its system links) and load again later, or use a higher tier. |
 | The loader or interface cannot reach Neo4j | Check `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD`; an Aura Free instance is deleted after long inactivity. |
 | Port 8501 is busy | An old interface is still running (`lsof -i :8501`). |
+| `tool arguments do not match the schema after 2 repairs` | The model returned a field in the wrong form (for example a list as text) three times in a row; the section is recorded as failed. Retry the card later or use another model. |
 | A model call fails after about 3 minutes (timeout) | The server stalled; each request times out after 180 s and is retried. Repeated timeouts usually mean a daily quota or an overloaded server. |
 
 ## License

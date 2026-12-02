@@ -98,12 +98,12 @@
     "mode": "catalog",
     "asof": null,
     "status": "NOT_MET",
-    "expected_status": "NOT_MET",
+    "expected_status": "NOT_DOCUMENTED",
     "violators": [
-      "hf_chronos_2",
       "kaggle_segment_anything"
     ],
     "not_documented": [
+      "hf_chronos_2",
       "hf_deepseek_v4_pro",
       "kaggle_perch",
       "mg_gemini_robotics_er_2",
@@ -114,7 +114,7 @@
       "kaggle_llama_3_2"
     ],
     "warnings": [],
-    "verdict_correct": true
+    "verdict_correct": false
   },
   {
     "id": "R6",
@@ -195,6 +195,21 @@
       "mg_gemini_robotics_er_2",
       "ngc_audio2emotion"
     ],
+    "satisfying": [],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R10",
+    "provision": "AI Act Art. 26(1)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "NOT_MET",
+    "expected_status": "NOT_MET",
+    "violators": [
+      "Northwind Customer Assistant"
+    ],
+    "not_documented": [],
     "satisfying": [],
     "warnings": [],
     "verdict_correct": true

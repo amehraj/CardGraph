@@ -1,0 +1,240 @@
+{
+  "card_id": "hf_fineweb",
+  "label": "Data",
+  "name": "🍷 FineWeb",
+  "organization": "HuggingFaceFW",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "fineweb",
+      "hf fineweb",
+      "🍷 fineweb"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/data/hf_fineweb.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "bias.bias_types",
+      "bias.mitigation_types",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "card_id": "hf_fineweb",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "532865a3-9215-4e59-8ad6-9a439bf1fcfc",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:24:25.590794000+00:00",
+    "data_id": "data_hf_fineweb",
+    "c2_claims": 28,
+    "c3_agreement": 0.455,
+    "name": "🍷 FineWeb",
+    "c1_new_terms": [
+      "intended_use.use_types: pretraining large language models",
+      "intended_use.use_types: research artifact on public data",
+      "intended_use.use_types: training models that should perform code tasks with complementary code dataset",
+      "intended_use.use_types: reproducing dataset processing and results",
+      "intended_use.use_types: training truly open source models",
+      "intended_use.domains: large language model pretraining",
+      "intended_use.user_types: open source community",
+      "intended_use.user_types: model creators",
+      "intended_use.user_types: machine learning community",
+      "bias.bias_types: harmful biases inherited from web data",
+      "bias.bias_types: toxic content presence",
+      "bias.bias_types: dialect disproportionate removal bias from quality classifiers",
+      "bias.bias_types: over-classification of toxicity for social identities",
+      "bias.mitigation_types: URL-level filtering of NSFW and toxic content",
+      "bias.mitigation_types: avoidance of gold-source similarity quality filtering",
+      "bias.mitigation_types: avoidance of toxicity classifiers",
+      "risk.factors: Potential toxic or harmful content remaining in the dataset",
+      "risk.factors: Harmful web biases may be reproduced",
+      "risk.factors: Likely presence of personally identifiable information",
+      "risk.factors: Lack of code content in the dataset",
+      "risk.factors: Wikipedia-like content may have poorer formatting",
+      "risk.mitigation_types: URL-level filtering of NSFW and toxic content",
+      "risk.mitigation_types: Avoidance of ML filtering that disproportionately removes dialect content",
+      "risk.mitigation_types: Anonymization of email and IP addresses",
+      "risk.mitigation_types: PII removal request form",
+      "risk.mitigation_types: Recommendation to combine with a code dataset",
+      "risk.mitigation_types: Recommendation to complement with specialized curated sources"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "large language model pretraining",
+      "quote": "primarily intended to be used as a research artifact on public data in the context of pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Machine Learning",
+      "quote": "to provide the open source community with a very large clean pretraining dataset"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "open source community",
+      "quote": "we aim to provide the open source community with a very large clean pretraining dataset"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "model creators",
+      "quote": "help alleviate the costs of dataset curation, both in time and in compute, for model creators by publicly releasing our dataset with the community"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "machine learning community",
+      "quote": "we aim to make model training more accessible to the machine learning community at large"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "harmful biases inherited from web data",
+      "quote": "any harmful biases typically present in it may be reproduced on our dataset"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "toxic content presence",
+      "quote": "there are still a significant number of documents present in the final dataset that could be considered toxic or contain harmful content"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "dialect disproportionate removal bias from quality classifiers",
+      "quote": "these methods have been known to disproportionately remove content in specific dialects"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "over-classification of toxicity for social identities",
+      "quote": "overclassify as toxic text related to specific social identities"
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering of NSFW and toxic content",
+      "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level"
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "avoidance of gold-source similarity quality filtering",
+      "quote": "We deliberately avoided using machine learning filtering methods that define text quality based on the similarity to a “gold” source such as wikipedia"
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "avoidance of toxicity classifiers",
+      "quote": "or toxicity classifiers as these methods have been known to disproportionately remove content in specific dialects and overclassify as toxic text related to specific social identities, respectively"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Potential toxic or harmful content remaining in the dataset",
+      "quote": "there are still a significant number of documents present in the final dataset that could be considered toxic or contain harmful content"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Harmful web biases may be reproduced",
+      "quote": "any harmful biases typically present in it may be reproduced on our dataset"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Likely presence of personally identifiable information",
+      "quote": "it is very likely that some personable identifiable information (PII) will be present"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Lack of code content in the dataset",
+      "quote": "it is likely that code content is not prevalent in our dataset"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Wikipedia-like content may have poorer formatting",
+      "quote": "as they will likely have better formatting than the wikipedia content included in 🍷 FineWeb (we did not tailor the processing to individual websites)"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "pretraining large language models",
+      "quote": "primarily intended to be used as a research artifact on public data in the context of pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "research artifact on public data",
+      "quote": "primarily intended to be used as a research artifact on public data in the context of pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "training models that should perform code tasks with complementary code dataset",
+      "quote": "If you are training a model that should also perform code tasks, we recommend you use 🍷 FineWeb with a code dataset, such as The Stack v2."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "reproducing dataset processing and results",
+      "quote": "To enable full replication of our results, we have also published the small ablation models we have trained using nanotron to validate the dataset and compare it with other reference datasets."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "training truly open source models",
+      "quote": "push the envelope on truly open source models (open source models where data is also released)"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering of NSFW and toxic content",
+      "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Avoidance of ML filtering that disproportionately removes dialect content",
+      "quote": "We deliberately avoided using machine learning filtering methods that define text quality based on the similarity to a “gold” source such as wikipedia or toxicity classifiers"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Anonymization of email and IP addresses",
+      "quote": "We anonymize email addresses and public IP addresses."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "PII removal request form",
+      "quote": "please fill out our PII removal form"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Recommendation to combine with a code dataset",
+      "quote": "we recommend you use 🍷 FineWeb with a code dataset, such as The Stack v2"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Recommendation to complement with specialized curated sources",
+      "quote": "You should also probably consider complementing 🍷 FineWeb with specialized curated sources (such as Wikipedia, for example)"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

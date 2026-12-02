@@ -21,14 +21,29 @@
     ],
     "ai_model_id": "ai_model_hf_chronos_2",
     "card_id": "hf_chronos_2",
-    "extraction_run_id": "bb2977d7-fb1d-4e6c-9223-e2e521de640a",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "1e781b41-f46c-4abb-81e8-1b770c963dee",
     "c2_unsupported_rate": 0.0,
     "c3_k": 3,
-    "added_at": "2026-11-30T08:56:13.442308000+00:00",
-    "c2_claims": 7,
-    "c3_agreement": 0.909,
+    "added_at": "2026-12-02T14:40:05.624254000+00:00",
+    "c2_claims": 13,
+    "c3_agreement": 0.727,
     "name": "Chronos-2",
-    "c1_new_terms": []
+    "c1_new_terms": [
+      "intended_use.use_types: zero-shot forecasting",
+      "intended_use.use_types: univariate tasks",
+      "intended_use.use_types: multivariate tasks",
+      "intended_use.use_types: covariate-informed tasks",
+      "intended_use.use_types: multi-step-ahead quantile forecasting",
+      "intended_use.use_types: local inference",
+      "intended_use.use_types: production use",
+      "intended_use.use_types: real-time inference",
+      "intended_use.use_types: serverless inference",
+      "intended_use.use_types: batch inference",
+      "intended_use.use_types: zero-shot prediction",
+      "intended_use.use_types: covariate-aware forecasting",
+      "intended_use.domains: time series"
+    ]
   },
   "claims": [
     {
@@ -62,16 +77,52 @@
       "quote": "Chronos-2 produces multi-step-ahead quantile forecasts and uses a group attention mechanism for efficient in-context learning across related series and covariates."
     },
     {
-      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
-      "label": "Domain",
-      "value": "time series forecasting",
-      "quote": "Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting."
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "local inference",
+      "quote": "For experimentation and local inference, you can use the inference package."
     },
     {
-      "relationship": "AI_MODEL_INTENDED_USER",
-      "label": "User_Type",
-      "value": "Researcher",
-      "quote": "If you find Chronos-2 useful for your research, please consider citing the associated paper:"
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "production use",
+      "quote": "For production use, we recommend deploying Chronos-2 to Amazon SageMaker. There are two options:\n\n- AutoGluon-Cloud (recommended) — minimal setup with a high-level Python API: pass a pandas DataFrame in, get forecasts back. Supports real-time, serverless, and batch inference out of the box."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "real-time inference",
+      "quote": "Supports real-time, serverless, and batch inference out of the box."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "serverless inference",
+      "quote": "Supports real-time, serverless, and batch inference out of the box."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "batch inference",
+      "quote": "Supports real-time, serverless, and batch inference out of the box."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "zero-shot prediction",
+      "quote": "Make zero-shot predictions using the pandas API"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "covariate-aware forecasting",
+      "quote": "For more details (e.g. serverless endpoints, covariate-aware forecasting), see the full deployment guide."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "time series",
+      "quote": "Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting."
     }
   ],
   "references": [

@@ -1,0 +1,238 @@
+{
+  "card_id": "hf_fineweb",
+  "label": "Data",
+  "name": "🍷 FineWeb",
+  "organization": "HuggingFaceFW",
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "fineweb",
+      "hf fineweb",
+      "🍷 fineweb"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/data/hf_fineweb.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "bias.bias_types",
+      "bias.mitigation_types",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "card_id": "hf_fineweb",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "7d7b68df-6d4d-46a2-9959-47556e04ffa9",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:59:41.346014000+00:00",
+    "data_id": "data_hf_fineweb",
+    "c2_claims": 29,
+    "c3_agreement": 0.364,
+    "name": "🍷 FineWeb",
+    "c1_new_terms": [
+      "intended_use.use_types: Research on public data",
+      "intended_use.use_types: Pretraining large language models",
+      "intended_use.use_types: Training open-source models",
+      "intended_use.domains: Large language models",
+      "intended_use.user_types: Open-source community",
+      "intended_use.user_types: Machine learning community",
+      "intended_use.user_types: Model creators",
+      "bias.bias_types: Harmful biases present in web content",
+      "bias.bias_types: Bias against specific dialects through disproportionate content removal",
+      "bias.bias_types: Bias against specific social identities through overclassification as toxic",
+      "bias.mitigation_types: URL-level filtering to minimize NSFW content",
+      "bias.mitigation_types: URL-level filtering to minimize toxic content",
+      "bias.mitigation_types: Avoiding filtering based on similarity to a “gold” source",
+      "bias.mitigation_types: Avoiding toxicity classifiers",
+      "risk.factors: Toxic content may remain in the dataset",
+      "risk.factors: Harmful web biases may be reproduced",
+      "risk.factors: Personally identifiable information may remain",
+      "risk.factors: Code content may be underrepresented",
+      "risk.factors: Machine-learning filtering methods may disproportionately remove dialects",
+      "risk.factors: Toxicity classifiers may overclassify text related to specific social identities",
+      "risk.mitigation_types: URL-level filtering to reduce NSFW content",
+      "risk.mitigation_types: URL-level filtering to reduce toxic content",
+      "risk.mitigation_types: Email-address anonymization",
+      "risk.mitigation_types: Public IP-address anonymization",
+      "risk.mitigation_types: PII removal process",
+      "risk.mitigation_types: Avoidance of machine-learning quality filters based on similarity to a gold source",
+      "risk.mitigation_types: Avoidance of toxicity classifiers"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Research on public data",
+      "quote": "primarily intended to be used as a research artifact on public data"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Pretraining large language models",
+      "quote": "in the context of pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Training open-source models",
+      "quote": "a very large clean pretraining dataset that can be used to push the envelope on truly open source models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Machine Learning",
+      "quote": "make model training more accessible to the machine learning community at large"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Large language models",
+      "quote": "pretraining dataset for large language models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Open-source community",
+      "quote": "push the envelope on truly open source models"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Machine learning community",
+      "quote": "make model training more accessible to the machine learning community at large"
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Model creators",
+      "quote": "for model creators"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Harmful biases present in web content",
+      "quote": "any harmful biases typically present in it may be reproduced on our dataset."
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Bias against specific dialects through disproportionate content removal",
+      "quote": "these methods have been known to disproportionately remove content in specific dialects"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Bias against specific social identities through overclassification as toxic",
+      "quote": "overclassify as toxic text related to specific social identities"
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering to minimize NSFW content",
+      "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level."
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering to minimize toxic content",
+      "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level."
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Avoiding filtering based on similarity to a “gold” source",
+      "quote": "We deliberately avoided using machine learning filtering methods that define text quality based on the similarity to a “gold” source such as wikipedia"
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Avoiding toxicity classifiers",
+      "quote": "or toxicity classifiers"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Toxic content may remain in the dataset",
+      "quote": "there are still a significant number of documents present in the final dataset that could be considered toxic"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Harmful web biases may be reproduced",
+      "quote": "any harmful biases typically present in it may be reproduced on our dataset"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Personally identifiable information may remain",
+      "quote": "it is very likely that some personable identifiable information (PII) will be present"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Code content may be underrepresented",
+      "quote": "it is likely that code content is not prevalent in our dataset"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Machine-learning filtering methods may disproportionately remove dialects",
+      "quote": "these methods have been known to disproportionately remove content in specific dialects"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Toxicity classifiers may overclassify text related to specific social identities",
+      "quote": "overclassify as toxic text related to specific social identities"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering to reduce NSFW content",
+      "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL-level filtering to reduce toxic content",
+      "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Email-address anonymization",
+      "quote": "We anonymize email addresses and public IP addresses."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Public IP-address anonymization",
+      "quote": "We anonymize email addresses and public IP addresses."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "PII removal process",
+      "quote": "If you find your own PII in 🍷 FineWeb and would like it removed, please fill out our PII removal form."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Avoidance of machine-learning quality filters based on similarity to a gold source",
+      "quote": "We deliberately avoided using machine learning filtering methods that define text quality based on the similarity to a “gold” source such as wikipedia"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Avoidance of toxicity classifiers",
+      "quote": "We deliberately avoided using machine learning filtering methods that define text quality based on the similarity to a “gold” source such as wikipedia or toxicity classifiers"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

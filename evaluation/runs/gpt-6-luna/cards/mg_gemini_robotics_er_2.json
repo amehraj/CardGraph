@@ -1,0 +1,196 @@
+{
+  "card_id": "mg_gemini_robotics_er_2",
+  "label": "AI_Model",
+  "name": "Gemini Robotics ER 2",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "gemini robotics er 2",
+      "mg gemini robotics er 2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/ai_model/mg_gemini_robotics_er_2.md",
+    "c2_unsupported": 1,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_mg_gemini_robotics_er_2",
+    "card_id": "mg_gemini_robotics_er_2",
+    "c2_unsupported_items": [
+      "intended_use.domains: Physical-world robotics | quote: robots to operate in the physical world"
+    ],
+    "extraction_run_id": "4a8531a8-01c0-4c45-837c-70c3b6cb8b38",
+    "c2_unsupported_rate": 0.043,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:06:31.064543000+00:00",
+    "c2_claims": 22,
+    "c3_agreement": 0.727,
+    "name": "Gemini Robotics ER 2",
+    "c1_new_terms": [
+      "intended_use.use_types: Perceiving the physical world",
+      "intended_use.use_types: Interacting with the physical world",
+      "intended_use.use_types: Chatting with humans",
+      "intended_use.use_types: Understanding the physical world",
+      "intended_use.use_types: Planning multi-step tasks",
+      "intended_use.use_types: Agentic orchestration of robots",
+      "intended_use.use_types: Robot video understanding",
+      "intended_use.use_types: Progress understanding",
+      "intended_use.use_types: Success detection",
+      "intended_use.use_types: Instrument reading",
+      "intended_use.use_types: Pointing",
+      "intended_use.use_types: Spatial reasoning",
+      "intended_use.use_types: Calling tools to find information",
+      "intended_use.use_types: Calling user-defined functions",
+      "intended_use.use_types: Generation",
+      "intended_use.use_types: Extraction",
+      "intended_use.use_types: Recognition",
+      "intended_use.domains: Robotics",
+      "risk.factors: Generative AI models can make mistakes",
+      "risk.factors: Physical robots can cause damage",
+      "risk.mitigation_types: Safety-conscious model design",
+      "risk.mitigation_types: Maintaining a safe environment around the robot"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Robotics",
+      "quote": "for robotics"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Generative AI models can make mistakes",
+      "quote": "Generative AI models can make mistakes"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Physical robots can cause damage",
+      "quote": "physical robots can cause damage"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Safety-conscious model design",
+      "quote": "built with safety in mind"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Maintaining a safe environment around the robot",
+      "quote": "maintain a safe environment around the robot"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Perceiving the physical world",
+      "quote": "lets robots perceive and interact with the physical world"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Interacting with the physical world",
+      "quote": "lets robots perceive and interact with the physical world"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Chatting with humans",
+      "quote": "It allows robots to chat with humans"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Understanding the physical world",
+      "quote": "understand the physical world"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Planning multi-step tasks",
+      "quote": "plan multi-step tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Agentic orchestration of robots",
+      "quote": "agentic orchestration of robots"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Robot video understanding",
+      "quote": "robot video understanding"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Progress understanding",
+      "quote": "progress understanding"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Success detection",
+      "quote": "success detection"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Instrument reading",
+      "quote": "instrument reading"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Pointing",
+      "quote": "pointing"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Spatial reasoning",
+      "quote": "spatial reasoning"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Calling tools to find information",
+      "quote": "call tools like Google Search to find information"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Calling user-defined functions",
+      "quote": "any other user-defined function"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Generation",
+      "quote": "Task: Generation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Extraction",
+      "quote": "Extraction"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Recognition",
+      "quote": "Recognition"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

@@ -1,0 +1,41 @@
+{
+  "card_id": "warehouse_operator_1",
+  "label": "Software_User",
+  "name": "Warehouse Operator 1",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "warehouse operator 1"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/software_user/warehouse_operator_1.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "warehouse_operator_1",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "89255ff5a7c74c888ea6dc67618b7363",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:30:54.665092000+00:00",
+    "software_user_id": "software_user_warehouse_operator_1",
+    "c2_claims": 1,
+    "c3_agreement": 1.0,
+    "name": "Warehouse Operator 1",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+      "label": "Software_User_Role_Type",
+      "value": "warehouse operator",
+      "quote": "Warehouse Operator 1 has the warehouse operator role in the Northwind Retail software system."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

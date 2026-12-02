@@ -1,0 +1,41 @@
+{
+  "card_id": "analyst_1",
+  "label": "Software_User",
+  "name": "Analyst 1",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "analyst 1"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/software_user/analyst_1.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "analyst_1",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "5856ff6afb6649edbf4064035447088f",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:08:49.866152000+00:00",
+    "software_user_id": "software_user_analyst_1",
+    "c2_claims": 1,
+    "c3_agreement": 1.0,
+    "name": "Analyst 1",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+      "label": "Software_User_Role_Type",
+      "value": "analyst",
+      "quote": "has the analyst role"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

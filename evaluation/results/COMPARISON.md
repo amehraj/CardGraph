@@ -1,0 +1,56 @@
+# Comparison of the three model runs (2026-12-02)
+
+Same corpus (11 real and 12 authored cards, 4 systems, 24 dated links), same 10 requirements (12 checks), k = 3,
+provider default sampling, empty learned vocabulary and empty graph at the start of each run. Details per run:
+`<run>/SUMMARY.md`. The gold standard is kept as it is; precision follows the adjudication policy; gold-item decisions
+are per run (448 decisions in `evaluation/adjudication.json`).
+
+## RQ1: transformation
+
+| | Gemini 3.5 flash-lite | Claude Haiku 5.5 | GPT-6 luna |
+|---|---|---|---|
+| Values extracted (11 real cards) | 132 | 235 | 218 |
+| Precision / recall / F1, attributes | 0.83 / 0.63 / 0.72 | 0.67 / 0.93 / 0.78 | 0.81 / 0.89 / 0.85 |
+| AI model cards (8): P / R | 0.84 / 0.62 | 0.67 / 0.90 | 0.84 / 0.85 |
+| Data cards (3): P / R | 0.76 / 0.68 | 0.69 / 1.00 | 0.73 / 1.00 |
+| Intended users: P (no card states any, gold 0/11) | 0.00 (4 values) | 0.20 (15) | 0.30 (10) |
+| Values in fields the card does not address (gold) | 12 | 51 | 25 |
+| Names / organisations | 22/23, 9/11 | 22/23, 9/11 | 22/23, 4/11 |
+| Relationships: found of 39 / correct | 37 / 37 | 38 / 38 | 37 / 37 of 38 |
+
+## RQ2: trust measures
+
+| | Gemini | Haiku | GPT-6 luna |
+|---|---|---|---|
+| C1 schema-valid cards | 23/23 | 23/23 | 23/23 |
+| C2 dropped claims, real cards (total) | 18 | 1 | 11 |
+| C3 agreement, real cards: range (mean) | 0.09-1.00 (0.65) | 0.18-0.82 (0.50) | 0.09-0.91 (0.55) |
+| Wrong values in fields flagged unstable by C3 | 12 % (12/103) | 34 % (64/187) | 15 % (27/183) |
+| Wrong values in stable fields | 38 % (11/29) | 27 % (13/48) | 40 % (14/35) |
+
+For two of three models, wrong values are more frequent where all runs agreed; agreement across runs is not a
+reliable signal of correctness, and its relation to errors depends on the model.
+
+## RQ3: compliance analysis
+
+| Check | Expected (cards) | Gemini | Haiku | GPT-6 luna |
+|---|---|---|---|---|
+| R1, R2, R3, R4, R6, R6-early, R7, R8, R9, R10 | as expected | all as expected | all as expected | all as expected |
+| R1-early | not documented | as expected | met (inferred misuse) | as expected |
+| R5 | not documented | not met (inferred users) | not met (inferred users) | not met (inferred users) |
+| **Verdicts as expected** | | **11/12** | **10/12** | **11/12** |
+| Translation, 30 texts: exact / same / different / refused | | 8 / 8 / 6 / 8 | 4 / 10 / 13 / 3 | 5 / 10 / 13 / 2 |
+| Right decision (exact + same) | | 16/30 | 14/30 | 15/30 |
+| Translation model calls | | 147 | 160 | 105 |
+| Tightened R2 (also "PII removal form") | met | not met (form not extracted) | met (form extracted) | not met (worded "PII removal process") |
+| All 12 checks, seconds, model calls | | 20 s, 0 | 20 s, 0 | 23 s, 0 |
+
+Every wrong verdict traces to an extraction error (mostly inferred intended users or a misuse in the wrong field),
+not to the rule logic. Most wrong translations use the requirement's own words, which match nothing in the graph.
+
+## Cost and time
+
+| | Gemini | Haiku | GPT-6 luna |
+|---|---|---|---|
+| Cost | free tier | 0.29 USD | 0.08 USD |
+| Load (23 cards, k = 3, from the log file times) | 13 min (rate-limited, 15 requests/min) | 8 min | 12 min |

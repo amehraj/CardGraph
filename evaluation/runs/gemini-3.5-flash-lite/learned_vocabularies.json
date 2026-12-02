@@ -1,0 +1,169 @@
+{
+  "description": "Values learned from cards: every value of a card written to the graph that was neither a reference value (vocabularies.json) nor already learned. Written by the application; values are only added, never removed. Matched after the reference values.",
+  "vocabularies": {
+    "Severity": {
+      "values": []
+    },
+    "Bias_Type": {
+      "values": [
+        "bias",
+        "biased responses to user prompts",
+        "harmful biases typically present in the web",
+        "missing languages"
+      ]
+    },
+    "Mitigation_Type": {
+      "values": [
+        "additional testing with use-case-specific data",
+        "adjusting presence penalty",
+        "Dedicated adversarial evaluation datasets and Purple Llama safeguards",
+        "filtering on the URL level to minimize NSFW and toxic content",
+        "Human-generated and synthetic data collection",
+        "language filtering",
+        "Lighter system safeguards such as Llama Guard 3-1B or its mobile-optimized version",
+        "LLM-based classifiers for data quality control",
+        "MinHash deduplication",
+        "Partnerships with subject-matter experts",
+        "PII anonymization for email and public IP addresses",
+        "quality filtering",
+        "Refusals and tone guidelines",
+        "Safety fine-tuning",
+        "safety mitigations",
+        "Supervised fine-tuning and reinforcement learning with human feedback",
+        "System safeguards and tools like Llama Guard, Prompt Guard, and Code Shield",
+        "tuning detection thresholds with own data",
+        "URL filtering using block-lists and subword detection"
+      ]
+    },
+    "Factor": {
+      "values": [
+        "bias",
+        "CBRNE weapons proliferation and attacks",
+        "Child safety risks from model outputs",
+        "Cyber attacks and hacking tasks enhancement",
+        "explainability",
+        "Generative AI models making mistakes",
+        "greedy decoding",
+        "Inaccurate, biased, or objectionable responses",
+        "lack of prevalent code content",
+        "physical robots causing damage",
+        "possibly unreliable output logits for rare species",
+        "presence of personally identifiable information (PII) from the internet",
+        "presence of toxic or harmful content and biases sourced from the web",
+        "safety",
+        "uncalibrated output logits for species"
+      ]
+    },
+    "Use_Type": {
+      "values": [
+        "agentic retrieval",
+        "assistant-like chat",
+        "Automatic Speech Recognition",
+        "batch inference",
+        "call type and recognition",
+        "chatting with humans",
+        "code generation",
+        "coding",
+        "complex agent-based tasks",
+        "complex logical reasoning",
+        "converting speech audio into emotional states",
+        "covariate-aware forecasting",
+        "covariate-informed tasks",
+        "creative writing",
+        "detecting critically endangered birds",
+        "dialect recognition",
+        "driving realistic 3D facial animations",
+        "emotion recognition",
+        "estimating coral reef health",
+        "evaluation of forecasting models",
+        "event detection in coral reefs",
+        "general-purpose dialogue",
+        "generating audio embeddings",
+        "generating masks for all objects in an image",
+        "generating object masks from input prompts",
+        "individual identification",
+        "instruction following",
+        "knowledge retrieval",
+        "Language Identification",
+        "local inference",
+        "math",
+        "mobile AI powered writing assistance",
+        "multi-step-ahead quantile forecasting",
+        "multi-turn dialogues",
+        "multivariate tasks",
+        "natural language generation",
+        "planning multi-step tasks",
+        "powering audio search engines",
+        "pretraining large language models",
+        "production use",
+        "query and prompt rewriting",
+        "real-time inference",
+        "Retrieval",
+        "rewriting",
+        "role-playing",
+        "serverless inference",
+        "species classification",
+        "summarization",
+        "training of forecasting models",
+        "translation",
+        "understanding the physical world",
+        "univariate tasks",
+        "using in any other way that is prohibited by the Acceptable Use Policy and Llama 3.2 Community License",
+        "using in languages beyond those explicitly referenced as supported",
+        "violating applicable laws or regulations",
+        "zero-shot forecasting",
+        "zero-shot prediction"
+      ]
+    },
+    "Domain": {
+      "values": [
+        "agentic applications",
+        "assistant-like chat",
+        "bioacoustics",
+        "code generation",
+        "commercial and research",
+        "commonsense logical reasoning",
+        "creative writing",
+        "image",
+        "image segmentation",
+        "instruction following",
+        "knowledge retrieval",
+        "large language model pretraining",
+        "laws or regulations violation",
+        "machine translation",
+        "mathematics",
+        "mobile AI powered writing assistance",
+        "multi-turn dialogues",
+        "multilingual dialogue",
+        "multilingual rewriting",
+        "multilingual summarization",
+        "natural language generation",
+        "query and prompt rewriting",
+        "robotics",
+        "role-playing",
+        "speech",
+        "summarization",
+        "time series",
+        "translation"
+      ]
+    },
+    "User_Type": {
+      "values": [
+        "adversarial users",
+        "malicious actors"
+      ]
+    },
+    "Function_Type": {
+      "values": []
+    },
+    "Software_User_Role_Type": {
+      "values": [
+        "analyst",
+        "customer",
+        "support agent",
+        "sustainability officer",
+        "warehouse operator"
+      ]
+    }
+  }
+}

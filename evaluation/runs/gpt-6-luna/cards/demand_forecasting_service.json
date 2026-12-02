@@ -1,0 +1,65 @@
+{
+  "card_id": "demand_forecasting_service",
+  "label": "Software_Component",
+  "name": "Demand Forecasting Service",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "demand forecasting service"
+    ],
+    "software_component_id": "software_component_demand_forecasting_service",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/demand_forecasting_service.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "demand_forecasting_service",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "d811a9206e434f11a7a3327e209d9b75",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:08:02.639025000+00:00",
+    "c2_claims": 5,
+    "c3_agreement": 0.667,
+    "name": "Demand Forecasting Service",
+    "c1_new_terms": [
+      "access_roles: analyst"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "View Record",
+      "quote": "view record step"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_DATA",
+      "target": "hf_chronos_datasets",
+      "quote": "Chronos datasets"
+    },
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "hf_chronos_2",
+      "quote": "Chronos-2 model"
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "analyst",
+      "quote": "analyst role"
+    }
+  ]
+}

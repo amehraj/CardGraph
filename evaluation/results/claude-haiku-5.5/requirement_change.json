@@ -1,0 +1,11 @@
+{
+  "checks": 12,
+  "all_checks_seconds": 20.53,
+  "changed_requirement": "R2 tightened: must also have 'PII removal form' as risk mitigation",
+  "R2_before": "MET",
+  "R2_after": "MET",
+  "R2_after_violators": [],
+  "R2_after_warnings": [],
+  "recheck_seconds_both_versions": 7.35,
+  "model_calls": 0
+}

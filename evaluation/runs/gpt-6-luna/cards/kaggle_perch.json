@@ -1,0 +1,190 @@
+{
+  "card_id": "kaggle_perch",
+  "label": "AI_Model",
+  "name": "Perch",
+  "organization": "Google",
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "kaggle perch",
+      "perch"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/ai_model/kaggle_perch.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "bias.mitigation_types",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_kaggle_perch",
+    "card_id": "kaggle_perch",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "e69b6ebb-7349-4ccf-8401-a4359960e9f6",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:05:12.581414000+00:00",
+    "c2_claims": 21,
+    "c3_agreement": 0.273,
+    "name": "Perch",
+    "c1_new_terms": [
+      "intended_use.use_types: bird species classification",
+      "intended_use.use_types: audio embedding generation",
+      "intended_use.use_types: individual identification",
+      "intended_use.use_types: coral reef health estimation",
+      "intended_use.use_types: critically endangered bird detection",
+      "intended_use.use_types: audio search",
+      "intended_use.use_types: call type recognition",
+      "intended_use.use_types: dialect recognition",
+      "intended_use.use_types: dog identification",
+      "intended_use.use_types: bat identification",
+      "intended_use.use_types: coral reef event detection",
+      "intended_use.domains: bioacoustics",
+      "intended_use.domains: avian soundscapes",
+      "intended_use.domains: coral reefs",
+      "intended_use.domains: bioacoustics benchmarks",
+      "intended_use.user_types: human annotators",
+      "bias.bias_types: Species-dependent model-score bias",
+      "risk.factors: Species output logits are uncalibrated",
+      "risk.factors: Predictions may be unreliable for rare species",
+      "risk.mitigation_types: Tune detection thresholds using your own data",
+      "risk.mitigation_types: Use an agile human-annotator-in-the-loop workflow"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "bioacoustics",
+      "quote": "Perch is a bioacoustics model"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "avian soundscapes",
+      "quote": "species classification in avian soundscapes"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "coral reefs",
+      "quote": "event detection in coral reefs"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "bioacoustics benchmarks",
+      "quote": "bioacoustics benchmarks such as BirdSet and BEANS"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "human annotators",
+      "quote": "human-annotator-in-the-loop"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Species-dependent model-score bias",
+      "quote": "the precise scale and bias can change from one species to another"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Species output logits are uncalibrated",
+      "quote": "the output logits for species are uncalibrated"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Predictions may be unreliable for rare species",
+      "quote": "possibly unreliable for rare species"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Tune detection thresholds using your own data",
+      "quote": "we recommend that you use your own data to tune detection thresholds"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Use an agile human-annotator-in-the-loop workflow",
+      "quote": "we recommend using an agile modelling (human-annotator-in-the-loop) workflow"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "bird species classification",
+      "quote": "trained to classify nearly 15,000 species"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "audio embedding generation",
+      "quote": "generate audio embeddings that are useful for a variety of downstream applications"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "individual identification",
+      "quote": "such as individual identification"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "coral reef health estimation",
+      "quote": "estimating coral reef health"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "critically endangered bird detection",
+      "quote": "used to detect critically endangered birds"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "audio search",
+      "quote": "power audio search engines"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "call type recognition",
+      "quote": "call type and dialect recognition"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "dialect recognition",
+      "quote": "call type and dialect recognition"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "dog identification",
+      "quote": "individual identification of dogs and bats"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "bat identification",
+      "quote": "individual identification of dogs and bats"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "coral reef event detection",
+      "quote": "event detection in coral reefs"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

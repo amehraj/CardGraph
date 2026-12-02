@@ -1,0 +1,176 @@
+{
+  "card_id": "hf_fleurs",
+  "label": "Data",
+  "name": "FLEURS",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "fleurs",
+      "hf fleurs"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/data/hf_fleurs.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "bias.bias_types",
+      "bias.mitigation_types",
+      "risk.mitigation_types"
+    ],
+    "card_id": "hf_fleurs",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "13a2ab83-20e3-4925-a259-7b02cd740faf",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:24:52.176232000+00:00",
+    "data_id": "data_hf_fleurs",
+    "c2_claims": 19,
+    "c3_agreement": 0.364,
+    "name": "FLEURS",
+    "c1_new_terms": [
+      "intended_use.use_types: speech recognition (ASR) model training and evaluation",
+      "intended_use.use_types: language identification model fine-tuning and evaluation",
+      "intended_use.use_types: evaluating fixed-size speech representations via retrieval",
+      "intended_use.use_types: building cross-lingual fixed-size speech representations with ranking loss",
+      "intended_use.use_types: developing speech technology for many languages",
+      "intended_use.use_types: speech translation and speech recognition access for all",
+      "intended_use.domains: speech technology",
+      "intended_use.domains: multilingual speech and machine translation benchmarking",
+      "intended_use.user_types: researchers and developers building speech models",
+      "bias.bias_types: unfair gender distribution of utterances",
+      "bias.bias_types: language coverage gaps (many languages missing)",
+      "bias.bias_types: read-speech focus",
+      "bias.bias_types: read-speech versus noisy-setting performance mismatch",
+      "bias.mitigation_types: stated goal of generalizing to all languages",
+      "risk.factors: Misses many languages that are equally important",
+      "risk.factors: Focus on read-speech rather than noisy settings",
+      "risk.factors: Mismatch between read-speech and noisy-setting performance",
+      "risk.mitigation_types: Multilingual fine-tuning",
+      "risk.mitigation_types: Belief that performance generalizes to all languages"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "speech recognition (ASR) model training and evaluation",
+      "quote": "Train your own CTC or Seq2Seq Automatic Speech Recognition models on FLEURS with transformers"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "language identification model fine-tuning and evaluation",
+      "quote": "Fine-tune your own Language Identification models on FLEURS with transformers"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "evaluating fixed-size speech representations via retrieval",
+      "quote": "we use Retrieval to evaluate the quality of fixed-size representations of speech utterances"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "building cross-lingual fixed-size speech representations with ranking loss",
+      "quote": "Users can leverage the training (and dev) sets of FLEURS-Retrieval with a ranking loss to build better cross-lingual fixed-size representations of speech."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "developing speech technology for many languages",
+      "quote": "This dataset is meant to encourage the development of speech technology in a lot more languages of the world."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "speech translation and speech recognition access for all",
+      "quote": "One of the goal is to give equal access to technologies like speech recognition or speech translation to everyone"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "speech technology",
+      "quote": "This dataset is meant to encourage the development of speech technology in a lot more languages of the world."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "multilingual speech and machine translation benchmarking",
+      "quote": "Fleurs is the speech version of the FLoRes machine translation benchmark."
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "researchers and developers building speech models",
+      "quote": "Train your own CTC or Seq2Seq Automatic Speech Recognition models on FLEURS with transformers"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "unfair gender distribution of utterances",
+      "quote": "Most datasets have a fair distribution of gender utterances"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "language coverage gaps (many languages missing)",
+      "quote": "the benchmark misses many languages that are all equally important"
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "read-speech focus",
+      "quote": "The dataset has a particular focus on read-speech because common evaluation benchmarks like CoVoST-2 or LibriSpeech evaluate on this type of speech."
+    },
+    {
+      "relationship": "DATA_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "read-speech versus noisy-setting performance mismatch",
+      "quote": "There is sometimes a known mismatch between performance obtained in a read-speech setting and a more noisy setting (in production for instance)."
+    },
+    {
+      "relationship": "DATA_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "stated goal of generalizing to all languages",
+      "quote": "We believe technology built through FLEURS should generalize to all languages."
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Misses many languages that are equally important",
+      "quote": "the benchmark misses many languages that are all equally important"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Focus on read-speech rather than noisy settings",
+      "quote": "The dataset has a particular focus on read-speech because common evaluation benchmarks like CoVoST-2 or LibriSpeech evaluate on this type of speech"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Mismatch between read-speech and noisy-setting performance",
+      "quote": "There is sometimes a known mismatch between performance obtained in a read-speech setting and a more noisy setting (in production for instance)"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Multilingual fine-tuning",
+      "quote": "Multilingual fine-tuning is\nused"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Belief that performance generalizes to all languages",
+      "quote": "We believe technology built through FLEURS should generalize to all languages."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

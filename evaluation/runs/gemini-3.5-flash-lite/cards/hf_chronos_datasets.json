@@ -14,28 +14,41 @@
     "failed_sections": [],
     "c2_documented_fields": 0.25,
     "source": "corpus/data/hf_chronos_datasets.md",
-    "c2_unsupported": 1,
+    "c2_unsupported": 2,
     "c3_run_failures": [],
     "c3_flagged": [
       "intended_use.use_types"
     ],
     "card_id": "hf_chronos_datasets",
-    "extraction_run_id": "e25928c8-d769-411d-a770-f80e0f0ae004",
+    "c2_unsupported_items": [
+      "intended_use.use_types: training of Chronos forecasting models | quote: training of the Chronos forecasting models",
+      "intended_use.use_types: training of the Chronos forecasting models | quote: training of the Chronos forecasting models"
+    ],
+    "extraction_run_id": "ec50ee90-e04c-430b-8a3e-292c0d45b8ab",
     "c2_unsupported_rate": 0.5,
     "c3_k": 3,
-    "added_at": "2026-11-30T08:54:11.940804000+00:00",
+    "added_at": "2026-12-02T14:37:03.164221000+00:00",
     "data_id": "data_hf_chronos_datasets",
-    "c2_claims": 1,
+    "c2_claims": 2,
     "c3_agreement": 0.727,
     "name": "Chronos datasets",
-    "c1_new_terms": []
+    "c1_new_terms": [
+      "intended_use.use_types: training of forecasting models",
+      "intended_use.use_types: evaluation of forecasting models"
+    ]
   },
   "claims": [
     {
       "relationship": "DATA_INTENDED_USE_TYPE",
       "label": "Use_Type",
-      "value": "evaluation of the Chronos forecasting models",
-      "quote": "evaluation of the Chronos forecasting models"
+      "value": "training of forecasting models",
+      "quote": "Time series datasets used for training and evaluation of the Chronos forecasting models."
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "evaluation of forecasting models",
+      "quote": "Time series datasets used for training and evaluation of the Chronos forecasting models."
     }
   ],
   "references": [],

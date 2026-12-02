@@ -1,0 +1,79 @@
+{
+  "card_id": "kaggle_segment_anything",
+  "label": "AI_Model",
+  "name": "Segment Anything",
+  "organization": "Meta",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "kaggle segment anything",
+      "segment anything"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/ai_model/kaggle_segment_anything.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "ai_model_id": "ai_model_kaggle_segment_anything",
+    "card_id": "kaggle_segment_anything",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "9c4abdb6-5688-4312-b1a6-a015544f1570",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:28:29.615654000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.818,
+    "name": "Segment Anything",
+    "c1_new_terms": [
+      "intended_use.use_types: promptable segmentation",
+      "intended_use.use_types: object mask generation from input prompts",
+      "intended_use.use_types: generating masks for all objects in an image",
+      "intended_use.use_types: zero-shot segmentation of unfamiliar objects and images",
+      "intended_use.use_types: image segmentation",
+      "intended_use.domains: image segmentation"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "promptable segmentation",
+      "quote": "Segment Anything Model (SAM) is a promptable segmentation system"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "object mask generation from input prompts",
+      "quote": "produces high quality object masks from input prompts such as points or boxes"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "generating masks for all objects in an image",
+      "quote": "it can be used to generate masks for all objects in an image"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "zero-shot segmentation of unfamiliar objects and images",
+      "quote": "zero-shot generalization to unfamiliar objects and images, without the need for additional training"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "image segmentation",
+      "quote": "Tags: Image Segmentation, Image"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "image segmentation",
+      "quote": "Tags: Image Segmentation, Image"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

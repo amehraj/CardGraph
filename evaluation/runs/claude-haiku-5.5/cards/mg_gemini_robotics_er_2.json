@@ -1,0 +1,175 @@
+{
+  "card_id": "mg_gemini_robotics_er_2",
+  "label": "AI_Model",
+  "name": "Gemini Robotics ER 2",
+  "organization": "Google",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "gemini robotics er 2",
+      "mg gemini robotics er 2"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/ai_model/mg_gemini_robotics_er_2.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.user_types",
+      "misuse.use_types",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_mg_gemini_robotics_er_2",
+    "card_id": "mg_gemini_robotics_er_2",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "5d7200e8-c02d-4944-b7ae-cfc6fbc5e11a",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:29:02.155491000+00:00",
+    "c2_claims": 19,
+    "c3_agreement": 0.364,
+    "name": "Gemini Robotics ER 2",
+    "c1_new_terms": [
+      "intended_use.use_types: robot perception of the physical world",
+      "intended_use.use_types: high-level reasoning and planning for robots",
+      "intended_use.use_types: agentic orchestration of robots",
+      "intended_use.use_types: robot video understanding",
+      "intended_use.use_types: instrument reading",
+      "intended_use.use_types: pointing",
+      "intended_use.use_types: spatial reasoning",
+      "intended_use.use_types: detecting objects in images and returning normalized 2D coordinates",
+      "intended_use.use_types: calling tools such as Google Search",
+      "intended_use.domains: robotics",
+      "intended_use.user_types: developers using the Gen AI SDK",
+      "intended_use.user_types: users with Private Preview access",
+      "misuse.use_types: Using the robot without maintaining a safe environment around it",
+      "bias.mitigation_types: safety considerations for physical environment",
+      "risk.factors: Generative AI models can make mistakes",
+      "risk.factors: Physical robots can cause damage",
+      "risk.mitigation_types: User responsibility for maintaining a safe environment around the robot",
+      "risk.mitigation_types: Reference to Google DeepMind robotics safety page",
+      "risk.mitigation_types: Pre-GA restrictions and limited support terms"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "robotics",
+      "quote": "Gemini Robotics ER 2 is a vision-language model (VLMs) that lets robots perceive and interact with the physical world."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "developers using the Gen AI SDK",
+      "quote": "Gemini Robotics ER 2 is also available through our Gen AI SDK that provides a unified interface for Google AI Studio and Agent Platform in Python, Go, JavaScript, Java, and .NET."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "users with Private Preview access",
+      "quote": "This model is in Private Preview; contact your Google team to have your project allowlisted."
+    },
+    {
+      "relationship": "AI_MODEL_MISUSE_TYPE",
+      "label": "Use_Type",
+      "value": "Using the robot without maintaining a safe environment around it",
+      "quote": "it is your responsibility to maintain a safe environment around the robot"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "safety considerations for physical environment",
+      "quote": "While Gemini Robotics ER was built with safety in mind, it is your responsibility to maintain a safe environment around the robot."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Generative AI models can make mistakes",
+      "quote": "Generative AI models can make mistakes"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Physical robots can cause damage",
+      "quote": "physical robots can cause damage"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "User responsibility for maintaining a safe environment around the robot",
+      "quote": "it is your responsibility to maintain a safe environment around the robot"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Reference to Google DeepMind robotics safety page",
+      "quote": "visit Google DeepMind robotics safety page"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Pre-GA restrictions and limited support terms",
+      "quote": "Please review the customer documentation for pre-GA offerings for additional restrictions."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "robot perception of the physical world",
+      "quote": "lets robots perceive and interact with the physical world"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "high-level reasoning and planning for robots",
+      "quote": "plan multi-step tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agentic orchestration of robots",
+      "quote": "agentic orchestration of robots (e.g. using VLAs)"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "robot video understanding",
+      "quote": "robot video understanding including progress understanding and success detection"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "instrument reading",
+      "quote": "instrument reading"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "pointing",
+      "quote": "pointing"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "spatial reasoning",
+      "quote": "spatial reasoning"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "detecting objects in images and returning normalized 2D coordinates",
+      "quote": "The example below finds objects in an image and returns their normalized 2D coordinates and labels"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "calling tools such as Google Search",
+      "quote": "natively call tools like Google Search to find information"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}
