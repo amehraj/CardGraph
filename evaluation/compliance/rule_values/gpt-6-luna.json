@@ -1,0 +1,11 @@
+{
+  "R2": {"presence of personally identifiable information (PII)": "Personally identifiable information may remain",
+         "anonymization of email addresses and public IP addresses": ["Email-address anonymization", "Public IP-address anonymization"]},
+  "R4": {"harmful biases typically present in the web": "Harmful biases present in web content"},
+  "R6": {"Cyber Attacks": "Cyber attack risks"},
+  "R7": {"presence of personally identifiable information (PII)": "Personally identifiable information may remain"},
+  "R8": {"Cyber Attacks": "Cyber attack risks",
+         "safeguards including Llama Guard, Prompt Guard and Code Shield": ["Llama Guard", "Prompt Guard"]},
+  "R9": {"evaluation of the Chronos forecasting models": "Evaluation"},
+  "R10": {"use in unsupported languages": "Use in languages not listed as supported"}
+}

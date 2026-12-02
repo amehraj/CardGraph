@@ -22,6 +22,8 @@ import cardgraph.extraction.local_client as local_client
 from cardgraph.compliance import chat, translator
 from cardgraph.compliance.translator import RegulatoryTranslationError, _signature
 
+from evaluation.requirements import load_requirements
+
 HERE = Path(__file__).resolve().parent
 CALLS = {"n": 0}
 _create = local_client._create
@@ -40,8 +42,7 @@ def _elements(result):
 
 
 def evaluate(run_name: str):
-    reqs = [r for r in json.loads((HERE / "compliance" / "requirements.json").read_text(encoding="utf-8"))
-            if not r["id"].endswith("-early")]
+    reqs = [r for r in load_requirements(run_name) if not r["id"].endswith("-early")]
     out_dir = HERE / "results" / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "translation.json"
@@ -127,7 +128,7 @@ def _refusal_reason(rec):
 def rescore(run_name: str):
     out_dir = HERE / "results" / run_name
     records = json.loads((out_dir / "translation.json").read_text(encoding="utf-8"))
-    reqs = {r["id"]: r for r in json.loads((HERE / "compliance" / "requirements.json").read_text(encoding="utf-8"))}
+    reqs = {r["id"]: r for r in load_requirements(run_name)}
     driver = chat.connect()
     runner = chat.make_runner(driver)
     try:

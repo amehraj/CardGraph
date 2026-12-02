@@ -1,0 +1,58 @@
+R1 original: exact (valid runs 3/3, agreeing 3, calls 3)
+R1 paraphrase 1: exact (valid runs 3/3, agreeing 3, calls 6)
+R1 paraphrase 2: exact (valid runs 3/3, agreeing 3, calls 3)
+R2 original: equivalent (valid runs 3/3, agreeing 3, calls 6)
+R2 paraphrase 1: wrong (valid runs 3/3, agreeing 3, calls 6)
+R2 paraphrase 2: refused (valid runs 0/3, agreeing 0, calls 9)
+R3 original: equivalent (valid runs 3/3, agreeing 3, calls 3)
+R3 paraphrase 1: equivalent (valid runs 2/3, agreeing 2, calls 7)
+R3 paraphrase 2: equivalent (valid runs 3/3, agreeing 3, calls 3)
+R4 original: wrong (valid runs 3/3, agreeing 3, calls 6)
+R4 paraphrase 1: wrong (valid runs 3/3, agreeing 3, calls 3)
+R4 paraphrase 2: wrong (valid runs 3/3, agreeing 3, calls 6)
+R5 original: equivalent (valid runs 3/3, agreeing 3, calls 5)
+R5 paraphrase 1: equivalent (valid runs 3/3, agreeing 3, calls 6)
+R5 paraphrase 2: exact (valid runs 3/3, agreeing 3, calls 3)
+R6 original: equivalent (valid runs 3/3, agreeing 3, calls 6)
+R6 paraphrase 1: wrong (valid runs 3/3, agreeing 3, calls 6)
+R6 paraphrase 2: equivalent (valid runs 3/3, agreeing 3, calls 6)
+R7 original: equivalent (valid runs 3/3, agreeing 3, calls 6)
+R7 paraphrase 1: wrong (valid runs 3/3, agreeing 2, calls 6)
+R7 paraphrase 2: equivalent (valid runs 3/3, agreeing 3, calls 6)
+R8 original: wrong (valid runs 3/3, agreeing 2, calls 5)
+R8 paraphrase 1: wrong (valid runs 3/3, agreeing 3, calls 6)
+R8 paraphrase 2: wrong (valid runs 3/3, agreeing 2, calls 6)
+R9 original: refused (valid runs 1/3, agreeing 1, calls 8)
+R9 paraphrase 1: wrong (valid runs 3/3, agreeing 3, calls 3)
+R9 paraphrase 2: refused (valid runs 0/3, agreeing 0, calls 9)
+R10 original: wrong (valid runs 3/3, agreeing 3, calls 3)
+R10 paraphrase 1: wrong (valid runs 3/3, agreeing 3, calls 3)
+R10 paraphrase 2: wrong (valid runs 3/3, agreeing 3, calls 6)
+{
+  "by_variant": {
+    "original": {
+      "exact": 1,
+      "equivalent": 5,
+      "wrong": 3,
+      "refused": 1
+    },
+    "paraphrase 1": {
+      "exact": 1,
+      "wrong": 7,
+      "equivalent": 2
+    },
+    "paraphrase 2": {
+      "exact": 2,
+      "refused": 2,
+      "equivalent": 3,
+      "wrong": 3
+    }
+  },
+  "total": {
+    "exact": 4,
+    "equivalent": 10,
+    "wrong": 13,
+    "refused": 3
+  },
+  "model_calls": 160
+}

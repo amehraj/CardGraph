@@ -14,44 +14,44 @@
     "failed_sections": [],
     "c2_documented_fields": 1.0,
     "source": "corpus/software_component/biodiversity_monitor.txt",
-    "c2_unsupported": 1,
+    "c2_unsupported": 2,
     "c3_run_failures": [],
     "c3_flagged": [],
     "card_id": "biodiversity_monitor",
-    "extraction_run_id": "efb89aafb58d488097fa476274dec851",
-    "c2_unsupported_rate": 0.2,
+    "c2_unsupported_items": [
+      "functions: Insert Record | quote: inserts record step that stores each detected species",
+      "functions: insert record | quote: inserts record step that stores each detected species"
+    ],
+    "extraction_run_id": "7076ace8a1cf463d94aed59a91cf3a36",
+    "c2_unsupported_rate": 0.4,
     "c3_k": 3,
-    "added_at": "2026-11-30T09:41:31.427932000+00:00",
-    "c2_claims": 4,
+    "added_at": "2026-12-02T14:46:32.643888000+00:00",
+    "c2_claims": 3,
     "c3_agreement": 0.667,
     "name": "Biodiversity Monitor",
-    "c1_new_terms": []
+    "c1_new_terms": [
+      "access_roles: sustainability officer"
+    ]
   },
   "claims": [
     {
       "relationship": "HAS_FUNCTION",
       "label": "Function_Type",
-      "value": "classify bird vocalizations",
+      "value": "Use AI Model",
       "quote": "classifies bird vocalizations recorded by\nmicrophones around the distribution centre with the Perch model, for the yearly biodiversity\nreport"
-    },
-    {
-      "relationship": "HAS_FUNCTION",
-      "label": "Function_Type",
-      "value": "Insert Record",
-      "quote": "performs an insert record step that stores each detected species"
     }
   ],
   "references": [
     {
       "relationship": "ACCESS_AI_MODEL",
       "target": "kaggle_perch",
-      "quote": "Perch model"
+      "quote": "the Perch model"
     }
   ],
   "access_roles": [
     {
       "role": "sustainability officer",
-      "quote": "sustainability officer"
+      "quote": "It is accessible to users with the sustainability officer role."
     }
   ]
 }

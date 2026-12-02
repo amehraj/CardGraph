@@ -1,0 +1,15 @@
+{
+  "checks": 12,
+  "all_checks_seconds": 22.79,
+  "changed_requirement": "R2 tightened: must also have 'PII removal form' as risk mitigation",
+  "R2_before": "MET",
+  "R2_after": "NOT_MET",
+  "R2_after_violators": [
+    "hf_fineweb"
+  ],
+  "R2_after_warnings": [
+    "Mitigation_Type value 'PII removal form' does not exist in the graph (nothing can match it)"
+  ],
+  "recheck_seconds_both_versions": 14.23,
+  "model_calls": 0
+}

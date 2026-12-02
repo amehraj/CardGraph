@@ -1,0 +1,65 @@
+{
+  "card_id": "demand_forecasting_service",
+  "label": "Software_Component",
+  "name": "Demand Forecasting Service",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "demand forecasting service"
+    ],
+    "software_component_id": "software_component_demand_forecasting_service",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/demand_forecasting_service.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "demand_forecasting_service",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "2d58a221b9ed41fbbc2827f49487352b",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:29:59.739008000+00:00",
+    "c2_claims": 5,
+    "c3_agreement": 1.0,
+    "name": "Demand Forecasting Service",
+    "c1_new_terms": [
+      "access_roles: analyst"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "it runs the Chronos-2\nforecasting model to produce weekly sales forecasts"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "View Record",
+      "quote": "it performs a view record step that reads\nthe historical time series"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_DATA",
+      "target": "hf_chronos_datasets",
+      "quote": "The component reads from the Chronos datasets."
+    },
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "hf_chronos_2",
+      "quote": "The component accesses the Chronos-2 model."
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "analyst",
+      "quote": "It is accessible to users with the analyst role."
+    }
+  ]
+}

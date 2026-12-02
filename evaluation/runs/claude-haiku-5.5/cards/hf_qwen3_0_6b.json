@@ -1,0 +1,224 @@
+{
+  "card_id": "hf_qwen3_0_6b",
+  "label": "AI_Model",
+  "name": "Qwen3-0.6B",
+  "organization": "Qwen",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "hf qwen3 0 6b",
+      "qwen3-0.6b"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/ai_model/hf_qwen3_0_6b.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [
+      "run 3: intended_use: tool arguments do not match the schema after 2 repairs: (root): 'domains' is a required property; (root): 'user_types' is a required property; use_types: '[{\"value\": \"complex logical reasoning\", \"quote\": \"thinking mode (for complex logical reasoning, math, and coding)\"}, {\"value\": \"math problem solv"
+    ],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "intended_use.user_types",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_hf_qwen3_0_6b",
+    "card_id": "hf_qwen3_0_6b",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "4cfe67c2-143b-4be2-b89e-9f3b0ef00eaa",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:26:23.679561000+00:00",
+    "c2_claims": 26,
+    "c3_agreement": 0.636,
+    "name": "Qwen3-0.6B",
+    "c1_new_terms": [
+      "intended_use.use_types: complex logical reasoning",
+      "intended_use.use_types: math problem solving",
+      "intended_use.use_types: general-purpose dialogue",
+      "intended_use.use_types: creative writing",
+      "intended_use.use_types: role-playing",
+      "intended_use.use_types: multi-turn dialogues",
+      "intended_use.use_types: agent-based tasks",
+      "intended_use.use_types: tool calling",
+      "intended_use.use_types: multilingual instruction following",
+      "intended_use.use_types: translation",
+      "intended_use.use_types: text generation from inputs",
+      "intended_use.use_types: deployment via OpenAI-compatible API endpoint",
+      "intended_use.use_types: local use",
+      "intended_use.use_types: benchmarking",
+      "intended_use.domains: mathematics",
+      "intended_use.domains: software programming",
+      "intended_use.domains: creative writing",
+      "intended_use.domains: multilingual language processing",
+      "intended_use.domains: math and programming competitions",
+      "intended_use.user_types: users providing prompts",
+      "risk.mitigation_types: Repetition mitigation via presence_penalty adjustment",
+      "risk.mitigation_types: Sampling parameter recommendations",
+      "risk.mitigation_types: Avoiding greedy decoding",
+      "risk.mitigation_types: Standardized output format prompts"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "mathematics",
+      "quote": "surpassing previous QwQ (in thinking mode) and Qwen2.5 instruct models (in non-thinking mode) on mathematics, code generation, and commonsense logical reasoning"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "software programming",
+      "quote": "thinking mode (for complex logical reasoning, math, and coding)"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "creative writing",
+      "quote": "excelling in creative writing, role-playing, multi-turn dialogues, and instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "multilingual language processing",
+      "quote": "Support of 100+ languages and dialects with strong capabilities for multilingual instruction following and translation."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "math and programming competitions",
+      "quote": "such as those found in math and programming competitions"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Developer",
+      "quote": "it is up to the developers to ensure that the best practice is followed"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "users providing prompts",
+      "quote": "allows users to dynamically control the model's behavior when enable_thinking=True"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Repetition mitigation via presence_penalty adjustment",
+      "quote": "set the `presence_penalty` to 1.5."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Sampling parameter recommendations",
+      "quote": "we recommend the following settings:\n\n1. Sampling Parameters:"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Avoiding greedy decoding",
+      "quote": "DO NOT use greedy decoding, as it can lead to performance degradation and endless repetitions."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Standardized output format prompts",
+      "quote": "We recommend using prompts to standardize model outputs when benchmarking."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "coding",
+      "quote": "thinking mode (for complex logical reasoning, math, and coding)"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "complex logical reasoning",
+      "quote": "thinking mode (for complex logical reasoning, math, and coding)"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "math problem solving",
+      "quote": "thinking mode (for complex logical reasoning, math, and coding)"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "general-purpose dialogue",
+      "quote": "non-thinking mode (for efficient, general-purpose dialogue)"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "creative writing",
+      "quote": "excelling in creative writing, role-playing, multi-turn dialogues, and instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "role-playing",
+      "quote": "excelling in creative writing, role-playing, multi-turn dialogues, and instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multi-turn dialogues",
+      "quote": "excelling in creative writing, role-playing, multi-turn dialogues, and instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agent-based tasks",
+      "quote": "achieving leading performance among open-source models in complex agent-based tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "tool calling",
+      "quote": "Qwen3 excels in tool calling capabilities"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multilingual instruction following",
+      "quote": "strong capabilities for multilingual instruction following and translation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "translation",
+      "quote": "strong capabilities for multilingual instruction following and translation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "text generation from inputs",
+      "quote": "a code snippet illustrating how to use the model generate content based on given inputs"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "deployment via OpenAI-compatible API endpoint",
+      "quote": "to create an OpenAI-compatible API endpoint"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "local use",
+      "quote": "For local use, applications such as Ollama, LMStudio, MLX-LM, llama.cpp, and KTransformers have also supported Qwen3."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "benchmarking",
+      "quote": "We recommend using prompts to standardize model outputs when benchmarking."
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

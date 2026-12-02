@@ -1,0 +1,236 @@
+{
+  "card_id": "hf_qwen3_0_6b",
+  "label": "AI_Model",
+  "name": "Qwen3-0.6B",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "hf qwen3 0 6b",
+      "qwen3-0.6b"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/ai_model/hf_qwen3_0_6b.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "ai_model_id": "ai_model_hf_qwen3_0_6b",
+    "card_id": "hf_qwen3_0_6b",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "e70b3968-4e0e-4659-a8ca-f380407346ff",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:02:52.852314000+00:00",
+    "c2_claims": 28,
+    "c3_agreement": 0.545,
+    "name": "Qwen3-0.6B",
+    "c1_new_terms": [
+      "intended_use.use_types: logical reasoning",
+      "intended_use.use_types: mathematics problem-solving",
+      "intended_use.use_types: general-purpose dialogue",
+      "intended_use.use_types: code generation",
+      "intended_use.use_types: commonsense reasoning",
+      "intended_use.use_types: creative writing",
+      "intended_use.use_types: role-playing",
+      "intended_use.use_types: multi-turn dialogue",
+      "intended_use.use_types: instruction following",
+      "intended_use.use_types: agent-based tasks",
+      "intended_use.use_types: tool calling",
+      "intended_use.use_types: translation",
+      "intended_use.domains: mathematics",
+      "intended_use.domains: programming",
+      "intended_use.domains: commonsense reasoning",
+      "intended_use.domains: creative writing",
+      "intended_use.domains: multilingual communication",
+      "intended_use.domains: translation",
+      "intended_use.user_types: users",
+      "risk.factors: Endless repetitions",
+      "risk.factors: Performance degradation",
+      "risk.factors: Language mixing",
+      "risk.factors: Slight decrease in model performance",
+      "risk.mitigation_types: Use recommended sampling parameters",
+      "risk.mitigation_types: Adjust presence_penalty to reduce endless repetitions",
+      "risk.mitigation_types: Exclude thinking content from conversation history"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "mathematics",
+      "quote": "math"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "programming",
+      "quote": "code generation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "commonsense reasoning",
+      "quote": "commonsense logical reasoning"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "creative writing",
+      "quote": "creative writing"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "multilingual communication",
+      "quote": "Support of 100+ languages and dialects"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "translation",
+      "quote": "translation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "users",
+      "quote": "users"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Developer",
+      "quote": "developers"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Endless repetitions",
+      "quote": "DO NOT use greedy decoding, as it can lead to performance degradation and endless repetitions."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Performance degradation",
+      "quote": "DO NOT use greedy decoding, as it can lead to performance degradation and endless repetitions."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Language mixing",
+      "quote": "However, using a higher value may occasionally result in language mixing and a slight decrease in model performance."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Slight decrease in model performance",
+      "quote": "However, using a higher value may occasionally result in language mixing and a slight decrease in model performance."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Use recommended sampling parameters",
+      "quote": "For thinking mode (enable_thinking=True), use Temperature=0.6, TopP=0.95, TopK=20, and MinP=0. DO NOT use greedy decoding, as it can lead to performance degradation and endless repetitions."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Adjust presence_penalty to reduce endless repetitions",
+      "quote": "For supported frameworks, you can adjust the presence_penalty parameter between 0 and 2 to reduce endless repetitions."
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Exclude thinking content from conversation history",
+      "quote": "In multi-turn conversations, the historical model output should only include the final output part and does not need to include the thinking content."
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "logical reasoning",
+      "quote": "complex logical reasoning"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "mathematics problem-solving",
+      "quote": "math"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "general-purpose dialogue",
+      "quote": "efficient, general-purpose dialogue"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "code generation",
+      "quote": "code generation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "commonsense reasoning",
+      "quote": "commonsense logical reasoning"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "creative writing",
+      "quote": "creative writing"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "role-playing",
+      "quote": "role-playing"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "multi-turn dialogue",
+      "quote": "multi-turn dialogues"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "instruction following",
+      "quote": "instruction following"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agent-based tasks",
+      "quote": "complex agent-based tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "tool calling",
+      "quote": "tool calling capabilities"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "translation",
+      "quote": "translation"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "coding",
+      "quote": "coding"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

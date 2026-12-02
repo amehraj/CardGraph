@@ -1,373 +1,414 @@
 [
-  {
-    "id": "R1",
-    "text": "No software component may use an AI model whose card lists emotion recognition as a misuse.",
-    "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
-    "use_case": "B policy check",
-    "mode": "systems",
-    "asof": "2026-07-01",
-    "rule": {
-      "analysisNode": "Software_Component",
-      "applies_to": [],
-      "must": [],
-      "must_not": [
-        {
-          "targetNode": "Use_Type",
-          "targetRelationship": "AI_MODEL_MISUSE_TYPE",
-          "targetProperty": "use_type",
-          "targetValue": "emotion recognition"
-        }
-      ]
-    },
-    "expected": {
-      "status": "NOT_MET",
-      "violators": [
-        "call_emotion_analyzer"
-      ]
-    },
-    "paraphrases": [
-      "Do any of our components run a model that its provider says must not be used for emotion recognition, as a misuse?",
-      "Flag every software component whose AI model lists emotion recognition among its misuses."
-    ]
-  },
-  {
-    "id": "R1-early",
-    "text": "No software component may use an AI model whose card lists emotion recognition as a misuse.",
-    "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
-    "use_case": "C change impact (before the emotion analyzer was added on 2026-06-01)",
-    "mode": "systems",
-    "asof": "2026-03-01",
-    "rule": {
-      "analysisNode": "Software_Component",
-      "applies_to": [],
-      "must": [],
-      "must_not": [
-        {
-          "targetNode": "Use_Type",
-          "targetRelationship": "AI_MODEL_MISUSE_TYPE",
-          "targetProperty": "use_type",
-          "targetValue": "emotion recognition"
-        }
-      ]
-    },
-    "expected": {
-      "status": "NOT_DOCUMENTED",
-      "violators": []
-    },
-    "expected_note": "Corrected after the first run (2026-11-30): the first expectation (MET) overlooked that on 2026-03-01 the Customer Assistant used Qwen3-0.6B, not Llama 3.2, so the chat component's reference to Llama 3.2 is not valid at that date and is ignored (the tool warns about it); no component in use then states a misuse."
-  },
-  {
-    "id": "R2",
-    "text": "Every dataset that lists personally identifiable information as a risk factor must have anonymization of email addresses and public IP addresses as a risk mitigation.",
-    "provision": "GDPR Art. 32(1)(a)",
-    "use_case": "E audit evidence",
-    "mode": "systems",
-    "asof": "2026-07-01",
-    "rule": {
-      "analysisNode": "Data",
-      "applies_to": [
-        {
-          "targetNode": "Factor",
-          "targetRelationship": "DATA_RISK_FACTOR",
-          "targetProperty": "factor",
-          "targetValue": "presence of personally identifiable information (PII)"
-        }
-      ],
-      "must": [
-        {
-          "targetNode": "Mitigation_Type",
-          "targetRelationship": "DATA_RISK_MITIGATION_TYPE",
-          "targetProperty": "mitigation_type",
-          "targetValue": "anonymization of email addresses and public IP addresses"
-        }
-      ],
-      "must_not": []
-    },
-    "expected": {
-      "status": "MET",
-      "violators": []
-    },
-    "paraphrases": [
-      "Datasets with personal data risks need email and IP anonymization.",
-      "Does every dataset that may contain personally identifiable information anonymize email addresses and public IP addresses?"
-    ]
-  },
-  {
-    "id": "R3",
-    "text": "Every software system that uses an AI model whose card lists 'physical robots can cause damage' as a risk factor must have a user with the warehouse operator role.",
-    "provision": "AI Act Art. 26(2)",
-    "use_case": "B policy check",
-    "mode": "systems",
-    "asof": "2026-07-01",
-    "rule": {
-      "analysisNode": "Software_System",
-      "applies_to": [
-        {
-          "targetNode": "Factor",
-          "targetRelationship": "AI_MODEL_RISK_FACTOR",
-          "targetProperty": "factor",
-          "targetValue": "physical robots can cause damage"
-        }
-      ],
-      "must": [
-        {
-          "targetNode": "Software_User_Role_Type",
-          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
-          "targetProperty": "software_user_role",
-          "targetValue": "warehouse operator"
-        }
-      ],
-      "must_not": []
-    },
-    "expected": {
-      "status": "MET",
-      "violators": []
-    },
-    "paraphrases": [
-      "If a system uses a robot model that can cause physical damage, it must have a warehouse operator user.",
-      "Do systems whose AI model warns that physical robots can cause damage have a user in the warehouse operator role?"
-    ]
-  },
-  {
-    "id": "R4",
-    "text": "No software system may use a dataset whose card lists harmful biases typically present in the web as a bias type.",
-    "provision": "AI Act Art. 10(2)(f)",
-    "use_case": "B policy check",
-    "mode": "systems",
-    "asof": "2026-07-01",
-    "rule": {
-      "analysisNode": "Software_System",
-      "applies_to": [],
-      "must": [],
-      "must_not": [
-        {
-          "targetNode": "Bias_Type",
-          "targetRelationship": "DATA_BIAS_TYPE",
-          "targetProperty": "bias_type",
-          "targetValue": "harmful biases typically present in the web"
-        }
-      ]
-    },
-    "expected": {
-      "status": "NOT_MET",
-      "violators": [
-        "Northwind Customer Assistant"
-      ]
-    },
-    "paraphrases": [
-      "We do not allow datasets with harmful web biases in any of our systems.",
-      "Check that no system uses a dataset with harmful biases typically present in the web as a bias type."
-    ]
-  },
-  {
-    "id": "R5",
-    "text": "Every AI model must name developers as intended users.",
-    "provision": "AI Act Art. 13(3)(b)",
-    "use_case": "D model selection / A inventory",
-    "mode": "catalog",
-    "asof": null,
-    "rule": {
-      "analysisNode": "AI_Model",
-      "applies_to": [],
-      "must": [
-        {
-          "targetNode": "User_Type",
-          "targetRelationship": "AI_MODEL_INTENDED_USER",
-          "targetProperty": "user_type",
-          "targetValue": "Developer"
-        }
-      ],
-      "must_not": []
-    },
-    "expected": {
-      "status": "NOT_MET",
-      "violators": [
-        "hf_chronos_2",
-        "kaggle_segment_anything"
-      ],
-      "not_documented": [
-        "hf_deepseek_v4_pro",
-        "kaggle_perch",
-        "mg_gemini_robotics_er_2",
-        "ngc_audio2emotion"
-      ]
-    },
-    "paraphrases": [
-      "All AI models should be meant for developers.",
-      "Does every AI model list Developer as an intended user?"
-    ]
-  },
-  {
-    "id": "R6",
-    "text": "Every software system that uses an AI model whose card lists cyber attacks as a risk factor must have a user with the support agent role.",
-    "provision": "AI Act Art. 26(2)",
-    "use_case": "B policy check",
-    "mode": "systems",
-    "asof": "2026-07-01",
-    "rule": {
-      "analysisNode": "Software_System",
-      "applies_to": [
-        {
-          "targetNode": "Factor",
-          "targetRelationship": "AI_MODEL_RISK_FACTOR",
-          "targetProperty": "factor",
-          "targetValue": "Cyber Attacks"
-        }
-      ],
-      "must": [
-        {
-          "targetNode": "Software_User_Role_Type",
-          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
-          "targetProperty": "software_user_role",
-          "targetValue": "support agent"
-        }
-      ],
-      "must_not": []
-    },
-    "expected": {
-      "status": "MET",
-      "violators": []
-    },
-    "paraphrases": [
-      "Systems running a model with a cyber attack risk need a support agent.",
-      "Do systems that use a model with cyber attacks as a risk factor have a user with the support agent role?"
-    ]
-  },
-  {
-    "id": "R6-early",
-    "text": "Every software system that uses an AI model whose card lists cyber attacks as a risk factor must have a user with the support agent role.",
-    "provision": "AI Act Art. 26(2)",
-    "use_case": "C change impact (Qwen3-0.6B in use until 2026-05-01, then Llama 3.2)",
-    "mode": "systems",
-    "asof": "2026-03-01",
-    "rule": {
-      "analysisNode": "Software_System",
-      "applies_to": [
-        {
-          "targetNode": "Factor",
-          "targetRelationship": "AI_MODEL_RISK_FACTOR",
-          "targetProperty": "factor",
-          "targetValue": "Cyber Attacks"
-        }
-      ],
-      "must": [
-        {
-          "targetNode": "Software_User_Role_Type",
-          "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
-          "targetProperty": "software_user_role",
-          "targetValue": "support agent"
-        }
-      ],
-      "must_not": []
-    },
-    "expected": {
-      "status": "NO_MATCH",
-      "violators": []
+ {
+  "id": "R1",
+  "text": "No software component may use an AI model whose card lists emotion recognition as a misuse.",
+  "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
+  "use_case": "B policy check",
+  "mode": "systems",
+  "asof": "2026-07-01",
+  "rule": {
+   "analysisNode": "Software_Component",
+   "applies_to": [],
+   "must": [],
+   "must_not": [
+    {
+     "targetNode": "Use_Type",
+     "targetRelationship": "AI_MODEL_MISUSE_TYPE",
+     "targetProperty": "use_type",
+     "targetValue": "emotion recognition"
     }
+   ]
   },
-  {
-    "id": "R7",
-    "text": "Every software component that accesses a dataset whose card lists personally identifiable information as a risk factor must have the Check Data Consent function.",
-    "provision": "GDPR Art. 7(1)",
-    "use_case": "G supply-chain tracing (component to dataset)",
-    "mode": "systems",
-    "asof": "2026-07-01",
-    "rule": {
-      "analysisNode": "Software_Component",
-      "applies_to": [
-        {
-          "targetNode": "Factor",
-          "targetRelationship": "DATA_RISK_FACTOR",
-          "targetProperty": "factor",
-          "targetValue": "presence of personally identifiable information (PII)"
-        }
-      ],
-      "must": [
-        {
-          "targetNode": "Function_Type",
-          "targetRelationship": "HAS_FUNCTION",
-          "targetProperty": "function_type",
-          "targetValue": "Check Data Consent"
-        }
-      ],
-      "must_not": []
-    },
-    "expected": {
-      "status": "NOT_MET",
-      "violators": [
-        "customer_chat_service"
-      ]
-    },
-    "paraphrases": [
-      "Components that touch datasets with PII risk must check data consent.",
-      "Does every component that accesses a dataset with personally identifiable information as a risk factor have the Check Data Consent function?"
-    ]
+  "expected": {
+   "status": "NOT_MET",
+   "violators": [
+    "call_emotion_analyzer"
+   ]
   },
-  {
-    "id": "R8",
-    "text": "Every AI model whose card lists cyber attacks as a risk factor must have safeguards including Llama Guard, Prompt Guard and Code Shield as a risk mitigation.",
-    "provision": "AI Act Art. 9(2)(d)",
-    "use_case": "D model selection",
-    "mode": "catalog",
-    "asof": null,
-    "rule": {
-      "analysisNode": "AI_Model",
-      "applies_to": [
-        {
-          "targetNode": "Factor",
-          "targetRelationship": "AI_MODEL_RISK_FACTOR",
-          "targetProperty": "factor",
-          "targetValue": "Cyber Attacks"
-        }
-      ],
-      "must": [
-        {
-          "targetNode": "Mitigation_Type",
-          "targetRelationship": "AI_MODEL_RISK_MITIGATION_TYPE",
-          "targetProperty": "mitigation_type",
-          "targetValue": "safeguards including Llama Guard, Prompt Guard and Code Shield"
-        }
-      ],
-      "must_not": []
-    },
-    "expected": {
-      "status": "MET",
-      "violators": []
-    },
-    "paraphrases": [
-      "Models with cyber attack risks must be protected by Llama Guard.",
-      "Do all AI models with cyber attacks as a risk factor have safeguards including Llama Guard, Prompt Guard and Code Shield as a risk mitigation?"
-    ]
+  "paraphrases": [
+   "Do any of our components run a model that its provider says must not be used for emotion recognition, as a misuse?",
+   "Flag every software component whose AI model lists emotion recognition among its misuses."
+  ]
+ },
+ {
+  "id": "R1-early",
+  "text": "No software component may use an AI model whose card lists emotion recognition as a misuse.",
+  "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
+  "use_case": "C change impact (before the emotion analyzer was added on 2026-06-01)",
+  "mode": "systems",
+  "asof": "2026-03-01",
+  "rule": {
+   "analysisNode": "Software_Component",
+   "applies_to": [],
+   "must": [],
+   "must_not": [
+    {
+     "targetNode": "Use_Type",
+     "targetRelationship": "AI_MODEL_MISUSE_TYPE",
+     "targetProperty": "use_type",
+     "targetValue": "emotion recognition"
+    }
+   ]
   },
-  {
-    "id": "R9",
-    "text": "No AI model may be trained on a dataset whose card states evaluation of the Chronos forecasting models as an intended use.",
-    "provision": "AI Act Art. 10(3)",
-    "use_case": "G supply-chain tracing (model to training data)",
-    "mode": "catalog",
-    "asof": null,
-    "rule": {
-      "analysisNode": "AI_Model",
-      "applies_to": [],
-      "must": [],
-      "must_not": [
-        {
-          "targetNode": "Use_Type",
-          "targetRelationship": "DATA_INTENDED_USE_TYPE",
-          "targetProperty": "use_type",
-          "targetValue": "evaluation of the Chronos forecasting models"
-        }
-      ]
-    },
-    "expected": {
-      "status": "NOT_MET",
-      "violators": [
-        "hf_chronos_2"
-      ]
-    },
-    "paraphrases": [
-      "No model should be trained on the Chronos evaluation data.",
-      "Make sure no AI model is trained on a dataset intended for evaluation of the Chronos forecasting models."
-    ]
+  "expected": {
+   "status": "NOT_DOCUMENTED",
+   "violators": []
+  },
+  "expected_note": "Corrected after the first run (2026-11-30): the first expectation (MET) overlooked that on 2026-03-01 the Customer Assistant used Qwen3-0.6B, not Llama 3.2, so the chat component's reference to Llama 3.2 is not valid at that date and is ignored (the tool warns about it); no component in use then states a misuse."
+ },
+ {
+  "id": "R2",
+  "text": "Every dataset that lists personally identifiable information as a risk factor must have anonymization of email addresses and public IP addresses as a risk mitigation.",
+  "provision": "GDPR Art. 32(1)(a)",
+  "use_case": "E audit evidence",
+  "mode": "systems",
+  "asof": "2026-07-01",
+  "rule": {
+   "analysisNode": "Data",
+   "applies_to": [
+    {
+     "targetNode": "Factor",
+     "targetRelationship": "DATA_RISK_FACTOR",
+     "targetProperty": "factor",
+     "targetValue": "presence of personally identifiable information (PII)"
+    }
+   ],
+   "must": [
+    {
+     "targetNode": "Mitigation_Type",
+     "targetRelationship": "DATA_RISK_MITIGATION_TYPE",
+     "targetProperty": "mitigation_type",
+     "targetValue": "anonymization of email addresses and public IP addresses"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "MET",
+   "violators": []
+  },
+  "paraphrases": [
+   "Datasets with personal data risks need email and IP anonymization.",
+   "Does every dataset that may contain personally identifiable information anonymize email addresses and public IP addresses?"
+  ]
+ },
+ {
+  "id": "R3",
+  "text": "Every software system that uses an AI model whose card lists 'physical robots can cause damage' as a risk factor must have a user with the warehouse operator role.",
+  "provision": "AI Act Art. 26(2)",
+  "use_case": "B policy check, H internal cards",
+  "mode": "systems",
+  "asof": "2026-07-01",
+  "rule": {
+   "analysisNode": "Software_System",
+   "applies_to": [
+    {
+     "targetNode": "Factor",
+     "targetRelationship": "AI_MODEL_RISK_FACTOR",
+     "targetProperty": "factor",
+     "targetValue": "physical robots can cause damage"
+    }
+   ],
+   "must": [
+    {
+     "targetNode": "Software_User_Role_Type",
+     "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+     "targetProperty": "software_user_role",
+     "targetValue": "warehouse operator"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "MET",
+   "violators": []
+  },
+  "paraphrases": [
+   "If a system uses a robot model that can cause physical damage, it must have a warehouse operator user.",
+   "Do systems whose AI model warns that physical robots can cause damage have a user in the warehouse operator role?"
+  ]
+ },
+ {
+  "id": "R4",
+  "text": "No software system may use a dataset whose card lists harmful biases typically present in the web as a bias type.",
+  "provision": "AI Act Art. 10(2)(f)",
+  "use_case": "B policy check",
+  "mode": "systems",
+  "asof": "2026-07-01",
+  "rule": {
+   "analysisNode": "Software_System",
+   "applies_to": [],
+   "must": [],
+   "must_not": [
+    {
+     "targetNode": "Bias_Type",
+     "targetRelationship": "DATA_BIAS_TYPE",
+     "targetProperty": "bias_type",
+     "targetValue": "harmful biases typically present in the web"
+    }
+   ]
+  },
+  "expected": {
+   "status": "NOT_MET",
+   "violators": [
+    "Northwind Customer Assistant"
+   ]
+  },
+  "paraphrases": [
+   "We do not allow datasets with harmful web biases in any of our systems.",
+   "Check that no system uses a dataset with harmful biases typically present in the web as a bias type."
+  ]
+ },
+ {
+  "id": "R5",
+  "text": "Every AI model must name developers as intended users.",
+  "provision": "AI Act Art. 13(3)(b)",
+  "use_case": "D model selection",
+  "mode": "catalog",
+  "asof": null,
+  "rule": {
+   "analysisNode": "AI_Model",
+   "applies_to": [],
+   "must": [
+    {
+     "targetNode": "User_Type",
+     "targetRelationship": "AI_MODEL_INTENDED_USER",
+     "targetProperty": "user_type",
+     "targetValue": "Developer"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "NOT_DOCUMENTED",
+   "violators": [],
+   "not_documented": [
+    "hf_chronos_2",
+    "hf_deepseek_v4_pro",
+    "hf_qwen3_0_6b",
+    "kaggle_llama_3_2",
+    "kaggle_perch",
+    "kaggle_segment_anything",
+    "mg_gemini_robotics_er_2",
+    "ngc_audio2emotion"
+   ]
+  },
+  "paraphrases": [
+   "All AI models should be meant for developers.",
+   "Does every AI model list Developer as an intended user?"
+  ],
+  "expected_note": "Corrected 2026-12-02 to the gold standard: none of the eight model cards states its intended users (Llama 3.2 mentions developers and the research community in its fine-tuning and safety text, not as intended users). Every model card is therefore not documented. Earlier expectations: not met (taken from an extraction), then met with Llama 3.2 (lenient reading)."
+ },
+ {
+  "id": "R6",
+  "text": "Every software system that uses an AI model whose card lists cyber attacks as a risk factor must have a user with the support agent role.",
+  "provision": "AI Act Art. 26(2)",
+  "use_case": "B policy check, H internal cards",
+  "mode": "systems",
+  "asof": "2026-07-01",
+  "rule": {
+   "analysisNode": "Software_System",
+   "applies_to": [
+    {
+     "targetNode": "Factor",
+     "targetRelationship": "AI_MODEL_RISK_FACTOR",
+     "targetProperty": "factor",
+     "targetValue": "Cyber Attacks"
+    }
+   ],
+   "must": [
+    {
+     "targetNode": "Software_User_Role_Type",
+     "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+     "targetProperty": "software_user_role",
+     "targetValue": "support agent"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "MET",
+   "violators": []
+  },
+  "paraphrases": [
+   "Systems running a model with a cyber attack risk need a support agent.",
+   "Do systems that use a model with cyber attacks as a risk factor have a user with the support agent role?"
+  ]
+ },
+ {
+  "id": "R6-early",
+  "text": "Every software system that uses an AI model whose card lists cyber attacks as a risk factor must have a user with the support agent role.",
+  "provision": "AI Act Art. 26(2)",
+  "use_case": "C change impact (Qwen3-0.6B in use until 2026-05-01, then Llama 3.2)",
+  "mode": "systems",
+  "asof": "2026-03-01",
+  "rule": {
+   "analysisNode": "Software_System",
+   "applies_to": [
+    {
+     "targetNode": "Factor",
+     "targetRelationship": "AI_MODEL_RISK_FACTOR",
+     "targetProperty": "factor",
+     "targetValue": "Cyber Attacks"
+    }
+   ],
+   "must": [
+    {
+     "targetNode": "Software_User_Role_Type",
+     "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+     "targetProperty": "software_user_role",
+     "targetValue": "support agent"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "NO_MATCH",
+   "violators": []
   }
+ },
+ {
+  "id": "R7",
+  "text": "Every software component that accesses a dataset whose card lists personally identifiable information as a risk factor must have the Check Data Consent function.",
+  "provision": "GDPR Art. 7(1)",
+  "use_case": "G supply-chain tracing (component to dataset)",
+  "mode": "systems",
+  "asof": "2026-07-01",
+  "rule": {
+   "analysisNode": "Software_Component",
+   "applies_to": [
+    {
+     "targetNode": "Factor",
+     "targetRelationship": "DATA_RISK_FACTOR",
+     "targetProperty": "factor",
+     "targetValue": "presence of personally identifiable information (PII)"
+    }
+   ],
+   "must": [
+    {
+     "targetNode": "Function_Type",
+     "targetRelationship": "HAS_FUNCTION",
+     "targetProperty": "function_type",
+     "targetValue": "Check Data Consent"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "NOT_MET",
+   "violators": [
+    "customer_chat_service"
+   ]
+  },
+  "paraphrases": [
+   "Components that touch datasets with PII risk must check data consent.",
+   "Does every component that accesses a dataset with personally identifiable information as a risk factor have the Check Data Consent function?"
+  ]
+ },
+ {
+  "id": "R8",
+  "text": "Every AI model whose card lists cyber attacks as a risk factor must have safeguards including Llama Guard, Prompt Guard and Code Shield as a risk mitigation.",
+  "provision": "AI Act Art. 9(2)(d)",
+  "use_case": "D model selection",
+  "mode": "catalog",
+  "asof": null,
+  "rule": {
+   "analysisNode": "AI_Model",
+   "applies_to": [
+    {
+     "targetNode": "Factor",
+     "targetRelationship": "AI_MODEL_RISK_FACTOR",
+     "targetProperty": "factor",
+     "targetValue": "Cyber Attacks"
+    }
+   ],
+   "must": [
+    {
+     "targetNode": "Mitigation_Type",
+     "targetRelationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+     "targetProperty": "mitigation_type",
+     "targetValue": "safeguards including Llama Guard, Prompt Guard and Code Shield"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "MET",
+   "violators": []
+  },
+  "paraphrases": [
+   "Models with cyber attack risks must be protected by Llama Guard.",
+   "Do all AI models with cyber attacks as a risk factor have safeguards including Llama Guard, Prompt Guard and Code Shield as a risk mitigation?"
+  ]
+ },
+ {
+  "id": "R9",
+  "text": "No AI model may be trained on a dataset whose card states evaluation of the Chronos forecasting models as an intended use.",
+  "provision": "AI Act Art. 10(3)",
+  "use_case": "G supply-chain tracing (model to training data)",
+  "mode": "catalog",
+  "asof": null,
+  "rule": {
+   "analysisNode": "AI_Model",
+   "applies_to": [],
+   "must": [],
+   "must_not": [
+    {
+     "targetNode": "Use_Type",
+     "targetRelationship": "DATA_INTENDED_USE_TYPE",
+     "targetProperty": "use_type",
+     "targetValue": "evaluation of the Chronos forecasting models"
+    }
+   ]
+  },
+  "expected": {
+   "status": "NOT_MET",
+   "violators": [
+    "hf_chronos_2"
+   ]
+  },
+  "paraphrases": [
+   "No model should be trained on the Chronos evaluation data.",
+   "Make sure no AI model is trained on a dataset intended for evaluation of the Chronos forecasting models."
+  ]
+ },
+ {
+  "id": "R10",
+  "text": "No software system with a user in the customer role may use an AI model whose card lists use in unsupported languages as a misuse.",
+  "provision": "AI Act Art. 26(1)",
+  "use_case": "B policy check, H internal cards",
+  "mode": "systems",
+  "asof": "2026-07-01",
+  "rule": {
+   "analysisNode": "Software_System",
+   "applies_to": [
+    {
+     "targetNode": "Software_User_Role_Type",
+     "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+     "targetProperty": "software_user_role",
+     "targetValue": "customer"
+    }
+   ],
+   "must": [],
+   "must_not": [
+    {
+     "targetNode": "Use_Type",
+     "targetRelationship": "AI_MODEL_MISUSE_TYPE",
+     "targetProperty": "use_type",
+     "targetValue": "use in unsupported languages"
+    }
+   ]
+  },
+  "expected": {
+   "status": "NOT_MET",
+   "violators": [
+    "Northwind Customer Assistant"
+   ]
+  },
+  "expected_note": "Set from the cards before the check: the Customer Assistant has Customer 1 (customer role) and uses Llama 3.2 from 2026-05-01, whose card lists as out of scope 'Use in languages beyond those explicitly referenced as supported in this model card.'",
+  "paraphrases": [
+   "Customer-facing systems should not run a model whose card says it must not be used in unsupported languages.",
+   "Do any systems with customers use a model whose card lists use in unsupported languages as a misuse?"
+  ]
+ }
 ]

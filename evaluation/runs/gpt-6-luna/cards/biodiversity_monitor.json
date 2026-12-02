@@ -1,0 +1,62 @@
+{
+  "card_id": "biodiversity_monitor",
+  "label": "Software_Component",
+  "name": "Biodiversity Monitor",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "biodiversity monitor"
+    ],
+    "software_component_id": "software_component_biodiversity_monitor",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/biodiversity_monitor.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "accesses"
+    ],
+    "card_id": "biodiversity_monitor",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "2b18b5e33a004846ad9ef6b2da21b460",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:07:35.195324000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.667,
+    "name": "Biodiversity Monitor",
+    "c1_new_terms": [
+      "access_roles: sustainability officer"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Insert Record",
+      "quote": "insert record step"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "kaggle_perch",
+      "quote": "Perch model"
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "sustainability officer",
+      "quote": "sustainability officer role"
+    }
+  ]
+}

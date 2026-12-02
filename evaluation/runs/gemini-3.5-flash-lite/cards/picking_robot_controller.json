@@ -12,24 +12,36 @@
     "software_component_id": "software_component_picking_robot_controller",
     "c1_valid": true,
     "failed_sections": [],
-    "c2_documented_fields": 0.667,
+    "c2_documented_fields": 1.0,
     "source": "corpus/software_component/picking_robot_controller.txt",
-    "c2_unsupported": 3,
+    "c2_unsupported": 0,
     "c3_run_failures": [],
-    "c3_flagged": [
-      "functions"
-    ],
+    "c3_flagged": [],
     "card_id": "picking_robot_controller",
-    "extraction_run_id": "3bedc09d606346eda38b73ec8b296a9e",
-    "c2_unsupported_rate": 0.6,
+    "c2_unsupported_items": [],
+    "extraction_run_id": "224dfc17d2cf479bb95ef9f75e42a20d",
+    "c2_unsupported_rate": 0.0,
     "c3_k": 3,
-    "added_at": "2026-11-30T09:42:29.236914000+00:00",
-    "c2_claims": 2,
-    "c3_agreement": 0.667,
+    "added_at": "2026-12-02T14:48:17.896635000+00:00",
+    "c2_claims": 4,
+    "c3_agreement": 1.0,
     "name": "Picking Robot Controller",
     "c1_new_terms": []
   },
-  "claims": [],
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "plans the grasping and placing steps of the\nwarehouse picking robots with the Gemini Robotics-ER 2 model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Execute API",
+      "quote": "performs an execute api\nstep that sends the planned steps to the robot control interface"
+    }
+  ],
   "references": [
     {
       "relationship": "ACCESS_AI_MODEL",
@@ -40,7 +52,7 @@
   "access_roles": [
     {
       "role": "warehouse operator",
-      "quote": "warehouse operator"
+      "quote": "warehouse operator role"
     }
   ]
 }

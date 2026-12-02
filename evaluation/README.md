@@ -26,7 +26,12 @@ Set the model in `.env`, empty the graph, then:
 .venv/bin/python -m evaluation.score_structure <run>                             # structure.md: names, organisations, relationships
 .venv/bin/python -m evaluation.requirement_change <run>                          # requirement_change.json (change handling)
 .venv/bin/python -m evaluation.translation_eval <run> [--rescore]                # translation.json: chat translation incl. paraphrases (model calls; --rescore: none)
+.venv/bin/python -m evaluation.replay_run <run>                                  # rebuild <run>'s graph from its export into an EMPTY Aura (no model calls)
 ```
+Graph-based scripts (compliance_eval, translation_eval, inventory, requirement_change) read the live graph: run them
+only for the run whose graph is loaded, or replay that run first. Reference-rule values per run:
+`compliance/rule_values/<run>.json`. Gold-item decisions in `adjudication.json` are per run
+(`<run>|<card>|<field>|gold:<item>`); value decisions and "excluded" are shared.
 
 `review.md` lists the items still undecided; decide them in `adjudication.json` and rerun `score`.
 Results per run are in `results/<run>/`, with a written summary in `results/<run>/SUMMARY.md`.

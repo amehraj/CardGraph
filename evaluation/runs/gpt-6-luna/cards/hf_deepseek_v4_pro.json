@@ -1,0 +1,67 @@
+{
+  "card_id": "hf_deepseek_v4_pro",
+  "label": "AI_Model",
+  "name": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "deepseek-v4: towards highly efficient million-token context intelligence",
+      "hf deepseek v4 pro"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.25,
+    "source": "corpus/ai_model/hf_deepseek_v4_pro.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types"
+    ],
+    "ai_model_id": "ai_model_hf_deepseek_v4_pro",
+    "card_id": "hf_deepseek_v4_pro",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "e597ba66-04eb-40bc-b42b-7f73f6688c44",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:02:00.741180000+00:00",
+    "c2_claims": 4,
+    "c3_agreement": 0.818,
+    "name": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+    "c1_new_terms": [
+      "intended_use.use_types: coding",
+      "intended_use.use_types: reasoning",
+      "intended_use.use_types: agentic tasks",
+      "intended_use.use_types: interactive chat"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "coding",
+      "quote": "It achieves top-tier performance in coding benchmarks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "reasoning",
+      "quote": "bridges the gap with leading closed-source models on reasoning and agentic tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agentic tasks",
+      "quote": "bridges the gap with leading closed-source models on reasoning and agentic tasks"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "interactive chat",
+      "quote": "interactive chat demos"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

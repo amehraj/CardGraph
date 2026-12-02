@@ -6,8 +6,10 @@ content words occur in an extracted value or its quote of the same field; an ext
 correct when it finds a gold item of that field. Everything unmatched is listed in review.md for a
 manual decision; decisions go into evaluation/adjudication.json and override the automatic match:
   {"<card_id>|<field>|<extracted value>": {"decision": true|false, "reason": "..."}}   (extracted value correct or not)
-  {"<card_id>|<field>|gold:<gold item>": {"decision": true|false|"excluded", "reason": "..."}}
-"excluded" removes a gold item that the card text used here does not contain (the gold came from a fuller page).
+  {"<run>|<card_id>|<field>|gold:<gold item>": {"decision": true|false, "reason": "..."}}  (gold item extracted by
+  that run or not; per run, because it depends on the run's output)
+  {"<card_id>|<field>|gold:<gold item>": {"decision": "excluded", "reason": "..."}}  removes a gold item that the card
+  text used here does not contain (the gold came from a fuller page); the same for every run.
 
 Writes evaluation/results/<run>/{extraction.csv, trust.csv, summary.json, review.md}.
 Usage: .venv/bin/python -m evaluation.score <run-name>
@@ -31,6 +33,25 @@ FIELDS = {
 }
 
 
+
+def load_adjudication() -> dict:
+    """Manual decisions by key; a value is true, false or "excluded"."""
+    path = HERE / "adjudication.json"
+    raw = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return {k: (v["decision"] if isinstance(v, dict) else v) for k, v in raw.items()}
+
+
+def gold_cards() -> list:
+    """The per-card gold entries without the items adjudicated as "excluded" (not in the card text used here);
+    gold/structure.json (identity and relationships) is not a card entry."""
+    adj = load_adjudication()
+    golds = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "gold").glob("*.json"))
+             if p.name != "structure.json"]
+    for g in golds:
+        g["fields"] = {field: [i for i in items if adj.get(f"{g['card_id']}|{field}|gold:{i['item']}") != "excluded"]
+                       for field, items in g["fields"].items()}
+    return golds
+
 def words(text):
     return {w for w in re.findall(r"[a-z0-9]+", (text or "").lower()) if len(w) > 2 and w not in STOP}
 
@@ -52,14 +73,11 @@ def score(run):
     cards_dir = HERE / "runs" / run / "cards"
     out = HERE / "results" / run
     out.mkdir(parents=True, exist_ok=True)
-    adj_path = HERE / "adjudication.json"
-    raw = json.loads(adj_path.read_text(encoding="utf-8")) if adj_path.exists() else {}
-    adj = {k: (v["decision"] if isinstance(v, dict) else v) for k, v in raw.items()}
+    adj = load_adjudication()
     rows, review, trust = [], [], []
     totals = defaultdict(lambda: {"tp_extracted": 0, "extracted": 0, "gold_found": 0, "gold": 0})
 
-    for gold_file in sorted((HERE / "gold").glob("*.json")):
-        gold = json.loads(gold_file.read_text(encoding="utf-8"))
+    for gold in gold_cards():
         card_id = gold["card_id"]
         card_file = cards_dir / f"{card_id}.json"
         if not card_file.exists():
@@ -79,7 +97,7 @@ def score(run):
                       "c3_flagged": ";".join(p.get("c3_flagged") or []),
                       "failed_sections": ";".join(p.get("failed_sections") or [])})
         for field, gold_items in gold["fields"].items():
-            items = [g["item"] for g in gold_items if adj.get(f"{card_id}|{field}|gold:{g['item']}") != "excluded"]
+            items = [g["item"] for g in gold_items]
             values = extracted.get(field, [])
             ok_values = 0
             for v in values:
@@ -90,7 +108,7 @@ def score(run):
                     review.append(f"- **{card_id}** `{field}` extracted not in gold: \"{v['value']}\" (quote: \"{v['quote']}\")")
             ok_gold = 0
             for g in items:
-                key = f"{card_id}|{field}|gold:{g}"
+                key = f"{run}|{card_id}|{field}|gold:{g}"  # whether a gold item was extracted depends on the run
                 ok = adj[key] if key in adj else any(found(g, v["value"], v["quote"]) for v in values)
                 ok_gold += ok
                 if not ok and key not in adj:

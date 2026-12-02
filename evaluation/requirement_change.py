@@ -12,7 +12,8 @@ def counting(*a, **k):
     return orig(*a, **k)
 lc._create = counting
 from cardgraph.compliance import chat
-R = {r["id"]: r for r in json.load(open("evaluation/compliance/requirements.json"))}
+from evaluation.requirements import load_requirements
+R = {r["id"]: r for r in load_requirements(sys.argv[1])}
 d = chat.connect(); run = chat.make_runner(d)
 out = []
 try:
@@ -28,7 +29,7 @@ try:
     before = chat.check_rule(run, old["rule"], old["mode"], old["asof"])
     after = chat.check_rule(run, new["rule"], new["mode"], new["asof"])
     one = time.perf_counter() - t1
-    res = {"all_11_checks_seconds": round(full, 2), "changed_requirement": "R2 tightened: must also have 'PII removal form' as risk mitigation",
+    res = {"checks": len(R), "all_checks_seconds": round(full, 2), "changed_requirement": "R2 tightened: must also have 'PII removal form' as risk mitigation",
            "R2_before": before.status, "R2_after": after.status,
            "R2_after_violators": [v["element"] for v in after.violators], "R2_after_warnings": after.warnings,
            "recheck_seconds_both_versions": round(one, 2), "model_calls": calls["n"]}

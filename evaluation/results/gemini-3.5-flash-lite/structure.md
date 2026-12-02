@@ -6,10 +6,10 @@
 |---|---|---|---|---|
 | hf_chronos_2 | Chronos-2 | yes | Amazon | yes |
 | hf_chronos_datasets | Chronos datasets | yes | autogluon | yes |
-| hf_deepseek_v4_pro | DeepSeek-V4 | no | DeepSeek | yes |
+| hf_deepseek_v4_pro | DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence | no | DeepSeek | yes |
 | hf_fineweb | FineWeb | yes | HuggingFaceFW | yes |
 | hf_fleurs | FLEURS | yes | pytorch | no |
-| hf_qwen3_0_6b | Qwen3-0.6B | yes | Qwen | yes |
+| hf_qwen3_0_6b | Qwen3-0.6B | yes | - | no |
 | kaggle_llama_3_2 | Llama 3.2 | yes | Meta | yes |
 | kaggle_perch | Perch (google/bird-vocalization-classifier) | yes | Google | yes |
 | kaggle_segment_anything | Segment Anything | yes | Meta | yes |
@@ -34,16 +34,14 @@
 |---|---|---|---|---|---|---|
 | ACCESS_AI_MODEL | 7 | 7 | 7 | 7 | 1.0 | 1.0 |
 | ACCESS_DATA | 2 | 2 | 2 | 2 | 1.0 | 1.0 |
-| ASSIGNED_USER | 1 | 1 | 1 | 1 | 1.0 | 1.0 |
+| ASSIGNED_USER | 1 | 0 | 0 | 0 | - | 0.0 |
 | HAS_ACCESS | 9 | 9 | 9 | 9 | 1.0 | 1.0 |
-| HAS_FUNCTION | 14 | 11 | 12 | 11 | 0.92 | 0.79 |
+| HAS_FUNCTION | 14 | 13 | 13 | 13 | 1.0 | 0.93 |
 | SOFTWARE_USER_ROLE_TYPE_OF | 5 | 5 | 5 | 5 | 1.0 | 1.0 |
 | TRAINED_ON | 1 | 1 | 1 | 1 | 1.0 | 1.0 |
-| all | 39 | 36 | 37 | 36 | 0.97 | 0.92 |
+| all | 39 | 37 | 37 | 37 | 1.0 | 0.95 |
 
 Differences:
 
-- biodiversity_monitor HAS_FUNCTION: missing use ai model
-- biodiversity_monitor HAS_FUNCTION: extra classify bird vocalizations
-- picking_robot_controller HAS_FUNCTION: missing execute api
-- picking_robot_controller HAS_FUNCTION: missing use ai model
+- biodiversity_monitor HAS_FUNCTION: missing insert record
+- customer_1 ASSIGNED_USER: missing support_agent_1

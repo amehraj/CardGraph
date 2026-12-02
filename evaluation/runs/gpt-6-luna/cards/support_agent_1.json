@@ -1,0 +1,41 @@
+{
+  "card_id": "support_agent_1",
+  "label": "Software_User",
+  "name": "Support Agent 1",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "support agent 1"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/software_user/support_agent_1.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "support_agent_1",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "57eada86dd8f4087ac076ef81e36cb70",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:09:21.239642000+00:00",
+    "software_user_id": "software_user_support_agent_1",
+    "c2_claims": 1,
+    "c3_agreement": 1.0,
+    "name": "Support Agent 1",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+      "label": "Software_User_Role_Type",
+      "value": "support agent",
+      "quote": "has the support agent role"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

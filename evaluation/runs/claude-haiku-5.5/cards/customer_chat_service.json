@@ -1,0 +1,69 @@
+{
+  "card_id": "customer_chat_service",
+  "label": "Software_Component",
+  "name": "Customer Chat Service",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "customer chat service"
+    ],
+    "software_component_id": "software_component_customer_chat_service",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/customer_chat_service.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "customer_chat_service",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "9a5b25ae320346289d63a775ef46f3c4",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:29:51.813811000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 0.667,
+    "name": "Customer Chat Service",
+    "c1_new_terms": [
+      "access_roles: customer"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "This component's function is to use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "View Record",
+      "quote": "It also performs a view record step that reads\nthe customer's order history before answering."
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_DATA",
+      "target": "hf_fineweb",
+      "quote": "The component retrieves reference passages from the FineWeb dataset."
+    },
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "kaggle_llama_3_2",
+      "quote": "The component accesses the Llama 3.2 model."
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "support agent",
+      "quote": "users with the support agent role"
+    },
+    {
+      "role": "customer",
+      "quote": "It is accessible to users with the customer role"
+    }
+  ]
+}

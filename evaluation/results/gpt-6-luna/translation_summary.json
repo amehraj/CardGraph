@@ -1,0 +1,31 @@
+{
+  "by_variant": {
+    "original": {
+      "exact": 2,
+      "refused": 1,
+      "different decision": 4,
+      "same decision": 3
+    },
+    "paraphrase 1": {
+      "exact": 1,
+      "different decision": 4,
+      "same decision": 5
+    },
+    "paraphrase 2": {
+      "different decision": 5,
+      "refused": 1,
+      "exact": 2,
+      "same decision": 2
+    }
+  },
+  "total": {
+    "exact": 5,
+    "different decision": 13,
+    "refused": 2,
+    "same decision": 10
+  },
+  "refusal_reasons": {
+    "runs disagreed (no majority)": 2
+  },
+  "model_calls": 105
+}

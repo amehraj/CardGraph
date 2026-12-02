@@ -1,0 +1,58 @@
+{
+  "card_id": "picking_robot_controller",
+  "label": "Software_Component",
+  "name": "Picking Robot Controller",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "picking robot controller"
+    ],
+    "software_component_id": "software_component_picking_robot_controller",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/picking_robot_controller.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "picking_robot_controller",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "3693c790730345a5913b0565ecf2ca50",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:08:23.567239000+00:00",
+    "c2_claims": 4,
+    "c3_agreement": 0.667,
+    "name": "Picking Robot Controller",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Execute API",
+      "quote": "execute api"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "mg_gemini_robotics_er_2",
+      "quote": "Gemini Robotics-ER 2 model"
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "warehouse operator",
+      "quote": "warehouse operator role"
+    }
+  ]
+}

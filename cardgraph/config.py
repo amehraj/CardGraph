@@ -18,6 +18,9 @@ LOCAL_MODEL_NAME = os.environ.get("LOCAL_MODEL_NAME", "qwen2.5:7b-instruct")
 LOCAL_MODEL_API_KEY = os.environ.get("LOCAL_MODEL_API_KEY") or "local"
 # Most requests per minute to the local backend's server (e.g. a free hosted tier); 0 = no limit.
 LOCAL_MODEL_REQUESTS_PER_MINUTE = int(os.environ.get("LOCAL_MODEL_REQUESTS_PER_MINUTE") or "0")
+# Some hosted models (reasoning models such as Claude Haiku 5.5 or GPT-6 luna) reject `temperature`.
+# "false" leaves it out, so the provider's default sampling applies; anything else sends temperature 0.
+LOCAL_MODEL_SEND_TEMPERATURE = (os.environ.get("LOCAL_MODEL_SEND_TEMPERATURE") or "true").strip().lower() != "false"
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 CLAUDE_MODEL_SNAPSHOT = os.environ.get("CLAUDE_MODEL_SNAPSHOT") or "claude-sonnet-5-5"
 ACTIVE_MODEL_SNAPSHOT = LOCAL_MODEL_NAME if LLM_BACKEND == "local" else CLAUDE_MODEL_SNAPSHOT

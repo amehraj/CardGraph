@@ -1,0 +1,64 @@
+{
+  "card_id": "operations_report_writer",
+  "label": "Software_Component",
+  "name": "Operations Report Writer",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "operations report writer"
+    ],
+    "software_component_id": "software_component_operations_report_writer",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/operations_report_writer.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "operations_report_writer",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "763f201941bb402a992ded89aef61216",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:30:07.725266000+00:00",
+    "c2_claims": 6,
+    "c3_agreement": 1.0,
+    "name": "Operations Report Writer",
+    "c1_new_terms": [
+      "access_roles: warehouse operator"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "This component's function is to use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "View Record",
+      "quote": "it performs a view record step that reads the\nweek's picking and restocking records"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "hf_deepseek_v4_pro",
+      "quote": "The component accesses the DeepSeek-V4-Pro model."
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "analyst",
+      "quote": "It is accessible to users with the analyst role"
+    },
+    {
+      "role": "warehouse operator",
+      "quote": "users with the warehouse operator role"
+    }
+  ]
+}

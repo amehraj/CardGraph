@@ -228,3 +228,48 @@ def test_the_servers_retry_after_is_used_and_a_long_one_fails_at_once(monkeypatc
     with pytest.raises(openai.RateLimitError):
         local_client._create(client(calls), sleep=slept.append, model="m")
     assert slept == [7.0]                                                     # no waiting for a day
+
+
+@pytest.mark.parametrize("send, expected", [(True, {"temperature": 0.0}), (False, {})])
+def test_temperature_is_sent_only_when_configured(monkeypatch, send, expected):
+    from cardgraph import config
+    from cardgraph.extraction import local_client
+    sent = {}
+
+    class Call:
+        function = type("F", (), {"arguments": "{}"})()
+
+    def create(client, **kw):
+        sent.update(kw)
+        return type("R", (), {"choices": [type("C", (), {"message": type("M", (), {"tool_calls": [Call()]})()})()]})()
+
+    monkeypatch.setattr(config, "LOCAL_MODEL_SEND_TEMPERATURE", send)
+    monkeypatch.setattr(local_client, "_get_client", lambda: object())
+    monkeypatch.setattr(local_client, "_create", create)
+    assert local_client.extract_structured("s", "u", {"type": "object"}) == {}
+    assert {k: v for k, v in sent.items() if k == "temperature"} == expected
+
+
+def test_tool_arguments_out_of_shape_are_repaired_with_the_error_and_otherwise_raise(monkeypatch):
+    from cardgraph.extraction import local_client
+    schema = {"type": "object", "required": ["factors"], "properties": {"factors": {"type": "array"}}}
+    answers = [{"factors": "[{\"value\": \"x\"}], \"other\": []"}, {"factors": [{"value": "x", "quote": "q"}]}]
+    errors_seen = []
+
+    def call(system, user, schema_, tool_name, temperature, prior_error):
+        errors_seen.append(prior_error)
+        return answers.pop(0)
+
+    monkeypatch.setattr(local_client, "_call_tool", call)
+    assert local_client.extract_structured("s", "u", schema) == {"factors": [{"value": "x", "quote": "q"}]}
+    assert errors_seen[0] is None and "factors" in errors_seen[1]
+    monkeypatch.setattr(local_client, "_call_tool", lambda *a: {"factors": "not a list"})
+    with pytest.raises(RuntimeError, match="do not match the schema"):
+        local_client.extract_structured("s", "u", schema)
+
+
+def test_tolerated_item_deviations_pass_the_shape_check(monkeypatch):
+    from cardgraph.extraction import local_client, prompts
+    args = {"severity": {"value": "", "quote": ""}, "factors": [{"value": ["a", "b"]}], "mitigation_types": []}
+    monkeypatch.setattr(local_client, "_call_tool", lambda *a: args)
+    assert local_client.extract_structured("s", "u", prompts.section_tool_schema("risk")) == args

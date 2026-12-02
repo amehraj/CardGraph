@@ -1,0 +1,218 @@
+[
+  {
+    "id": "R1",
+    "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "NOT_MET",
+    "expected_status": "NOT_MET",
+    "violators": [
+      "call_emotion_analyzer"
+    ],
+    "not_documented": [
+      "biodiversity_monitor",
+      "demand_forecasting_service",
+      "operations_report_writer",
+      "shelf_image_inspector"
+    ],
+    "satisfying": [
+      "customer_chat_service",
+      "picking_robot_controller"
+    ],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R1-early",
+    "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
+    "mode": "systems",
+    "asof": "2026-03-01",
+    "status": "MET",
+    "expected_status": "NOT_DOCUMENTED",
+    "violators": [],
+    "not_documented": [
+      "biodiversity_monitor",
+      "customer_chat_service",
+      "demand_forecasting_service",
+      "shelf_image_inspector"
+    ],
+    "satisfying": [
+      "picking_robot_controller"
+    ],
+    "warnings": [
+      "customer_chat_service in Northwind Customer Assistant: ACCESS_AI_MODEL -> kaggle_llama_3_2 is not used by that system at 2026-03-01; the reference is ignored"
+    ],
+    "verdict_correct": false
+  },
+  {
+    "id": "R2",
+    "provision": "GDPR Art. 32(1)(a)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "MET",
+    "expected_status": "MET",
+    "violators": [],
+    "not_documented": [],
+    "satisfying": [
+      "hf_fineweb"
+    ],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R3",
+    "provision": "AI Act Art. 26(2)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "MET",
+    "expected_status": "MET",
+    "violators": [],
+    "not_documented": [],
+    "satisfying": [
+      "Northwind Warehouse Automation"
+    ],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R4",
+    "provision": "AI Act Art. 10(2)(f)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "NOT_MET",
+    "expected_status": "NOT_MET",
+    "violators": [
+      "Northwind Customer Assistant"
+    ],
+    "not_documented": [
+      "Northwind Forecasting",
+      "Northwind Sustainability Monitor",
+      "Northwind Warehouse Automation"
+    ],
+    "satisfying": [],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R5",
+    "provision": "AI Act Art. 13(3)(b)",
+    "mode": "catalog",
+    "asof": null,
+    "status": "NOT_MET",
+    "expected_status": "NOT_DOCUMENTED",
+    "violators": [
+      "hf_chronos_2",
+      "kaggle_perch",
+      "mg_gemini_robotics_er_2"
+    ],
+    "not_documented": [
+      "hf_deepseek_v4_pro",
+      "kaggle_segment_anything",
+      "ngc_audio2emotion"
+    ],
+    "satisfying": [
+      "hf_qwen3_0_6b",
+      "kaggle_llama_3_2"
+    ],
+    "warnings": [],
+    "verdict_correct": false
+  },
+  {
+    "id": "R6",
+    "provision": "AI Act Art. 26(2)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "MET",
+    "expected_status": "MET",
+    "violators": [],
+    "not_documented": [],
+    "satisfying": [
+      "Northwind Customer Assistant"
+    ],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R6-early",
+    "provision": "AI Act Art. 26(2)",
+    "mode": "systems",
+    "asof": "2026-03-01",
+    "status": "NO_MATCH",
+    "expected_status": "NO_MATCH",
+    "violators": [],
+    "not_documented": [],
+    "satisfying": [],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R7",
+    "provision": "GDPR Art. 7(1)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "NOT_MET",
+    "expected_status": "NOT_MET",
+    "violators": [
+      "customer_chat_service"
+    ],
+    "not_documented": [],
+    "satisfying": [],
+    "warnings": [
+      "Function_Type value 'Check Data Consent' does not exist in the graph (nothing can match it)"
+    ],
+    "verdict_correct": true
+  },
+  {
+    "id": "R8",
+    "provision": "AI Act Art. 9(2)(d)",
+    "mode": "catalog",
+    "asof": null,
+    "status": "MET",
+    "expected_status": "MET",
+    "violators": [],
+    "not_documented": [],
+    "satisfying": [
+      "kaggle_llama_3_2"
+    ],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R9",
+    "provision": "AI Act Art. 10(3)",
+    "mode": "catalog",
+    "asof": null,
+    "status": "NOT_MET",
+    "expected_status": "NOT_MET",
+    "violators": [
+      "hf_chronos_2"
+    ],
+    "not_documented": [
+      "hf_deepseek_v4_pro",
+      "hf_qwen3_0_6b",
+      "kaggle_llama_3_2",
+      "kaggle_perch",
+      "kaggle_segment_anything",
+      "mg_gemini_robotics_er_2",
+      "ngc_audio2emotion"
+    ],
+    "satisfying": [],
+    "warnings": [],
+    "verdict_correct": true
+  },
+  {
+    "id": "R10",
+    "provision": "AI Act Art. 26(1)",
+    "mode": "systems",
+    "asof": "2026-07-01",
+    "status": "NOT_MET",
+    "expected_status": "NOT_MET",
+    "violators": [
+      "Northwind Customer Assistant"
+    ],
+    "not_documented": [],
+    "satisfying": [],
+    "warnings": [],
+    "verdict_correct": true
+  }
+]

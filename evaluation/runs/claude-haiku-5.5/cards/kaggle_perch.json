@@ -1,0 +1,240 @@
+{
+  "card_id": "kaggle_perch",
+  "label": "AI_Model",
+  "name": "Perch (google/bird-vocalization-classifier)",
+  "organization": "Google",
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "kaggle perch",
+      "perch",
+      "perch (google/bird-vocalization-classifier)"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.75,
+    "source": "corpus/ai_model/kaggle_perch.md",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "bias.bias_types",
+      "bias.mitigation_types",
+      "risk.factors"
+    ],
+    "ai_model_id": "ai_model_kaggle_perch",
+    "card_id": "kaggle_perch",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "cea327d0-e61e-47d5-a2e2-a29acecd0982",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:28:12.294654000+00:00",
+    "c2_claims": 28,
+    "c3_agreement": 0.364,
+    "name": "Perch (google/bird-vocalization-classifier)",
+    "c1_new_terms": [
+      "intended_use.use_types: classifying bird and other species from audio",
+      "intended_use.use_types: generating audio embeddings for downstream applications",
+      "intended_use.use_types: individual identification",
+      "intended_use.use_types: estimating coral reef health",
+      "intended_use.use_types: detecting critically endangered birds",
+      "intended_use.use_types: powering audio search engines",
+      "intended_use.use_types: linear classification on model outputs",
+      "intended_use.use_types: agile human-annotator-in-the-loop modelling for bioacoustics",
+      "intended_use.use_types: species classification in avian soundscapes",
+      "intended_use.use_types: call type and dialect recognition",
+      "intended_use.use_types: event detection in coral reefs",
+      "intended_use.domains: bioacoustics",
+      "intended_use.domains: bird species classification",
+      "intended_use.domains: ecology and conservation",
+      "intended_use.domains: coral reef monitoring",
+      "intended_use.domains: avian soundscapes",
+      "intended_use.domains: individual identification of dogs and bats",
+      "intended_use.user_types: bioacoustics practitioners",
+      "intended_use.user_types: human annotators",
+      "bias.bias_types: Uncalibrated and possibly unreliable output logits for rare species",
+      "bias.bias_types: Scores tend to look 'big' relative to binary cross entropy models",
+      "bias.bias_types: Precise scale and bias of scores can change from one species to another",
+      "bias.mitigation_types: Users tune detection thresholds with their own data",
+      "bias.mitigation_types: Agile modelling with human-annotator-in-the-loop workflow",
+      "risk.factors: uncalibrated and possibly unreliable species logits for rare species",
+      "risk.factors: scores tend to look 'big' with unclear scale and bias across species",
+      "risk.mitigation_types: user-side tuning of detection thresholds on own data",
+      "risk.mitigation_types: Agile modelling with human-annotator-in-the-loop workflow"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "bioacoustics",
+      "quote": "Perch is a bioacoustics model"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "bird species classification",
+      "quote": "trained to classify nearly 15,000 species"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "ecology and conservation",
+      "quote": "It has been used to detect critically endangered birds"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "coral reef monitoring",
+      "quote": "estimating coral reef health"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "avian soundscapes",
+      "quote": "species classification in avian soundscapes"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "individual identification of dogs and bats",
+      "quote": "individual identification of dogs and bats"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "bioacoustics practitioners",
+      "quote": "For most bioacoustics applications we recommend using an agile modelling (human-annotator-in-the-loop) workflow"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USER",
+      "label": "User_Type",
+      "value": "human annotators",
+      "quote": "human-annotator-in-the-loop"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Uncalibrated and possibly unreliable output logits for rare species",
+      "quote": "the output logits for species are uncalibrated and possibly unreliable for rare species"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Scores tend to look 'big' relative to binary cross entropy models",
+      "quote": "the scores produced by the model tend to look 'big' relative to models trained with binary cross entropy"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_TYPE",
+      "label": "Bias_Type",
+      "value": "Precise scale and bias of scores can change from one species to another",
+      "quote": "the precise scale and bias can change from one species to another"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Users tune detection thresholds with their own data",
+      "quote": "we recommend that you use your own data to tune detection thresholds"
+    },
+    {
+      "relationship": "AI_MODEL_BIAS_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Agile modelling with human-annotator-in-the-loop workflow",
+      "quote": "we recommend using an agile modelling (human-annotator-in-the-loop) workflow"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "uncalibrated and possibly unreliable species logits for rare species",
+      "quote": "the output logits for species are uncalibrated and possibly unreliable for rare species"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_FACTOR",
+      "label": "Factor",
+      "value": "scores tend to look 'big' with unclear scale and bias across species",
+      "quote": "the precise scale and bias can change from one species to another"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Agile modelling with human-annotator-in-the-loop workflow",
+      "quote": "we recommend using an agile modelling (human-annotator-in-the-loop) workflow"
+    },
+    {
+      "relationship": "AI_MODEL_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "user-side tuning of detection thresholds on own data",
+      "quote": "we recommend that you use your own data to tune detection thresholds"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "classifying bird and other species from audio",
+      "quote": "Perch is a bioacoustics model trained to classify nearly 15,000 species"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "generating audio embeddings for downstream applications",
+      "quote": "generate audio embeddings that are useful for a variety of downstream applications"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "individual identification",
+      "quote": "such as individual identification or estimating coral reef health"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "estimating coral reef health",
+      "quote": "estimating coral reef health"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "detecting critically endangered birds",
+      "quote": "It has been used to detect critically endangered birds"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "powering audio search engines",
+      "quote": "power audio search engines"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "linear classification on model outputs",
+      "quote": "training a simple linear classifier on top of the model’s outputs should work well"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "agile human-annotator-in-the-loop modelling for bioacoustics",
+      "quote": "we recommend using an agile modelling (human-annotator-in-the-loop) workflow"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "species classification in avian soundscapes",
+      "quote": "species classification in avian soundscapes"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "call type and dialect recognition",
+      "quote": "call type and dialect recognition"
+    },
+    {
+      "relationship": "AI_MODEL_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "event detection in coral reefs",
+      "quote": "event detection in coral reefs"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

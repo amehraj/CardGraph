@@ -17,10 +17,11 @@
     "c3_run_failures": [],
     "c3_flagged": [],
     "card_id": "warehouse_operator_1",
-    "extraction_run_id": "76d9c6005ecd4c76a17e69c37a86dbaa",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "0e269c1506344699831b39560656d290",
     "c2_unsupported_rate": 0.0,
     "c3_k": 3,
-    "added_at": "2026-11-30T09:33:41.642510000+00:00",
+    "added_at": "2026-12-02T14:49:35.219201000+00:00",
     "software_user_id": "software_user_warehouse_operator_1",
     "c2_claims": 1,
     "c3_agreement": 1.0,
@@ -32,7 +33,7 @@
       "relationship": "SOFTWARE_USER_ROLE_TYPE_OF",
       "label": "Software_User_Role_Type",
       "value": "warehouse operator",
-      "quote": "warehouse operator role"
+      "quote": "Warehouse Operator 1 has the warehouse operator role in the Northwind Retail software system."
     }
   ],
   "references": [],

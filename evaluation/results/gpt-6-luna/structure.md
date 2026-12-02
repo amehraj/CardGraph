@@ -1,0 +1,48 @@
+# Identity and relationships (gpt-6-luna)
+
+## Identity
+
+| Card | Extracted name | Name ok | Extracted organisation | Organisation ok |
+|---|---|---|---|---|
+| hf_chronos_2 | Chronos-2 | yes | - | no |
+| hf_chronos_datasets | Chronos datasets | yes | - | no |
+| hf_deepseek_v4_pro | DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence | no | - | no |
+| hf_fineweb | 🍷 FineWeb | yes | HuggingFaceFW | yes |
+| hf_fleurs | FLEURS | yes | - | no |
+| hf_qwen3_0_6b | Qwen3-0.6B | yes | - | no |
+| kaggle_llama_3_2 | Llama 3.2 | yes | Meta | yes |
+| kaggle_perch | Perch | yes | Google | yes |
+| kaggle_segment_anything | Segment Anything | yes | Meta AI Research, FAIR | no |
+| mg_gemini_robotics_er_2 | Gemini Robotics ER 2 | yes | - | no |
+| ngc_audio2emotion | Audio2Emotion (A2E) | yes | NVIDIA | yes |
+| analyst_1 | Analyst 1 | yes | - | - |
+| customer_1 | Customer 1 | yes | - | - |
+| support_agent_1 | Support Agent 1 | yes | - | - |
+| sustainability_officer_1 | Sustainability Officer 1 | yes | - | - |
+| warehouse_operator_1 | Warehouse Operator 1 | yes | - | - |
+| biodiversity_monitor | Biodiversity Monitor | yes | - | - |
+| call_emotion_analyzer | Call Emotion Analyzer | yes | - | - |
+| customer_chat_service | Customer Chat Service | yes | - | - |
+| demand_forecasting_service | Demand Forecasting Service | yes | - | - |
+| operations_report_writer | Operations Report Writer | yes | - | - |
+| picking_robot_controller | Picking Robot Controller | yes | - | - |
+| shelf_image_inspector | Shelf Image Inspector | yes | - | - |
+
+## Relationships
+
+| Relationship | Gold | Found | Extracted | Correct | Precision | Recall |
+|---|---|---|---|---|---|---|
+| ACCESS_AI_MODEL | 7 | 6 | 6 | 6 | 1.0 | 0.86 |
+| ACCESS_DATA | 2 | 2 | 2 | 2 | 1.0 | 1.0 |
+| ASSIGNED_USER | 1 | 0 | 0 | 0 | - | 0.0 |
+| HAS_ACCESS | 9 | 9 | 9 | 9 | 1.0 | 1.0 |
+| HAS_FUNCTION | 14 | 14 | 15 | 14 | 0.93 | 1.0 |
+| SOFTWARE_USER_ROLE_TYPE_OF | 5 | 5 | 5 | 5 | 1.0 | 1.0 |
+| TRAINED_ON | 1 | 1 | 1 | 1 | 1.0 | 1.0 |
+| all | 39 | 37 | 38 | 37 | 0.97 | 0.95 |
+
+Differences:
+
+- operations_report_writer HAS_FUNCTION: extra write report
+- operations_report_writer ACCESS_AI_MODEL: missing hf_deepseek_v4_pro
+- customer_1 ASSIGNED_USER: missing support_agent_1

@@ -1,0 +1,100 @@
+{
+  "card_id": "hf_chronos_datasets",
+  "label": "Data",
+  "name": "Chronos datasets",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "chronos datasets",
+      "hf chronos datasets"
+    ],
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 0.5,
+    "source": "corpus/data/hf_chronos_datasets.md",
+    "c2_unsupported": 2,
+    "c3_run_failures": [],
+    "c3_flagged": [
+      "intended_use.use_types",
+      "intended_use.domains",
+      "risk.factors",
+      "risk.mitigation_types"
+    ],
+    "card_id": "hf_chronos_datasets",
+    "c2_unsupported_items": [
+      "intended_use.use_types: Training Chronos forecasting models | quote: used for training ... of the Chronos forecasting models",
+      "intended_use.use_types: Evaluating Chronos forecasting models | quote: used for ... evaluation of the Chronos forecasting models"
+    ],
+    "extraction_run_id": "b7b2d7be-78a9-4d9f-b1f9-5a5b555faac3",
+    "c2_unsupported_rate": 0.2,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:58:50.180759000+00:00",
+    "data_id": "data_hf_chronos_datasets",
+    "c2_claims": 8,
+    "c3_agreement": 0.545,
+    "name": "Chronos datasets",
+    "c1_new_terms": [
+      "intended_use.use_types: Training",
+      "intended_use.use_types: Evaluation",
+      "intended_use.domains: Time series forecasting",
+      "risk.factors: Some datasets are extremely large",
+      "risk.factors: Training-corpus timestamps are dummy values unrelated to original data",
+      "risk.mitigation_types: Loading large datasets from disk",
+      "risk.mitigation_types: Reading the largest datasets in streaming format"
+    ]
+  },
+  "claims": [
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Training",
+      "quote": "used for training"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_TYPE",
+      "label": "Use_Type",
+      "value": "Evaluation",
+      "quote": "and evaluation"
+    },
+    {
+      "relationship": "DATA_INTENDED_USE_DOMAIN",
+      "label": "Domain",
+      "value": "Time series forecasting",
+      "quote": "Time series datasets used for training and evaluation of the Chronos forecasting models."
+    },
+    {
+      "relationship": "DATA_INTENDED_USER",
+      "label": "User_Type",
+      "value": "Researcher",
+      "quote": "for your research"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Some datasets are extremely large",
+      "quote": "some datasets, such as subsets of WeatherBench, are extremely large (~100GB)"
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "Training-corpus timestamps are dummy values unrelated to original data",
+      "quote": "the timestamps contain dummy values that have no connection to the original data"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Loading large datasets from disk",
+      "quote": "we recommend either loading them from disk (files will be downloaded to disk, but won't be all loaded into memory)"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "Reading the largest datasets in streaming format",
+      "quote": "for the largest datasets like weatherbench_hourly_temperature, reading them in streaming format"
+    }
+  ],
+  "references": [],
+  "access_roles": []
+}

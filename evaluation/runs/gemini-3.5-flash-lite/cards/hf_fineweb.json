@@ -14,31 +14,39 @@
     "failed_sections": [],
     "c2_documented_fields": 0.75,
     "source": "corpus/data/hf_fineweb.md",
-    "c2_unsupported": 0,
+    "c2_unsupported": 2,
     "c3_run_failures": [],
     "c3_flagged": [
       "bias.mitigation_types",
-      "risk.factors"
+      "risk.factors",
+      "risk.mitigation_types"
     ],
     "card_id": "hf_fineweb",
-    "extraction_run_id": "72d8d3eb-0d67-4716-ab20-814c8cd06cb8",
-    "c2_unsupported_rate": 0.0,
+    "c2_unsupported_items": [
+      "risk.factors: presence of personally identifiable information (PII) | quote: despite our efforts, given that 🍷 FineWeb is sourced from the internet at large, it is very likely that some personable identifiable information (PII) will be present.",
+      "risk.mitigation_types: quality filtering using Gopher, C4, and custom heuristics | quote: Quality filtering ... Gopher Repetition / Quality ... C4 Quality filters except terminal_punct rule ... FineWeb custom filters, consisting of heuristics for removing list-like documents, documents with repeated lines and documents with likely wrong line formatting."
+    ],
+    "extraction_run_id": "cf9a1693-410f-4e81-b7ba-08af4388951a",
+    "c2_unsupported_rate": 0.133,
     "c3_k": 3,
-    "added_at": "2026-11-30T08:55:15.125377000+00:00",
+    "added_at": "2026-12-02T14:38:16.312738000+00:00",
     "data_id": "data_hf_fineweb",
-    "c2_claims": 10,
-    "c3_agreement": 0.545,
+    "c2_claims": 13,
+    "c3_agreement": 0.364,
     "name": "FineWeb",
     "c1_new_terms": [
       "intended_use.use_types: pretraining large language models",
       "intended_use.domains: large language model pretraining",
       "bias.bias_types: harmful biases typically present in the web",
-      "bias.mitigation_types: URL-level filtering for NSFW and toxic content",
-      "risk.factors: harmful biases present in the web",
-      "risk.factors: toxic or harmful content",
-      "risk.factors: presence of personally identifiable information (PII)",
-      "risk.mitigation_types: anonymization of email addresses and public IP addresses",
-      "risk.mitigation_types: URL-level filtering for NSFW and toxic content"
+      "bias.mitigation_types: filtering on the URL level to minimize NSFW and toxic content",
+      "risk.factors: presence of toxic or harmful content and biases sourced from the web",
+      "risk.factors: presence of personally identifiable information (PII) from the internet",
+      "risk.factors: lack of prevalent code content",
+      "risk.mitigation_types: URL filtering using block-lists and subword detection",
+      "risk.mitigation_types: language filtering",
+      "risk.mitigation_types: quality filtering",
+      "risk.mitigation_types: MinHash deduplication",
+      "risk.mitigation_types: PII anonymization for email and public IP addresses"
     ]
   },
   "claims": [
@@ -64,43 +72,61 @@
       "relationship": "DATA_BIAS_TYPE",
       "label": "Bias_Type",
       "value": "harmful biases typically present in the web",
-      "quote": "harmful biases typically present in it may be reproduced on our dataset."
+      "quote": "any harmful biases typically present in it may be reproduced on our dataset."
     },
     {
       "relationship": "DATA_BIAS_MITIGATION_TYPE",
       "label": "Mitigation_Type",
-      "value": "URL-level filtering for NSFW and toxic content",
-      "quote": "employing filtering on the URL level."
-    },
-    {
-      "relationship": "DATA_RISK_FACTOR",
-      "label": "Factor",
-      "value": "harmful biases present in the web",
-      "quote": "As 🍷 FineWeb was sourced from the web as a whole, any harmful biases typically present in it may be reproduced on our dataset."
-    },
-    {
-      "relationship": "DATA_RISK_FACTOR",
-      "label": "Factor",
-      "value": "toxic or harmful content",
-      "quote": "there are still a significant number of documents present in the final dataset that could be considered toxic or contain harmful content."
-    },
-    {
-      "relationship": "DATA_RISK_FACTOR",
-      "label": "Factor",
-      "value": "presence of personally identifiable information (PII)",
-      "quote": "it is very likely that some personable identifiable information (PII) will be present."
-    },
-    {
-      "relationship": "DATA_RISK_MITIGATION_TYPE",
-      "label": "Mitigation_Type",
-      "value": "URL-level filtering for NSFW and toxic content",
+      "value": "filtering on the URL level to minimize NSFW and toxic content",
       "quote": "Efforts were made to minimize the amount of NSFW and toxic content present in the dataset by employing filtering on the URL level."
     },
     {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "presence of toxic or harmful content and biases sourced from the web",
+      "quote": "there are still a significant number of documents present in the final dataset that could be considered toxic or contain harmful content. As 🍷 FineWeb was sourced from the web as a whole, any harmful biases typically present in it may be reproduced on our dataset."
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "presence of personally identifiable information (PII) from the internet",
+      "quote": "given that 🍷 FineWeb is sourced from the internet at large, it is very likely that some personable identifiable information (PII) will be present."
+    },
+    {
+      "relationship": "DATA_RISK_FACTOR",
+      "label": "Factor",
+      "value": "lack of prevalent code content",
+      "quote": "As a consequence of some of the filtering steps applied, it is likely that code content is not prevalent in our dataset."
+    },
+    {
       "relationship": "DATA_RISK_MITIGATION_TYPE",
       "label": "Mitigation_Type",
-      "value": "anonymization of email addresses and public IP addresses",
-      "quote": "We anonymize email addresses and public IP addresses."
+      "value": "quality filtering",
+      "quote": "Quality filtering\n    1. Gopher Repetition / Quality\n    2. C4 Quality filters except terminal_punct rule\n    3. FineWeb custom filters, consisting of heuristics for removing list-like documents, documents with repeated lines and documents with likely wrong line formatting."
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "MinHash deduplication",
+      "quote": "MinHash deduplication with each crawl deduplicated individually (5-grams, 14x8 hash functions)"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "PII anonymization for email and public IP addresses",
+      "quote": "PII Formatting to anonymize email and public IP addresses"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "URL filtering using block-lists and subword detection",
+      "quote": "Url Filtering, removing documents originating from Malicious and NSFW websites, using both block-list as well as subwords detection"
+    },
+    {
+      "relationship": "DATA_RISK_MITIGATION_TYPE",
+      "label": "Mitigation_Type",
+      "value": "language filtering",
+      "quote": "FastText LanguageFilter, removing any document with en language score lower than 0.65"
     }
   ],
   "references": [],

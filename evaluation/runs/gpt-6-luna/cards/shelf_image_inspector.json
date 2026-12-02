@@ -1,0 +1,58 @@
+{
+  "card_id": "shelf_image_inspector",
+  "label": "Software_Component",
+  "name": "Shelf Image Inspector",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "openai/gpt-6-luna",
+    "template_version": "v2",
+    "aliases": [
+      "shelf image inspector"
+    ],
+    "software_component_id": "software_component_shelf_image_inspector",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/shelf_image_inspector.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "shelf_image_inspector",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "32a93a64380d4b45986e5b967792be0f",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T16:08:39.606723000+00:00",
+    "c2_claims": 4,
+    "c3_agreement": 1.0,
+    "name": "Shelf Image Inspector",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Change Status",
+      "quote": "change status step"
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "kaggle_segment_anything",
+      "quote": "the Segment Anything model"
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "warehouse operator",
+      "quote": "warehouse operator role"
+    }
+  ]
+}

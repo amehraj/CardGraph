@@ -9,13 +9,13 @@ import json
 import sys
 from pathlib import Path
 
-from evaluation.score import field_of
+from evaluation.score import field_of, gold_cards
 
 HERE = Path(__file__).resolve().parent
 
 
 def report(run_name: str):
-    golds = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "gold").glob("*.json"))]
+    golds = gold_cards()
     fields = list(golds[0]["fields"])
     cards_dir = HERE / "runs" / run_name / "cards"
     head = "| Field | " + " | ".join(g["card_id"] for g in golds) + " | Cards documenting it |"

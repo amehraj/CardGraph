@@ -1,0 +1,13 @@
+id,provision,mode,asof,status,expected_status,verdict_correct
+R1,"AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",systems,2026-07-01,NOT_MET,NOT_MET,True
+R1-early,"AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",systems,2026-03-01,MET,NOT_DOCUMENTED,False
+R2,GDPR Art. 32(1)(a),systems,2026-07-01,MET,MET,True
+R3,AI Act Art. 26(2),systems,2026-07-01,MET,MET,True
+R4,AI Act Art. 10(2)(f),systems,2026-07-01,NOT_MET,NOT_MET,True
+R5,AI Act Art. 13(3)(b),catalog,,NOT_MET,NOT_DOCUMENTED,False
+R6,AI Act Art. 26(2),systems,2026-07-01,MET,MET,True
+R6-early,AI Act Art. 26(2),systems,2026-03-01,NO_MATCH,NO_MATCH,True
+R7,GDPR Art. 7(1),systems,2026-07-01,NOT_MET,NOT_MET,True
+R8,AI Act Art. 9(2)(d),catalog,,MET,MET,True
+R9,AI Act Art. 10(3),catalog,,NOT_MET,NOT_MET,True
+R10,AI Act Art. 26(1),systems,2026-07-01,NOT_MET,NOT_MET,True

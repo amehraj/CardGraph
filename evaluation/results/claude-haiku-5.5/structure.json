@@ -1,0 +1,220 @@
+{
+  "names_correct": "22/23",
+  "organizations_correct": "9/11",
+  "relationships": {
+    "HAS_ACCESS": {
+      "gold": 9,
+      "found": 9,
+      "extracted": 9,
+      "correct": 9
+    },
+    "HAS_FUNCTION": {
+      "gold": 14,
+      "found": 14,
+      "extracted": 14,
+      "correct": 14
+    },
+    "ACCESS_AI_MODEL": {
+      "gold": 7,
+      "found": 7,
+      "extracted": 7,
+      "correct": 7
+    },
+    "ACCESS_DATA": {
+      "gold": 2,
+      "found": 2,
+      "extracted": 2,
+      "correct": 2
+    },
+    "SOFTWARE_USER_ROLE_TYPE_OF": {
+      "gold": 5,
+      "found": 5,
+      "extracted": 5,
+      "correct": 5
+    },
+    "ASSIGNED_USER": {
+      "gold": 1,
+      "found": 0,
+      "extracted": 0,
+      "correct": 0
+    },
+    "TRAINED_ON": {
+      "gold": 1,
+      "found": 1,
+      "extracted": 1,
+      "correct": 1
+    }
+  },
+  "relationships_total": {
+    "gold": 39,
+    "found": 38,
+    "extracted": 38,
+    "correct": 38
+  },
+  "differences": [
+    "- customer_1 ASSIGNED_USER: missing support_agent_1"
+  ],
+  "identity": [
+    {
+      "card_id": "hf_chronos_2",
+      "name": "Chronos-2",
+      "name_ok": true,
+      "organization": "Amazon",
+      "organization_ok": true
+    },
+    {
+      "card_id": "hf_chronos_datasets",
+      "name": "Chronos datasets",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": false
+    },
+    {
+      "card_id": "hf_deepseek_v4_pro",
+      "name": "DeepSeek-V4",
+      "name_ok": false,
+      "organization": "DeepSeek",
+      "organization_ok": true
+    },
+    {
+      "card_id": "hf_fineweb",
+      "name": "🍷 FineWeb",
+      "name_ok": true,
+      "organization": "HuggingFaceFW",
+      "organization_ok": true
+    },
+    {
+      "card_id": "hf_fleurs",
+      "name": "FLEURS",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": false
+    },
+    {
+      "card_id": "hf_qwen3_0_6b",
+      "name": "Qwen3-0.6B",
+      "name_ok": true,
+      "organization": "Qwen",
+      "organization_ok": true
+    },
+    {
+      "card_id": "kaggle_llama_3_2",
+      "name": "Llama 3.2",
+      "name_ok": true,
+      "organization": "Meta",
+      "organization_ok": true
+    },
+    {
+      "card_id": "kaggle_perch",
+      "name": "Perch (google/bird-vocalization-classifier)",
+      "name_ok": true,
+      "organization": "Google",
+      "organization_ok": true
+    },
+    {
+      "card_id": "kaggle_segment_anything",
+      "name": "Segment Anything",
+      "name_ok": true,
+      "organization": "Meta",
+      "organization_ok": true
+    },
+    {
+      "card_id": "mg_gemini_robotics_er_2",
+      "name": "Gemini Robotics ER 2",
+      "name_ok": true,
+      "organization": "Google",
+      "organization_ok": true
+    },
+    {
+      "card_id": "ngc_audio2emotion",
+      "name": "Audio2Emotion (A2E)",
+      "name_ok": true,
+      "organization": "NVIDIA",
+      "organization_ok": true
+    },
+    {
+      "card_id": "analyst_1",
+      "name": "Analyst 1",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "customer_1",
+      "name": "Customer 1",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "support_agent_1",
+      "name": "Support Agent 1",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "sustainability_officer_1",
+      "name": "Sustainability Officer 1",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "warehouse_operator_1",
+      "name": "Warehouse Operator 1",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "biodiversity_monitor",
+      "name": "Biodiversity Monitor",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "call_emotion_analyzer",
+      "name": "Call Emotion Analyzer",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "customer_chat_service",
+      "name": "Customer Chat Service",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "demand_forecasting_service",
+      "name": "Demand Forecasting Service",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "operations_report_writer",
+      "name": "Operations Report Writer",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "picking_robot_controller",
+      "name": "Picking Robot Controller",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    },
+    {
+      "card_id": "shelf_image_inspector",
+      "name": "Shelf Image Inspector",
+      "name_ok": true,
+      "organization": null,
+      "organization_ok": null
+    }
+  ]
+}

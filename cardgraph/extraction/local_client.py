@@ -23,6 +23,7 @@ import time
 from collections import deque
 from typing import Any, Callable, Deque, Dict, Optional
 
+import jsonschema
 import openai
 from openai import OpenAI
 
@@ -93,7 +94,33 @@ def _create(client: OpenAI, sleep: Callable[[float], None] = time.sleep, **reque
             sleep(hint if hint is not None else min(2 ** attempt, 60))
 
 
-def extract_structured(
+def extract_structured(system_prompt: str, user_prompt: str, tool_input_schema: Dict[str, Any],
+                       tool_name: str = "emit_extraction", temperature: float = 0.0,
+                       prior_error: Optional[str] = None) -> Dict[str, Any]:
+    """The tool call's arguments, checked for their shape: every top-level field of the tool's input schema present
+    with its JSON type (list, object, string). A model can break that shape (seen with Claude Haiku 5.5: a list field
+    returned as a string holding the rest of the JSON); the call is then repeated with the error, at most
+    MAX_REPAIR_RETRIES times, and arguments still out of shape raise, so the caller records a failed section instead
+    of reading malformed data. Deviations inside the items (a list as a value, a missing quote) are left to the
+    extractor, which tolerates them on purpose."""
+    validator = jsonschema.Draft202012Validator(_shape(tool_input_schema))
+    for _ in range(config.MAX_REPAIR_RETRIES + 1):
+        args = _call_tool(system_prompt, user_prompt, tool_input_schema, tool_name, temperature, prior_error)
+        errors = [f"{'/'.join(map(str, e.path)) or '(root)'}: {e.message[:200]}" for e in validator.iter_errors(args)]
+        if not errors:
+            return args
+        prior_error = "; ".join(errors[:5])
+    raise RuntimeError(f"tool arguments do not match the schema after {config.MAX_REPAIR_RETRIES} repairs: {prior_error}")
+
+
+def _shape(schema: Dict[str, Any]) -> Dict[str, Any]:
+    """The top level of an object schema: its required fields and each field's JSON type only."""
+    props = schema.get("properties", {})
+    return {"type": "object", "required": schema.get("required", []),
+            "properties": {name: {"type": p["type"]} for name, p in props.items() if "type" in p}}
+
+
+def _call_tool(
     system_prompt: str,
     user_prompt: str,
     tool_input_schema: Dict[str, Any],
@@ -135,13 +162,14 @@ def extract_structured(
     # error the caller should see rather than silently swallow.
     last_message = None
     for attempt in range(2):
+        sampling = {"temperature": temperature} if config.LOCAL_MODEL_SEND_TEMPERATURE else {}
         response = _create(
             client,
             model=config.LOCAL_MODEL_NAME,
-            temperature=temperature,
             messages=messages,
             tools=tools,
             tool_choice=tool_choice,
+            **sampling,
         )
         message = response.choices[0].message
         if message.tool_calls:

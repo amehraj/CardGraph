@@ -1,0 +1,58 @@
+{
+  "card_id": "picking_robot_controller",
+  "label": "Software_Component",
+  "name": "Picking Robot Controller",
+  "organization": null,
+  "properties": {
+    "model_snapshot": "anthropic/claude-haiku-5.5",
+    "template_version": "v2",
+    "aliases": [
+      "picking robot controller"
+    ],
+    "software_component_id": "software_component_picking_robot_controller",
+    "c1_valid": true,
+    "failed_sections": [],
+    "c2_documented_fields": 1.0,
+    "source": "corpus/software_component/picking_robot_controller.txt",
+    "c2_unsupported": 0,
+    "c3_run_failures": [],
+    "c3_flagged": [],
+    "card_id": "picking_robot_controller",
+    "c2_unsupported_items": [],
+    "extraction_run_id": "c16d52a4297d47ac96f23c8c108fb916",
+    "c2_unsupported_rate": 0.0,
+    "c3_k": 3,
+    "added_at": "2026-12-02T15:30:14.929447000+00:00",
+    "c2_claims": 4,
+    "c3_agreement": 0.667,
+    "name": "Picking Robot Controller",
+    "c1_new_terms": []
+  },
+  "claims": [
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Use AI Model",
+      "quote": "This component's function is to use ai model"
+    },
+    {
+      "relationship": "HAS_FUNCTION",
+      "label": "Function_Type",
+      "value": "Execute API",
+      "quote": "It also performs an execute api\nstep that sends the planned steps to the robot control interface."
+    }
+  ],
+  "references": [
+    {
+      "relationship": "ACCESS_AI_MODEL",
+      "target": "mg_gemini_robotics_er_2",
+      "quote": "The component accesses the Gemini Robotics-ER 2 model."
+    }
+  ],
+  "access_roles": [
+    {
+      "role": "warehouse operator",
+      "quote": "It is accessible to users with the warehouse operator role."
+    }
+  ]
+}
