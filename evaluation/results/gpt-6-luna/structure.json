@@ -2,6 +2,12 @@
   "names_correct": "22/23",
   "organizations_correct": "4/11",
   "relationships": {
+    "ACCESS_AI_MODEL": {
+      "gold": 7,
+      "found": 6,
+      "extracted": 6,
+      "correct": 6
+    },
     "HAS_ACCESS": {
       "gold": 9,
       "found": 9,
@@ -13,12 +19,6 @@
       "found": 14,
       "extracted": 15,
       "correct": 14
-    },
-    "ACCESS_AI_MODEL": {
-      "gold": 7,
-      "found": 6,
-      "extracted": 6,
-      "correct": 6
     },
     "ACCESS_DATA": {
       "gold": 2,
@@ -51,9 +51,35 @@
     "extracted": 38,
     "correct": 37
   },
+  "groups": {
+    "Software_Component values (functions, access roles)": {
+      "gold": 23,
+      "found": 23,
+      "extracted": 24,
+      "correct": 23
+    },
+    "Software_User values (roles)": {
+      "gold": 5,
+      "found": 5,
+      "extracted": 5,
+      "correct": 5
+    },
+    "References between cards": {
+      "gold": 11,
+      "found": 9,
+      "extracted": 9,
+      "correct": 9
+    },
+    "Attribute values, all cards (real cards from summary.json)": {
+      "gold": 99,
+      "found": 91,
+      "extracted": 247,
+      "correct": 205
+    }
+  },
   "differences": [
-    "- operations_report_writer HAS_FUNCTION: extra write report",
     "- operations_report_writer ACCESS_AI_MODEL: missing hf_deepseek_v4_pro",
+    "- operations_report_writer HAS_FUNCTION: extra write report",
     "- customer_1 ASSIGNED_USER: missing support_agent_1"
   ],
   "identity": [

@@ -41,8 +41,17 @@
 | TRAINED_ON | 1 | 1 | 1 | 1 | 1.0 | 1.0 |
 | all | 39 | 37 | 38 | 37 | 0.97 | 0.95 |
 
+## By group
+
+| Group | Gold | Found | Extracted | Correct | Precision | Recall |
+|---|---|---|---|---|---|---|
+| Software_Component values (functions, access roles) | 23 | 23 | 24 | 23 | 0.96 | 1.0 |
+| Software_User values (roles) | 5 | 5 | 5 | 5 | 1.0 | 1.0 |
+| References between cards | 11 | 9 | 9 | 9 | 1.0 | 0.82 |
+| Attribute values, all cards (real cards from summary.json) | 99 | 91 | 247 | 205 | 0.83 | 0.92 |
+
 Differences:
 
-- operations_report_writer HAS_FUNCTION: extra write report
 - operations_report_writer ACCESS_AI_MODEL: missing hf_deepseek_v4_pro
+- operations_report_writer HAS_FUNCTION: extra write report
 - customer_1 ASSIGNED_USER: missing support_agent_1

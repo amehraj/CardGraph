@@ -95,7 +95,7 @@
   },
   {
     "id": "R5",
-    "provision": "AI Act Art. 13(3)(b)",
+    "provision": "AI Act Art. 13(3)(b)(v)",
     "mode": "catalog",
     "asof": null,
     "status": "NOT_MET",
@@ -179,7 +179,7 @@
   },
   {
     "id": "R9",
-    "provision": "AI Act Art. 10(3)",
+    "provision": "AI Act Art. 3(32), 10(1)",
     "mode": "catalog",
     "asof": null,
     "status": "NOT_MET",
@@ -202,7 +202,7 @@
   },
   {
     "id": "R10",
-    "provision": "AI Act Art. 26(1)",
+    "provision": "AI Act Art. 26(1), 13(3)(b)(iii)",
     "mode": "systems",
     "asof": "2026-07-01",
     "status": "NOT_MET",

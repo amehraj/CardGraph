@@ -11,11 +11,16 @@ omits it); gold-item decisions are per run. Comparison of the three runs: `evalu
 
 ## RQ1: transformation
 
+Every card type has gold values; real cards from `summary.json`, component and user cards and the all-card total from the "By group" table of `structure.md` (authored values matched exactly). GPT-6 luna added "write report" as a function of the Operations Report Writer (exact match counts it wrong; it restates the use of the model; C3 flagged that field) and missed that component's reference to DeepSeek-V4-Pro.
+
 | Scope | Gold | Found | Extracted | Correct | P | R | F1 |
 |---|---|---|---|---|---|---|---|
 | All real cards (11) | 71 | 63 | 218 | 177 | 0.81 | 0.89 | 0.85 |
 | AI model cards (8) | 52 | 44 | 163 | 137 | 0.84 | 0.85 | 0.84 |
 | Data cards (3) | 19 | 19 | 55 | 40 | 0.73 | 1.00 | 0.84 |
+| Software component cards (7): functions, access roles | 23 | 23 | 24 | 23 | 0.96 | 1.00 | 0.98 |
+| Software user cards (5): roles | 5 | 5 | 5 | 5 | 1.00 | 1.00 | 1.00 |
+| All cards (23) | 99 | 91 | 247 | 205 | 0.83 | 0.92 | 0.87 |
 
 Errors: section headings of NVIDIA's Model Card++ read as risk factors (Audio2Emotion), catalogue task tags read as intended uses (Gemini Robotics: generation, extraction, recognition), evaluation tasks read as uses (Perch), biases of methods the authors avoided read as dataset biases or risks (FineWeb), inferred intended users (user types P 0.30). 25 values in fields the gold says the card does not address.
 

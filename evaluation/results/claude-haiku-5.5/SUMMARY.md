@@ -11,11 +11,16 @@ omits it); gold-item decisions are per run. Comparison of the three runs: `evalu
 
 ## RQ1: transformation
 
+Every card type has gold values; real cards from `summary.json`, component and user cards and the all-card total from the "By group" table of `structure.md` (authored values matched exactly). No error.
+
 | Scope | Gold | Found | Extracted | Correct | P | R | F1 |
 |---|---|---|---|---|---|---|---|
 | All real cards (11) | 71 | 66 | 235 | 158 | 0.67 | 0.93 | 0.78 |
 | AI model cards (8) | 52 | 47 | 181 | 121 | 0.67 | 0.90 | 0.77 |
 | Data cards (3) | 19 | 19 | 54 | 37 | 0.69 | 1.00 | 0.81 |
+| Software component cards (7): functions, access roles | 23 | 23 | 23 | 23 | 1.00 | 1.00 | 1.00 |
+| Software user cards (5): roles | 5 | 5 | 5 | 5 | 1.00 | 1.00 | 1.00 |
+| All cards (23) | 99 | 94 | 263 | 186 | 0.71 | 0.95 | 0.81 |
 
 Haiku extracts the most values and finds almost every gold item, but many values are in the wrong field or not stated: safety measures recorded as bias mitigations (Llama 3.2; bias mitigations P 0.12), limitations recorded as bias types (Perch, FLEURS; P 0.33), deployment and usage instructions read as intended uses, intended users inferred from usage or access text (user types P 0.20). 51 values in fields the gold says the card does not address. One of three runs of Qwen3-0.6B's intended-use section failed after two shape repairs and was left out of the vote.
 

@@ -1,4 +1,4 @@
-"""Draft the extraction gold set for the evaluation.
+"""Build the extraction gold set for the real cards.
 
 Model cards: mapped from the hand-typed structured versions of the same cards made in the earlier
 model-card-to-ODRL study (../model-card-odrl-converter/evaluation/src/corpus/<id>.json), field by field
@@ -7,7 +7,8 @@ means the card does not address it; any value extracted there counts as invented
 
 Data cards: written here by hand from the card text (no earlier structured version exists).
 
-The output in evaluation/gold/ is a draft: the owner spot-checks it before it is used.
+The files in evaluation/gold/ are the gold used in the evaluation; they were not revised after seeing the model
+output. Rerunning this script needs the earlier study's corpus next to this repository and overwrites them.
 Usage: .venv/bin/python -m evaluation.build_gold
 """
 import json
@@ -102,7 +103,7 @@ def main() -> None:
     out.mkdir(exist_ok=True)
     docs = [model_gold(c, s) for c, s in MODEL_CARDS.items()] + [data_gold(c, v) for c, v in DATA_CARDS.items()]
     for doc in docs:
-        doc["status"] = "draft, to be spot-checked by the owner"
+        doc["status"] = "built by build_gold.py; not revised after seeing the model output"
         (out / f"{doc['card_id']}.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     total = sum(len(v) for d in docs for v in d["fields"].values())
     print(f"wrote {len(docs)} gold cards, {total} gold items, to {out}")

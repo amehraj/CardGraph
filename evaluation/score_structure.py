@@ -2,7 +2,10 @@
 
 Relationships: functions, access roles, accessed models and data, user roles and assigned user of the authored
 cards, and training-data links of the real model cards. A relationship counts when its type and target match exactly
-(values ignoring case). Writes evaluation/results/<run>/structure.json and structure.md.
+(values ignoring case). The relationships are also grouped by what they are: the attribute values of the software
+component cards (functions, access roles) and of the software user cards (roles), and the references between cards.
+If evaluation.score has been run first, the attribute values of all cards (real cards from summary.json plus the
+component and user values) are totalled as well. Writes evaluation/results/<run>/structure.json and structure.md.
 Usage: .venv/bin/python -m evaluation.score_structure <run-name>
 """
 import json
@@ -13,6 +16,19 @@ from pathlib import Path
 from cardgraph.cards import _name_form
 
 HERE = Path(__file__).resolve().parent
+KEYS = ("gold", "found", "extracted", "correct")
+# Relationships by what they are: attribute values of the authored card types, and references between cards.
+GROUPS = {
+    "Software_Component values (functions, access roles)": ("HAS_FUNCTION", "HAS_ACCESS"),
+    "Software_User values (roles)": ("SOFTWARE_USER_ROLE_TYPE_OF",),
+    "References between cards": ("ACCESS_AI_MODEL", "ACCESS_DATA", "ASSIGNED_USER", "TRAINED_ON"),
+}
+
+
+def _pr(t):
+    p = t["correct"] / t["extracted"] if t["extracted"] else None
+    r = t["found"] / t["gold"] if t["gold"] else None
+    return p, r
 
 
 def _relations(card):
@@ -51,8 +67,8 @@ def score(run_name):
         if not c:
             continue
         got = _relations(c)
-        for rel in set(g) | {r for r in got if r in {"HAS_FUNCTION", "HAS_ACCESS", "ACCESS_AI_MODEL", "ACCESS_DATA",
-                                                       "SOFTWARE_USER_ROLE_TYPE_OF", "ASSIGNED_USER", "TRAINED_ON"}}:
+        for rel in sorted(set(g) | {r for r in got if r in {"HAS_FUNCTION", "HAS_ACCESS", "ACCESS_AI_MODEL", "ACCESS_DATA",
+                                                              "SOFTWARE_USER_ROLE_TYPE_OF", "ASSIGNED_USER", "TRAINED_ON"}}):
             want = {v.lower() if rel in ("HAS_FUNCTION", "HAS_ACCESS", "SOFTWARE_USER_ROLE_TYPE_OF") else v for v in g.get(rel, [])}
             have = got.get(rel, set())
             t = per_type[rel]
@@ -64,19 +80,33 @@ def score(run_name):
                 details.append(f"- {cid} {rel}: missing {v}")
             for v in sorted(have - want):
                 details.append(f"- {cid} {rel}: extra {v}")
-    total = {k: sum(t[k] for t in per_type.values()) for k in ("gold", "found", "extracted", "correct")}
-    lines += ["", "## Relationships", "", "| Relationship | Gold | Found | Extracted | Correct | Precision | Recall |",
-              "|---|---|---|---|---|---|---|"]
-    for rel, t in sorted(per_type.items()) + [("all", total)]:
-        p = t["correct"] / t["extracted"] if t["extracted"] else None
-        r = t["found"] / t["gold"] if t["gold"] else None
-        lines.append(f"| {rel} | {t['gold']} | {t['found']} | {t['extracted']} | {t['correct']} | "
-                     f"{'-' if p is None else round(p, 2)} | {'-' if r is None else round(r, 2)} |")
+    total = {k: sum(t[k] for t in per_type.values()) for k in KEYS}
+    groups = {name: {k: sum(per_type[r][k] for r in rels if r in per_type) for k in KEYS} for name, rels in GROUPS.items()}
+    real_file = HERE / "results" / run_name / "summary.json"
+    if real_file.exists():
+        real = json.loads(real_file.read_text(encoding="utf-8"))["totals"]["all"]
+        real = {"gold": real["gold"], "found": real["gold_found"], "extracted": real["extracted"],
+                "correct": real["tp_extracted"]}
+        authored = [groups[n] for n in GROUPS if not n.startswith("References")]
+        groups["Attribute values, all cards (real cards from summary.json)"] = {
+            k: real[k] + sum(g[k] for g in authored) for k in KEYS}
+
+    def table(title, first, items):
+        out = ["", f"## {title}", "", f"| {first} | Gold | Found | Extracted | Correct | Precision | Recall |",
+               "|---|---|---|---|---|---|---|"]
+        for name, t in items:
+            p, r = _pr(t)
+            out.append(f"| {name} | {t['gold']} | {t['found']} | {t['extracted']} | {t['correct']} | "
+                       f"{'-' if p is None else round(p, 2)} | {'-' if r is None else round(r, 2)} |")
+        return out
+
+    lines += table("Relationships", "Relationship", sorted(per_type.items()) + [("all", total)])
+    lines += table("By group", "Group", list(groups.items()))
     lines += ["", "Differences:", ""] + (details or ["- none"])
     names = sum(i["name_ok"] for i in ident)
     orgs = [i["organization_ok"] for i in ident if i["organization_ok"] is not None]
     summary = {"names_correct": f"{names}/{len(ident)}", "organizations_correct": f"{sum(orgs)}/{len(orgs)}",
-               "relationships": dict(per_type), "relationships_total": total, "differences": details, "identity": ident}
+               "relationships": dict(per_type), "relationships_total": total, "groups": groups, "differences": details, "identity": ident}
     out = HERE / "results" / run_name
     out.mkdir(parents=True, exist_ok=True)
     (out / "structure.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

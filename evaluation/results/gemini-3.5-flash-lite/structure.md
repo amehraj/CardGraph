@@ -41,6 +41,15 @@
 | TRAINED_ON | 1 | 1 | 1 | 1 | 1.0 | 1.0 |
 | all | 39 | 37 | 37 | 37 | 1.0 | 0.95 |
 
+## By group
+
+| Group | Gold | Found | Extracted | Correct | Precision | Recall |
+|---|---|---|---|---|---|---|
+| Software_Component values (functions, access roles) | 23 | 22 | 22 | 22 | 1.0 | 0.96 |
+| Software_User values (roles) | 5 | 5 | 5 | 5 | 1.0 | 1.0 |
+| References between cards | 11 | 10 | 10 | 10 | 1.0 | 0.91 |
+| Attribute values, all cards (real cards from summary.json) | 99 | 72 | 159 | 136 | 0.86 | 0.73 |
+
 Differences:
 
 - biodiversity_monitor HAS_FUNCTION: missing insert record

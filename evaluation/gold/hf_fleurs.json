@@ -41,5 +41,5 @@
     ],
     "risk.mitigation_types": []
   },
-  "status": "draft, to be spot-checked by the owner"
+  "status": "built by build_gold.py; not revised after seeing the model output"
 }
