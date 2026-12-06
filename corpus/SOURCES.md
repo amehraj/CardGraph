@@ -11,17 +11,15 @@ Documentation only; no code reads this file.
 
 ## Real cards in `raw/`
 
-The ten model cards come from an earlier ODRL study
+The eight model cards come from an earlier ODRL study
 (`../model-card-odrl-converter/evaluation/src/corpus/`, which also holds hand-typed structured
-versions of the same ten cards, usable later as extraction gold). "Captured" is when the text was saved.
+versions of the same cards, used as the extraction gold of the model cards: `evaluation/gold/`). "Captured" is when the text was saved.
 
 | File | Source | Captured |
 |---|---|---|
 | `hf_amazon_chronos-2.md` | https://huggingface.co/amazon/chronos-2 | 2026-10-06 |
 | `hf_deepseek-ai_DeepSeek-V4-Pro.md` | https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro | 2026-10-16 |
-| `hf_intfloat_multilingual-e5-small.md` | https://huggingface.co/intfloat/multilingual-e5-small | 2026-10-06 |
 | `hf_Qwen_Qwen3-0.6B.md` | https://huggingface.co/Qwen/Qwen3-0.6B | 2026-10-06 |
-| `hf_Tongyi-MAI_Z-Image-Turbo.md` | https://huggingface.co/Tongyi-MAI/Z-Image-Turbo | 2026-10-06 |
 | `kaggle_metaresearch_llama-3.2.md` | https://www.kaggle.com/models/metaresearch/llama-3.2 | 2026-10-29 |
 | `kaggle_google_perch.md` | https://www.kaggle.com/models/google/bird-vocalization-classifier | 2026-10-29 (page now describes Perch 2.0) |
 | `kaggle_metaresearch_segment-anything.md` | https://www.kaggle.com/models/metaresearch/segment-anything | 2026-10-29 |

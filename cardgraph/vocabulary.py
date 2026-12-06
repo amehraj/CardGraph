@@ -15,8 +15,8 @@ An extracted value is resolved in this order; the first hit wins:
 Steps 1-2 run inside extraction (match_reference); step 3 when the card is written
 (match_known). The graph's value nodes are not consulted: every written value is also
 learned, so the learned file is the one record of known values, and a reload matches
-as the previous load did even after the graph was emptied (owner, 2026-11-15; before,
-graph values were step 3). Nothing is ever deleted: an unknown value is kept.
+as the previous load did even after the graph was emptied (before 2026-11-15, graph
+values were step 3). Nothing is ever deleted: an unknown value is kept.
 
 Card JSON Schemas name their vocabulary with "x-vocab" / "x-vocab-nullable"
 markers; load_card_schema() turns them into strings. Every vocabulary is open: a

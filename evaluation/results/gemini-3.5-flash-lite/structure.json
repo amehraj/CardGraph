@@ -8,17 +8,17 @@
       "extracted": 7,
       "correct": 7
     },
-    "HAS_FUNCTION": {
-      "gold": 14,
-      "found": 13,
-      "extracted": 13,
-      "correct": 13
-    },
     "HAS_ACCESS": {
       "gold": 9,
       "found": 9,
       "extracted": 9,
       "correct": 9
+    },
+    "HAS_FUNCTION": {
+      "gold": 14,
+      "found": 13,
+      "extracted": 13,
+      "correct": 13
     },
     "ACCESS_DATA": {
       "gold": 2,
@@ -50,6 +50,32 @@
     "found": 37,
     "extracted": 37,
     "correct": 37
+  },
+  "groups": {
+    "Software_Component values (functions, access roles)": {
+      "gold": 23,
+      "found": 22,
+      "extracted": 22,
+      "correct": 22
+    },
+    "Software_User values (roles)": {
+      "gold": 5,
+      "found": 5,
+      "extracted": 5,
+      "correct": 5
+    },
+    "References between cards": {
+      "gold": 11,
+      "found": 10,
+      "extracted": 10,
+      "correct": 10
+    },
+    "Attribute values, all cards (real cards from summary.json)": {
+      "gold": 99,
+      "found": 72,
+      "extracted": 159,
+      "correct": 136
+    }
   },
   "differences": [
     "- biodiversity_monitor HAS_FUNCTION: missing insert record",

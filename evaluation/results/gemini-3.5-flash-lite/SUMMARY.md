@@ -11,11 +11,16 @@ omits it); gold-item decisions are per run. Comparison of the three runs: `evalu
 
 ## RQ1: transformation
 
+Every card type has gold values; real cards from `summary.json`, component and user cards and the all-card total from the "By group" table of `structure.md` (authored values matched exactly). Gemini missed the Biodiversity Monitor's insert record step: C2 dropped it because its quote ("inserts record step") is not the card's wording.
+
 | Scope | Gold | Found | Extracted | Correct | P | R | F1 |
 |---|---|---|---|---|---|---|---|
 | All real cards (11) | 71 | 45 | 132 | 109 | 0.83 | 0.63 | 0.72 |
 | AI model cards (8) | 52 | 32 | 111 | 93 | 0.84 | 0.62 | 0.71 |
 | Data cards (3) | 19 | 13 | 21 | 16 | 0.76 | 0.68 | 0.72 |
+| Software component cards (7): functions, access roles | 23 | 22 | 22 | 22 | 1.00 | 0.96 | 0.98 |
+| Software user cards (5): roles | 5 | 5 | 5 | 5 | 1.00 | 1.00 | 1.00 |
+| All cards (23) | 99 | 72 | 159 | 136 | 0.86 | 0.73 | 0.79 |
 
 Errors: deployment options read as intended uses (Chronos-2), data processing steps read as risk mitigations (FineWeb), evaluation tasks read as intended uses (Perch), inferred intended users (Segment Anything, Qwen3-0.6B, Llama 3.2). No value at all for DeepSeek-V4-Pro (7 gold uses missed). 12 values in fields the gold says the card does not address.
 

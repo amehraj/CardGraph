@@ -41,6 +41,15 @@
 | TRAINED_ON | 1 | 1 | 1 | 1 | 1.0 | 1.0 |
 | all | 39 | 38 | 38 | 38 | 1.0 | 0.97 |
 
+## By group
+
+| Group | Gold | Found | Extracted | Correct | Precision | Recall |
+|---|---|---|---|---|---|---|
+| Software_Component values (functions, access roles) | 23 | 23 | 23 | 23 | 1.0 | 1.0 |
+| Software_User values (roles) | 5 | 5 | 5 | 5 | 1.0 | 1.0 |
+| References between cards | 11 | 10 | 10 | 10 | 1.0 | 0.91 |
+| Attribute values, all cards (real cards from summary.json) | 99 | 94 | 263 | 186 | 0.71 | 0.95 |
+
 Differences:
 
 - customer_1 ASSIGNED_USER: missing support_agent_1

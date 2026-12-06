@@ -2,6 +2,12 @@
   "names_correct": "22/23",
   "organizations_correct": "9/11",
   "relationships": {
+    "ACCESS_AI_MODEL": {
+      "gold": 7,
+      "found": 7,
+      "extracted": 7,
+      "correct": 7
+    },
     "HAS_ACCESS": {
       "gold": 9,
       "found": 9,
@@ -13,12 +19,6 @@
       "found": 14,
       "extracted": 14,
       "correct": 14
-    },
-    "ACCESS_AI_MODEL": {
-      "gold": 7,
-      "found": 7,
-      "extracted": 7,
-      "correct": 7
     },
     "ACCESS_DATA": {
       "gold": 2,
@@ -50,6 +50,32 @@
     "found": 38,
     "extracted": 38,
     "correct": 38
+  },
+  "groups": {
+    "Software_Component values (functions, access roles)": {
+      "gold": 23,
+      "found": 23,
+      "extracted": 23,
+      "correct": 23
+    },
+    "Software_User values (roles)": {
+      "gold": 5,
+      "found": 5,
+      "extracted": 5,
+      "correct": 5
+    },
+    "References between cards": {
+      "gold": 11,
+      "found": 10,
+      "extracted": 10,
+      "correct": 10
+    },
+    "Attribute values, all cards (real cards from summary.json)": {
+      "gold": 99,
+      "found": 94,
+      "extracted": 263,
+      "correct": 186
+    }
   },
   "differences": [
     "- customer_1 ASSIGNED_USER: missing support_agent_1"

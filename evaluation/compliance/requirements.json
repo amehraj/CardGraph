@@ -162,7 +162,7 @@
  {
   "id": "R5",
   "text": "Every AI model must name developers as intended users.",
-  "provision": "AI Act Art. 13(3)(b)",
+  "provision": "AI Act Art. 13(3)(b)(v)",
   "use_case": "D model selection",
   "mode": "catalog",
   "asof": null,
@@ -344,7 +344,7 @@
  {
   "id": "R9",
   "text": "No AI model may be trained on a dataset whose card states evaluation of the Chronos forecasting models as an intended use.",
-  "provision": "AI Act Art. 10(3)",
+  "provision": "AI Act Art. 3(32), 10(1)",
   "use_case": "G supply-chain tracing (model to training data)",
   "mode": "catalog",
   "asof": null,
@@ -375,7 +375,7 @@
  {
   "id": "R10",
   "text": "No software system with a user in the customer role may use an AI model whose card lists use in unsupported languages as a misuse.",
-  "provision": "AI Act Art. 26(1)",
+  "provision": "AI Act Art. 26(1), 13(3)(b)(iii)",
   "use_case": "B policy check, H internal cards",
   "mode": "systems",
   "asof": "2026-07-01",

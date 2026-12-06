@@ -1,4 +1,4 @@
-"""Sub-RQ4, requirement change: all checks are timed, then R2 is tightened and re-checked. Model calls are counted
+"""Change handling, requirement change: all checks are timed, then R2 is tightened and re-checked. Model calls are counted
 (there should be none: a changed requirement needs no re-extraction).
 Usage: .venv/bin/python -m evaluation.requirement_change <run-name>
 """

@@ -1,6 +1,6 @@
 # metadata-card-knowledge-graph-analysis
 
-CardGraph (the name used in the JSS paper; package `cardgraph`) turns natural-language cards (AI model, data,
+CardGraph (package `cardgraph`) turns natural-language cards (AI model, data,
 software component, software user) into a Neo4j knowledge
 graph and checks compliance questions against it. This file explains how to set it up and run it.
 
@@ -96,7 +96,7 @@ Each name may appear only once in `.env`: when a name appears twice, the last li
 ```
 python -m pytest tests -q
 ```
-This needs no database, model or network.
+145 tests; this needs no database, model or network.
 
 ## 4. Load the cards
 
@@ -121,17 +121,23 @@ Open http://localhost:8501. The pages are **Cards** (list, add, remove), **Syste
 and when) and **Compliance check** (ask a question, confirm the rule, see the verdict). Stop the server with
 Ctrl+C. After changing the code, restart it.
 
-## 6. Evaluation (JSS paper)
+## 6. Evaluation
 
 `evaluation/` holds the scripts, gold data and results for evaluating the transformation, the trust measures, the
-compliance analysis and change handling. How to run it for one model: [evaluation/README.md](evaluation/README.md).
-Results of the Gemini 3.5 flash-lite run: [evaluation/results/gemini-3.5-flash-lite/SUMMARY.md](evaluation/results/gemini-3.5-flash-lite/SUMMARY.md).
-Paper plan, outline and first draft (a preview of the paper's shape; numbers from three model runs on 2 Dec: Gemini 3.5 flash-lite, Claude Haiku 5.5, GPT-6 luna; comparison in [evaluation/results/COMPARISON.md](evaluation/results/COMPARISON.md)): [docs/JSS_PAPER_PLAN.md](docs/JSS_PAPER_PLAN.md),
-[docs/JSS_PAPER_OUTLINE.md](docs/JSS_PAPER_OUTLINE.md) (current outline and contributions at the top),
-[docs/jss_manuscript/summary.tex](docs/jss_manuscript/summary.tex) (short summary of the whole draft for initial review, same JSS template), [docs/jss_manuscript/main.tex](docs/jss_manuscript/main.tex).
+compliance analysis and change handling. How to run it for one model (including the pre-run steps and the rule that
+graph-based scripts only run on the graph of the run being evaluated): [evaluation/README.md](evaluation/README.md).
 
-Current state of the evaluation and the paper, decisions and the next steps: section 0b of
-[docs/HANDOVER.md](docs/HANDOVER.md).
+Three model runs (2 Dec 2026; k = 3, provider default sampling, each from an empty graph and vocabulary):
+Gemini 3.5 flash-lite (free tier), Claude Haiku 5.5 and GPT-6 luna (OpenRouter). Comparison:
+[evaluation/results/COMPARISON.md](evaluation/results/COMPARISON.md); per run: `evaluation/results/<run>/SUMMARY.md`.
+All four card types (AI model, data, software component, software user) are scored against gold values.
+Exports of every run are in `evaluation/runs/<run>/` (cards, load log, learned vocabulary); a run's graph can be
+rebuilt from its export without model calls (`python -m evaluation.replay_run <run>`, into an empty Aura).
+
+To reproduce the results without model calls or API keys: `python -m evaluation.score <run>`, then
+`evaluation.score_structure <run>` and `evaluation.documentation_gaps <run>`; these read only the exports and the gold
+data. The graph-based results (compliance checks, inventory, requirement change) need a Neo4j database: replay the
+run into an empty graph first, then run the scripts listed in [evaluation/README.md](evaluation/README.md).
 
 ## Start again from an empty graph
 
