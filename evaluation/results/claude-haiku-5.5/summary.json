@@ -132,5 +132,15 @@
   "c3_flagged_fields": 40,
   "errors_in_c3_flagged_fields": 66,
   "errors_in_other_fields": 16,
+  "c3_wrong_values_real_cards": {
+    "flagged": {
+      "values": 187,
+      "wrong": 64
+    },
+    "not_flagged": {
+      "values": 48,
+      "wrong": 13
+    }
+  },
   "unreviewed_items": 0
 }

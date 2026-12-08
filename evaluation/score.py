@@ -134,10 +134,15 @@ def score(run):
     invented = sum(r["extracted"] - r["extracted_correct"] for r in rows if r["gold"] == 0)
     flagged_rows = [r for r in rows if r["c3_flagged"]]
     errors = lambda rs: sum((r["extracted"] - r["extracted_correct"]) + (r["gold"] - r["gold_found"]) for r in rs)
+    # Wrong extracted values in fields C3 flagged (fewer than 60 % of the runs agree; with k = 3, no two runs) and in
+    # the other fields (at least two of three runs agree), counted over extracted values (paper, Table tab:c3).
+    c3_values = {name: {"values": sum(r["extracted"] for r in rs), "wrong": sum(r["extracted"] - r["extracted_correct"] for r in rs)}
+                 for name, rs in (("flagged", flagged_rows), ("not_flagged", [r for r in rows if not r["c3_flagged"]]))}
     summary = {"run": run, "totals": {k: prf(v) for k, v in totals.items()},
                "values_in_unaddressed_fields": invented,
                "c3_flagged_fields": len(flagged_rows), "errors_in_c3_flagged_fields": errors(flagged_rows),
                "errors_in_other_fields": errors([r for r in rows if not r["c3_flagged"]]),
+               "c3_wrong_values_real_cards": c3_values,
                "unreviewed_items": len([x for x in review if "not in this run" not in x])}
 
     with open(out / "extraction.csv", "w", newline="", encoding="utf-8") as f:

@@ -19,11 +19,11 @@ Set the model in `.env`, empty the graph, then:
 ```bash
 .venv/bin/python -m cardgraph.load_corpus > evaluation/runs/<run>/load.log      # model calls
 .venv/bin/python -m evaluation.export_run <run>                                   # graph -> runs/<run>/cards/*.json
-.venv/bin/python -m evaluation.score <run>                                        # extraction.csv, trust.csv, summary.json, review.md
+.venv/bin/python -m evaluation.score <run>                                        # extraction.csv, trust.csv, summary.json (incl. wrong values of the real cards in fields C3 flagged / not flagged), review.md
 .venv/bin/python -m evaluation.compliance_eval <run> [--translate]                # compliance.json/.csv (--translate: model calls)
 .venv/bin/python -m evaluation.inventory <run> 2026-03-01 2026-07-01              # inventory.md (use cases A, E)
 .venv/bin/python -m evaluation.documentation_gaps <run>                          # documentation_gaps.md (use case F)
-.venv/bin/python -m evaluation.score_structure <run>                             # structure.md: names, organisations, relationships, and by group: component values, user values, references, attribute values of all cards (run score first)
+.venv/bin/python -m evaluation.score_structure <run>                             # structure.md: names, organisations, relationships, and by group: component values, user values, references, attribute values of all cards (run score first); wrong values of the authored cards in fields C3 flagged / not flagged
 .venv/bin/python -m evaluation.requirement_change <run>                          # requirement_change.json (change handling)
 .venv/bin/python -m evaluation.translation_eval <run> [--rescore]                # translation.json: chat translation incl. paraphrases (model calls; --rescore: none)
 .venv/bin/python -m evaluation.replay_run <run>                                  # rebuild <run>'s graph from its export into an EMPTY Aura (no model calls)

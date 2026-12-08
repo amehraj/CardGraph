@@ -50,6 +50,15 @@
 | References between cards | 11 | 10 | 10 | 10 | 1.0 | 0.91 |
 | Attribute values, all cards (real cards from summary.json) | 99 | 94 | 263 | 186 | 0.71 | 0.95 |
 
+## Wrong attribute values of the authored cards by C3 flag
+
+Flagged: fewer than 60 % of the runs agree on the field (with k = 3, no two runs); not flagged: at least two of three runs agree.
+
+| Fields | Wrong values |
+|---|---|
+| flagged | 0 of 0 |
+| not flagged | 0 of 28 |
+
 Differences:
 
 - customer_1 ASSIGNED_USER: missing support_agent_1

@@ -36,10 +36,10 @@ table of `<run>/structure.md`; the real-card rows from `<run>/summary.json`. Aut
 | C3 agreement, authored cards: range (mean) | 0.33-1.00 (0.86) | 0.67-1.00 (0.89) | 0.33-1.00 (0.81) |
 | C3 agreement, real cards: range (mean) | 0.09-1.00 (0.65) | 0.18-0.82 (0.50) | 0.09-0.91 (0.55) |
 | Wrong values in fields flagged unstable by C3 (real cards) | 12 % (12/103) | 34 % (64/187) | 15 % (27/183) |
-| Wrong values in stable fields (real cards) | 38 % (11/29) | 27 % (13/48) | 40 % (14/35) |
-| Authored cards: wrong values flagged / stable | 0/0, 0/27 | 0/0, 0/28 | 1/3, 0/26 |
+| Wrong values in fields not flagged by C3 (real cards) | 38 % (11/29) | 27 % (13/48) | 40 % (14/35) |
+| Authored cards: wrong values flagged / not flagged | 0/0, 0/27 | 0/0, 0/28 | 1/3, 0/26 |
 
-For two of three models, wrong values are more frequent where all runs agreed; agreement across runs is not a
+For two of three models, wrong values are more frequent where the runs agreed (C3 flags a field only when no two of three runs agree); agreement across runs is not a
 reliable signal of correctness, and its relation to errors depends on the model.
 
 ## RQ3: compliance analysis

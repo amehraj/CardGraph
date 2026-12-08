@@ -77,6 +77,16 @@
       "correct": 205
     }
   },
+  "c3_wrong_values_authored_cards": {
+    "flagged": {
+      "values": 3,
+      "wrong": 1
+    },
+    "not_flagged": {
+      "values": 26,
+      "wrong": 0
+    }
+  },
   "differences": [
     "- operations_report_writer ACCESS_AI_MODEL: missing hf_deepseek_v4_pro",
     "- operations_report_writer HAS_FUNCTION: extra write report",
