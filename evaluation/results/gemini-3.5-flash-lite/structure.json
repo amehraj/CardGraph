@@ -77,6 +77,16 @@
       "correct": 136
     }
   },
+  "c3_wrong_values_authored_cards": {
+    "flagged": {
+      "values": 0,
+      "wrong": 0
+    },
+    "not_flagged": {
+      "values": 27,
+      "wrong": 0
+    }
+  },
   "differences": [
     "- biodiversity_monitor HAS_FUNCTION: missing insert record",
     "- customer_1 ASSIGNED_USER: missing support_agent_1"

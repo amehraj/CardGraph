@@ -136,7 +136,8 @@ rebuilt from its export without model calls (`python -m evaluation.replay_run <r
 
 To reproduce the results without model calls or API keys: `python -m evaluation.score <run>`, then
 `evaluation.score_structure <run>` and `evaluation.documentation_gaps <run>`; these read only the exports and the gold
-data. The graph-based results (compliance checks, inventory, requirement change) need a Neo4j database: replay the
+data. Together they give every number of the extraction tables, including the wrong values in fields that C3 flagged
+or did not flag (real cards in `summary.json`, authored cards in `structure.json`). The graph-based results (compliance checks, inventory, requirement change) need a Neo4j database: replay the
 run into an empty graph first, then run the scripts listed in [evaluation/README.md](evaluation/README.md).
 
 ## Start again from an empty graph

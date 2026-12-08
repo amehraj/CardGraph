@@ -33,7 +33,7 @@ All 23 cards schema-valid (C1). New terms per real card 6 to 62; C2 dropped 1 cl
 | Fields | Fields | Extracted values wrong | Gold items missed |
 |---|---|---|---|
 | Flagged as unstable by C3 | 40 | 64 of 187 (34 %) | 2 of 50 |
-| Stable (all runs agreed) | 81 | 13 of 48 (27 %) | 3 of 21 |
+| Not flagged (at least 2 of 3 runs agreed) | 81 | 13 of 48 (27 %) | 3 of 21 |
 
 Wrong values are somewhat more frequent in the unstable fields, unlike Gemini and GPT-6 luna.
 

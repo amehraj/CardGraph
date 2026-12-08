@@ -50,6 +50,15 @@
 | References between cards | 11 | 9 | 9 | 9 | 1.0 | 0.82 |
 | Attribute values, all cards (real cards from summary.json) | 99 | 91 | 247 | 205 | 0.83 | 0.92 |
 
+## Wrong attribute values of the authored cards by C3 flag
+
+Flagged: fewer than 60 % of the runs agree on the field (with k = 3, no two runs); not flagged: at least two of three runs agree.
+
+| Fields | Wrong values |
+|---|---|
+| flagged | 1 of 3 |
+| not flagged | 0 of 26 |
+
 Differences:
 
 - operations_report_writer ACCESS_AI_MODEL: missing hf_deepseek_v4_pro

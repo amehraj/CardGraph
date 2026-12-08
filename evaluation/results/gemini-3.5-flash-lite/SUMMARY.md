@@ -33,9 +33,9 @@ All 23 cards schema-valid (C1). New terms per real card 0 to 40; C2 dropped 0 to
 | Fields | Fields | Extracted values wrong | Gold items missed |
 |---|---|---|---|
 | Flagged as unstable by C3 | 23 | 12 of 103 (12 %) | 12 of 49 |
-| Stable (all runs agreed) | 98 | 11 of 29 (38 %) | 14 of 22 |
+| Not flagged (at least 2 of 3 runs agreed) | 98 | 11 of 29 (38 %) | 14 of 22 |
 
-Wrong values are more frequent in the stable fields: agreement does not point to errors for this model.
+Wrong values are more frequent in the fields not flagged: agreement does not point to errors for this model.
 
 ## RQ3: compliance analysis
 

@@ -23,6 +23,8 @@ GROUPS = {
     "Software_User values (roles)": ("SOFTWARE_USER_ROLE_TYPE_OF",),
     "References between cards": ("ACCESS_AI_MODEL", "ACCESS_DATA", "ASSIGNED_USER", "TRAINED_ON"),
 }
+# Card field (as named in c3_flagged) of each attribute relationship of the authored cards.
+C3_FIELD = {"HAS_FUNCTION": "functions", "HAS_ACCESS": "access_roles", "SOFTWARE_USER_ROLE_TYPE_OF": "roles"}
 
 
 def _pr(t):
@@ -61,12 +63,20 @@ def score(run_name):
         lines.append(f"| {cid} | {c['name']} | {'yes' if name_ok else 'no'} | {c['organization'] or '-'} | "
                      f"{'-' if org_ok is None else 'yes' if org_ok else 'no'} |")
     per_type = defaultdict(lambda: {"gold": 0, "found": 0, "extracted": 0, "correct": 0})
+    c3 = {name: {"values": 0, "wrong": 0} for name in ("flagged", "not_flagged")}
     details = []
     for cid, g in gold["relationships"].items():
         c = cards.get(cid)
         if not c:
             continue
         got = _relations(c)
+        flags = set(c["properties"].get("c3_flagged") or [])
+        for rel, field in C3_FIELD.items():
+            want = {v.lower() for v in g.get(rel, [])}
+            have = got.get(rel, set())
+            bucket = c3["flagged" if field in flags else "not_flagged"]
+            bucket["values"] += len(have)
+            bucket["wrong"] += len(have - want)
         for rel in sorted(set(g) | {r for r in got if r in {"HAS_FUNCTION", "HAS_ACCESS", "ACCESS_AI_MODEL", "ACCESS_DATA",
                                                               "SOFTWARE_USER_ROLE_TYPE_OF", "ASSIGNED_USER", "TRAINED_ON"}}):
             want = {v.lower() if rel in ("HAS_FUNCTION", "HAS_ACCESS", "SOFTWARE_USER_ROLE_TYPE_OF") else v for v in g.get(rel, [])}
@@ -102,11 +112,15 @@ def score(run_name):
 
     lines += table("Relationships", "Relationship", sorted(per_type.items()) + [("all", total)])
     lines += table("By group", "Group", list(groups.items()))
+    lines += ["", "## Wrong attribute values of the authored cards by C3 flag", "",
+              "Flagged: fewer than 60 % of the runs agree on the field (with k = 3, no two runs); not flagged: at least two "
+              "of three runs agree.", "", "| Fields | Wrong values |", "|---|---|"]
+    lines += [f"| {name.replace('_', ' ')} | {t['wrong']} of {t['values']} |" for name, t in c3.items()]
     lines += ["", "Differences:", ""] + (details or ["- none"])
     names = sum(i["name_ok"] for i in ident)
     orgs = [i["organization_ok"] for i in ident if i["organization_ok"] is not None]
     summary = {"names_correct": f"{names}/{len(ident)}", "organizations_correct": f"{sum(orgs)}/{len(orgs)}",
-               "relationships": dict(per_type), "relationships_total": total, "groups": groups, "differences": details, "identity": ident}
+               "relationships": dict(per_type), "relationships_total": total, "groups": groups, "c3_wrong_values_authored_cards": c3, "differences": details, "identity": ident}
     out = HERE / "results" / run_name
     out.mkdir(parents=True, exist_ok=True)
     (out / "structure.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
