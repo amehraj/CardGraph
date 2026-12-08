@@ -5,7 +5,7 @@ Model: `gemini-3.5-flash-lite` through Google's OpenAI-compatible endpoint (free
 Common setup (all three runs, 2 Dec 2026): k = 3 runs per extraction, provider default sampling
 (`LOCAL_MODEL_SEND_TEMPERATURE=false`), empty learned vocabulary and empty graph at the start, rule-translation prompt
 with "structured rule", tool-argument shape check with up to two repairs. Corpus: 23 cards (11 real, 7 components,
-5 users), 4 systems with 24 dated links; 10 requirements, 12 checks. Gold standard kept as it is (recall against it;
+5 users), 4 systems with 24 dated links; 10 requirements (two more checked at an earlier date in `compliance_earlier_dates.json`). Gold standard kept as it is (recall against it;
 precision by the adjudication policy: a value is correct when the card states it for that field, also when the gold
 omits it); gold-item decisions are per run. Comparison of the three runs: `evaluation/results/COMPARISON.md`.
 
@@ -39,10 +39,10 @@ Wrong values are more frequent in the fields not flagged: agreement does not poi
 
 ## RQ3: compliance analysis
 
-- Reference rules (`compliance.json`): 11 of 12 as expected. R5 (expected not documented) returned not met: Segment Anything violates it through an inferred "Researcher"; Qwen3-0.6B and Llama 3.2 satisfy it through inferred "Developer" values. Reference values reworded to this graph's wording
+- Reference rules (`compliance.json`): 9 of 10 as expected. R5 (expected not documented) returned not met: Segment Anything violates it through an inferred "Researcher"; Qwen3-0.6B and Llama 3.2 satisfy it through inferred "Developer" values. Reference values reworded to this graph's wording
   (`evaluation/compliance/rule_values/gemini-3.5-flash-lite.json`): R2 mitigation, R3 risk factor, R8 mitigation, R10 misuse.
 - Translation of the 30 requirement texts (10 requirements, three wordings, 3 runs each; `translation.json`): 8 exact, 8 same decision, 6 different decision, 8 refused (4: a value not stated in the requirement; 4: runs disagreed); 147 model calls; right decision 16 of 30.
   Most different decisions use the requirement's own words, which match nothing in this graph.
-- Requirement change (`requirement_change.json`): R2 tightened with "PII removal form": met -> not met (the form was not extracted, so the change is caused by a missed value); all 12 checks in 20 s, no model call.
+- Requirement change (`requirement_change.json`): R2 tightened with "PII removal form": met -> not met (the form was not extracted, so the change is caused by a missed value); all checks (timed with 12, incl. the two at an earlier date) in 20 s, no model call.
 - Inventory (`inventory.md`) and documentation gaps according to the gold (`documentation_gaps.md`, the same for every
   run).

@@ -5,7 +5,7 @@ Model: `anthropic/claude-haiku-5.5` through OpenRouter (rejects `temperature`). 
 Common setup (all three runs, 2 Dec 2026): k = 3 runs per extraction, provider default sampling
 (`LOCAL_MODEL_SEND_TEMPERATURE=false`), empty learned vocabulary and empty graph at the start, rule-translation prompt
 with "structured rule", tool-argument shape check with up to two repairs. Corpus: 23 cards (11 real, 7 components,
-5 users), 4 systems with 24 dated links; 10 requirements, 12 checks. Gold standard kept as it is (recall against it;
+5 users), 4 systems with 24 dated links; 10 requirements (two more checked at an earlier date in `compliance_earlier_dates.json`). Gold standard kept as it is (recall against it;
 precision by the adjudication policy: a value is correct when the card states it for that field, also when the gold
 omits it); gold-item decisions are per run. Comparison of the three runs: `evaluation/results/COMPARISON.md`.
 
@@ -39,10 +39,10 @@ Wrong values are somewhat more frequent in the unstable fields, unlike Gemini an
 
 ## RQ3: compliance analysis
 
-- Reference rules (`compliance.json`): 10 of 12 as expected. R1-early (expected not documented) returned met: the Picking Robot Controller satisfies it through a misuse wrongly extracted for Gemini Robotics ER 2. R5 returned not met: Chronos-2, Perch and Gemini Robotics violate it through inferred users; Qwen3-0.6B and Llama 3.2 satisfy it through inferred "Developer" values. Reference values reworded to this graph's wording
+- Reference rules (`compliance.json`): 9 of 10 as expected. R5 returned not met: Chronos-2, Perch and Gemini Robotics violate it through inferred users; Qwen3-0.6B and Llama 3.2 satisfy it through inferred "Developer" values. Reference values reworded to this graph's wording
   (`evaluation/compliance/rule_values/claude-haiku-5.5.json`): R2 (2 values), R4, R6, R7, R8 (2 values), R9, R10.
 - Translation of the 30 requirement texts (10 requirements, three wordings, 3 runs each; `translation.json`): 4 exact, 10 same decision, 13 different decision, 3 refused (2: a value not stated; 1: runs disagreed); 160 model calls; right decision 14 of 30.
   Most different decisions use the requirement's own words, which match nothing in this graph.
-- Requirement change (`requirement_change.json`): R2 tightened with "PII removal form": stays met, which is correct for the card (Haiku extracted the "PII removal request form"); all 12 checks in 20 s, no model call.
+- Requirement change (`requirement_change.json`): R2 tightened with "PII removal form": stays met, which is correct for the card (Haiku extracted the "PII removal request form"); all checks (timed with 12, incl. the two at an earlier date) in 20 s, no model call.
 - Inventory (`inventory.md`) and documentation gaps according to the gold (`documentation_gaps.md`, the same for every
   run).
