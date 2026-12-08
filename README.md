@@ -117,9 +117,13 @@ python -m cardgraph.load_corpus --card hf_chronos_2
 ```
 streamlit run cardgraph/ui/app.py
 ```
-Open http://localhost:8501. The pages are **Cards** (list, add, remove), **Systems** (which system uses which card
-and when) and **Compliance check** (ask a question, confirm the rule, see the verdict). Stop the server with
+Open http://localhost:8501. The pages are **Cards** (list, add, remove), **Systems** (which system uses which card)
+and **Compliance check** (ask a question, confirm the rule, see the verdict). Stop the server with
 Ctrl+C. After changing the code, restart it.
+
+Dates are hidden in the interface for now: it shows and checks the links in use now, and a new link starts now
+with no end. The graph keeps the validity dates. To show the date controls again (link periods, end/reopen,
+change history, checks "as of" a day), start it with `CARDGRAPH_SHOW_DATES=1 streamlit run cardgraph/ui/app.py`.
 
 ## 6. Evaluation
 

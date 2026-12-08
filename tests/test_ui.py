@@ -87,7 +87,47 @@ def test_remove_a_card(app):
 
 # ---- systems ----------------------------------------------------------------------
 
-def test_create_a_system_link_end_reopen_and_history(app):
+def _create_system(app):
+    _page(app, "Systems")
+    app.text_input(key="new_system").input("Northwind Forecasting")
+    app.text_input(key="new_system_org").input("Northwind Retail")
+    _button(app, "Create system").click().run()
+
+
+def test_dates_hidden_by_default_link_starts_now(app):
+    app.run()
+    _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
+    _create_system(app)
+    assert not app.date_input and not any(e.label == "Change history" for e in app.expander)
+    _button(app, "Add link").click().run()
+    assert app.success[0].value == "Linked analyst_1."
+    assert app.dataframe[0].value.columns.tolist() == ["Card", "Type"]
+    assert [b.label for b in app.button if b.label in ("End now", "Set this end")] == []
+    _button(app, "Add link").click().run()                                    # same card again
+    assert app.error[0].value == "analyst_1 is already linked to this system."
+
+
+def test_ended_links_are_not_shown_while_dates_are_hidden(app):
+    app.run()
+    _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
+    sid = app.fake.create_system("Shop", "Northwind Retail")
+    app.fake.add_link(sid, "Software_User", "analyst_1", "2026-01-01T00:00:00+00:00", "2026-02-01T00:00:00+00:00", "now")
+    _page(app, "Systems")
+    assert app.info[0].value == "This system links to no card yet."
+
+
+def test_check_has_no_day_while_dates_are_hidden(app):
+    app.run()
+    _page(app, "Compliance check")
+    assert not app.sidebar.checkbox and not app.sidebar.date_input
+    _ask(app)
+    app.button[0].click().run()
+    assert not any(c.value.startswith("as of") for c in app.caption)
+    assert all(p["asof"] for c, p in app.runner.queries if "$asof" in c)  # checked at the current time
+
+
+def test_create_a_system_link_end_reopen_and_history(app, monkeypatch):
+    monkeypatch.setenv("CARDGRAPH_SHOW_DATES", "1")
     app.run()
     _add_card(app, "analyst_1", "Analyst 1 has the analyst role.")
     _page(app, "Systems")
@@ -141,7 +181,8 @@ def test_question_needs_confirmation_and_violators_show_their_system(app):
     assert any("Source quotes for hf_chronos_2 in Shop" in e.label for e in app.expander)
 
 
-def test_one_system_and_a_picked_day(app):
+def test_one_system_and_a_picked_day(app, monkeypatch):
+    monkeypatch.setenv("CARDGRAPH_SHOW_DATES", "1")
     app.run()
     _page(app, "Compliance check")
     app.sidebar.selectbox(key="check_system").set_value("software_system_shop")

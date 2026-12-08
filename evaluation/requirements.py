@@ -7,6 +7,9 @@ meaning in that run's graph; the mapping is decided by a person from the graph a
 to a list when the run split it into several values (for example 'anonymization of email addresses and public IP
 addresses' into an email and an IP value); the condition is then repeated once per value, so all of them are required
 in the same block. Without the file, the rules are used as written in requirements.json.
+
+requirements_earlier_dates.json holds two of the requirements checked at an earlier date (R1-early, R6-early), which
+the paper does not report; they are evaluated only on request (compliance_eval --earlier-dates).
 """
 import copy
 import json
@@ -15,8 +18,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def load_requirements(run_name: str) -> list:
-    reqs = json.loads((HERE / "compliance" / "requirements.json").read_text(encoding="utf-8"))
+def load_requirements(run_name: str, earlier_dates: bool = False) -> list:
+    name = "requirements_earlier_dates.json" if earlier_dates else "requirements.json"
+    reqs = json.loads((HERE / "compliance" / name).read_text(encoding="utf-8"))
     values_file = HERE / "compliance" / "rule_values" / f"{run_name}.json"
     if not values_file.exists():
         return reqs

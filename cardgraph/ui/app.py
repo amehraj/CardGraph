@@ -8,7 +8,12 @@ one card in one system must not overlap);
 end, reopen or remove a link; the change history.
 Compliance check: a question is translated into a rule, shown, and evaluated only after
 confirmation, either against what the systems use at a moment or against every card.
+
+Dates are hidden for now (the paper evaluates no date-based checks): links are shown and checked as they
+are in use now, a new link starts now with no end, and there is no end/reopen, change history or "as of"
+day. Set CARDGRAPH_SHOW_DATES=1 to show them again; the graph keeps the dates either way.
 """
+import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -26,7 +31,9 @@ from cardgraph.times import end_of_day, now_iso  # noqa: E402
 
 CARDS, SYSTEMS, CHECK = "Cards", "Systems", "Compliance check"
 TYPE_BY_TITLE = {title: label for label, title in cards.TYPE_TITLES.items()}
-AT_A_MOMENT, CATALOG = "What systems use at a moment", "Every card (catalog)"
+SHOW_DATES = os.environ.get("CARDGRAPH_SHOW_DATES") == "1"
+AT_A_MOMENT = "What systems use at a moment" if SHOW_DATES else "What the systems use"
+CATALOG = "Every card (catalog)"
 ALL_SYSTEMS = "All systems"
 
 
@@ -142,10 +149,18 @@ def create_system() -> None:
 
 
 def add_link() -> None:
-    end = None if st.session_state.link_open else day_start(st.session_state.link_to)
+    if SHOW_DATES:
+        start = day_start(st.session_state.link_from)
+        end = None if st.session_state.link_open else day_start(st.session_state.link_to)
+    else:  # dates hidden: the link starts now and has no end
+        start, end = now_iso(), None
+        in_use = {l["card_id"] for l in get_store().system_links(st.session_state.selected_system)
+                  if systems.link_status(l["valid_from"], l["valid_to"], start) == "in use"}
+        if st.session_state.link_card in in_use:
+            say_error(f"{st.session_state.link_card} is already linked to this system.")
+            return
     try:
-        systems.add_link(get_store(), st.session_state.selected_system, st.session_state.link_card,
-                         day_start(st.session_state.link_from), end)
+        systems.add_link(get_store(), st.session_state.selected_system, st.session_state.link_card, start, end)
         say_ok(f"Linked {st.session_state.link_card}.")
     except systems.LinkError as exc:
         say_error(str(exc))
@@ -182,7 +197,8 @@ def remove_link() -> None:
 def systems_page() -> None:
     st.title("Systems")
     st.caption("A link says that a system uses a card from a start date until an end date "
-               "(no end = still in use). Dates are days in UTC; the end day itself is no longer covered.")
+               "(no end = still in use). Dates are days in UTC; the end day itself is no longer covered."
+               if SHOW_DATES else "A link says that a system uses a card.")
     show_message()
     store = get_store()
     all_systems = store.list_systems()
@@ -198,9 +214,12 @@ def systems_page() -> None:
                              key="selected_system")
     links = store.system_links(system_id)
     now = now_iso()
+    if not SHOW_DATES:  # only the links in use now
+        links = [l for l in links if systems.link_status(l["valid_from"], l["valid_to"], now) == "in use"]
     if links:
         st.dataframe([{"Card": l["card_id"], "Type": cards.TYPE_TITLES[l["type"]],
-                       "From": l["valid_from"], "To": l["valid_to"] or "", "Status": systems.link_status(l["valid_from"], l["valid_to"], now)}
+                       **({"From": l["valid_from"], "To": l["valid_to"] or "",
+                           "Status": systems.link_status(l["valid_from"], l["valid_to"], now)} if SHOW_DATES else {})}
                       for l in links], hide_index=True)
     else:
         st.info("This system links to no card yet.")
@@ -211,25 +230,30 @@ def systems_page() -> None:
             st.info("Add cards first (Cards page).")
         else:
             st.selectbox("Card", sorted(index), key="link_card")
-            st.date_input("From (start of this day, UTC)", value=date.today(), key="link_from")
-            st.checkbox("Still in use (no end)", value=True, key="link_open")
-            if not st.session_state.get("link_open", True):
-                st.date_input("To (the link ends when this day starts)", value=date.today(), key="link_to")
+            if SHOW_DATES:
+                st.date_input("From (start of this day, UTC)", value=date.today(), key="link_from")
+                st.checkbox("Still in use (no end)", value=True, key="link_open")
+                if not st.session_state.get("link_open", True):
+                    st.date_input("To (the link ends when this day starts)", value=date.today(), key="link_to")
             st.button("Add link", on_click=add_link)
 
     if links:
         with st.expander("Change a link"):
             by_link = {l["link_id"]: l for l in links}
             st.selectbox("Link", list(by_link), key="selected_link",
-                         format_func=lambda i: f"{by_link[i]['card_id']} from {by_link[i]['valid_from']}")
-            now_col, day_col, open_col = st.columns(3)
-            now_col.button("End now", on_click=end_link_now)
-            day_col.date_input("End when this day starts (UTC)", value=date.today(), key="link_end_day")
-            day_col.button("Set this end", on_click=end_link_on_day)
-            open_col.button("Clear the end (still in use)", on_click=reopen_link)
+                         format_func=lambda i: f"{by_link[i]['card_id']} from {by_link[i]['valid_from']}"
+                         if SHOW_DATES else by_link[i]["card_id"])
+            if SHOW_DATES:
+                now_col, day_col, open_col = st.columns(3)
+                now_col.button("End now", on_click=end_link_now)
+                day_col.date_input("End when this day starts (UTC)", value=date.today(), key="link_end_day")
+                day_col.button("Set this end", on_click=end_link_on_day)
+                open_col.button("Clear the end (still in use)", on_click=reopen_link)
             st.checkbox("I understand that removing a link cannot be undone", key="confirm_link_remove")
             st.button("Remove this link", on_click=remove_link, disabled=not st.session_state.get("confirm_link_remove", False))
 
+    if not SHOW_DATES:
+        return
     with st.expander("Change history"):
         entries = store.audit(system_id)
         if entries:
@@ -248,7 +272,8 @@ def say(role: str, kind: str, **fields) -> None:
 def evaluate_pending_rule() -> None:
     catalog = st.session_state.get("check_mode", AT_A_MOMENT) == CATALOG
     system = st.session_state.get("check_system", ALL_SYSTEMS)
-    asof = None if catalog else (now_iso() if st.session_state.get("use_now", True) else end_of_day(st.session_state.day))
+    use_now = not SHOW_DATES or st.session_state.get("use_now", True)
+    asof = None if catalog else (now_iso() if use_now else end_of_day(st.session_state.day))
     try:
         result = chat.check_rule(get_runner(), st.session_state.pending_rule, "catalog" if catalog else "systems", asof,
                                  None if catalog or system == ALL_SYSTEMS else system)
@@ -266,7 +291,7 @@ def discard_pending_rule() -> None:
 def render_result(r, system_name=None) -> None:
     {"MET": st.success, "NOT_MET": st.error, "NOT_DOCUMENTED": st.warning, "NO_MATCH": st.info}[r.status](chat.headline(r))
     st.caption("every card (catalog)" if r.mode == "catalog"
-               else f"as of {r.asof}, {system_name or 'all systems'}")
+               else f"as of {r.asof}, {system_name or 'all systems'}" if SHOW_DATES else system_name or "all systems")
     for heading, rows, absent in (("Violate the requirement", r.violators,
                                     "No quote: the element fails because a required condition is absent."),
                                    ("Meet the requirement", r.satisfying,
@@ -289,7 +314,7 @@ def render_result(r, system_name=None) -> None:
     if r.silent_on_applies_to:
         st.caption(f"{r.silent_on_applies_to} card(s) state nothing about what the requirement applies to, so whether "
                    "it applies to them is unknown; they were not checked.")
-    if r.not_yet_valid or r.ended:
+    if SHOW_DATES and (r.not_yet_valid or r.ended):
         st.caption(f"Linked but not in use at this moment: {r.not_yet_valid} not started yet, {r.ended} ended.")
     for note in r.notes:
         st.caption(f"Note: {note}")
@@ -321,10 +346,12 @@ def check_page() -> None:
             names = {s["system_id"]: s["name"] for s in chat.systems(run)}
             choice = st.selectbox("System", [ALL_SYSTEMS] + list(names), format_func=lambda i: names.get(i, i), key="check_system")
             st.session_state.check_system_name = names.get(choice)
-            st.checkbox("Use the current time", value=True, key="use_now")
-            if not st.session_state.use_now:
-                st.date_input("As of (end of this day, UTC)", value=date.today(), key="day")
-            st.caption("Only cards a system uses at that moment take part.")
+            if SHOW_DATES:
+                st.checkbox("Use the current time", value=True, key="use_now")
+                if not st.session_state.use_now:
+                    st.date_input("As of (end of this day, UTC)", value=date.today(), key="day")
+            st.caption("Only cards a system uses at that moment take part." if SHOW_DATES
+                       else "Only cards a system uses take part.")
         else:
             st.caption("Every card takes part, whether or not a system uses it.")
 

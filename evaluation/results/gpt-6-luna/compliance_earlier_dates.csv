@@ -1,0 +1,3 @@
+id,provision,mode,asof,status,expected_status,verdict_correct
+R1-early,"AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",systems,2026-03-01,NOT_DOCUMENTED,NOT_DOCUMENTED,True
+R6-early,AI Act Art. 26(2),systems,2026-03-01,NO_MATCH,NO_MATCH,True

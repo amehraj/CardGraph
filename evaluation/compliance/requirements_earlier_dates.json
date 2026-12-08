@@ -1,0 +1,60 @@
+[
+ {
+  "id": "R1-early",
+  "text": "No software component may use an AI model whose card lists emotion recognition as a misuse.",
+  "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
+  "use_case": "C change impact (before the emotion analyzer was added on 2026-06-01)",
+  "mode": "systems",
+  "asof": "2026-03-01",
+  "rule": {
+   "analysisNode": "Software_Component",
+   "applies_to": [],
+   "must": [],
+   "must_not": [
+    {
+     "targetNode": "Use_Type",
+     "targetRelationship": "AI_MODEL_MISUSE_TYPE",
+     "targetProperty": "use_type",
+     "targetValue": "emotion recognition"
+    }
+   ]
+  },
+  "expected": {
+   "status": "NOT_DOCUMENTED",
+   "violators": []
+  },
+  "expected_note": "Corrected after the first run (2026-11-30): the first expectation (MET) overlooked that on 2026-03-01 the Customer Assistant used Qwen3-0.6B, not Llama 3.2, so the chat component's reference to Llama 3.2 is not valid at that date and is ignored (the tool warns about it); no component in use then states a misuse."
+ },
+ {
+  "id": "R6-early",
+  "text": "Every software system that uses an AI model whose card lists cyber attacks as a risk factor must have a user with the support agent role.",
+  "provision": "AI Act Art. 26(2)",
+  "use_case": "C change impact (Qwen3-0.6B in use until 2026-05-01, then Llama 3.2)",
+  "mode": "systems",
+  "asof": "2026-03-01",
+  "rule": {
+   "analysisNode": "Software_System",
+   "applies_to": [
+    {
+     "targetNode": "Factor",
+     "targetRelationship": "AI_MODEL_RISK_FACTOR",
+     "targetProperty": "factor",
+     "targetValue": "Cyber Attacks"
+    }
+   ],
+   "must": [
+    {
+     "targetNode": "Software_User_Role_Type",
+     "targetRelationship": "SOFTWARE_USER_ROLE_TYPE_OF",
+     "targetProperty": "software_user_role",
+     "targetValue": "support agent"
+    }
+   ],
+   "must_not": []
+  },
+  "expected": {
+   "status": "NO_MATCH",
+   "violators": []
+  }
+ }
+]

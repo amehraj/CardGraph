@@ -7,8 +7,10 @@ the violating / not documented elements). For each requirement the reference rul
 (verdict accuracy); with --translate the text is also translated into a rule by the language model and
 compared with the reference rule (translation accuracy), and the translated rule is checked too.
 
-Writes evaluation/results/<run>/compliance.json and compliance.csv.
-Usage: .venv/bin/python -m evaluation.compliance_eval <run-name> [--translate]
+Writes evaluation/results/<run>/compliance.json and compliance.csv. With --earlier-dates it checks instead the
+requirements at an earlier date (compliance/requirements_earlier_dates.json; not reported in the paper) and writes
+compliance_earlier_dates.json and .csv.
+Usage: .venv/bin/python -m evaluation.compliance_eval <run-name> [--translate] [--earlier-dates]
 """
 import csv
 import json
@@ -27,8 +29,9 @@ def _names(items):
     return sorted({f"{e['element']}" for e in items})
 
 
-def run_set(run_name: str, translate: bool) -> None:
-    reqs = load_requirements(run_name)
+def run_set(run_name: str, translate: bool, earlier_dates: bool = False) -> None:
+    reqs = load_requirements(run_name, earlier_dates)
+    stem = "compliance_earlier_dates" if earlier_dates else "compliance"
     out = HERE / "results" / run_name
     out.mkdir(parents=True, exist_ok=True)
     driver = chat.connect()
@@ -61,8 +64,8 @@ def run_set(run_name: str, translate: bool) -> None:
                   + (f" | translation exact={row['translation_exact']}" if translate else ""))
     finally:
         driver.close()
-    (out / "compliance.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
-    with open(out / "compliance.csv", "w", newline="", encoding="utf-8") as f:
+    (out / f"{stem}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    with open(out / f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
         cols = ["id", "provision", "mode", "asof", "status", "expected_status", "verdict_correct"] + \
                (["translation_exact", "translated_status"] if translate else [])
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
@@ -74,5 +77,5 @@ def run_set(run_name: str, translate: bool) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        sys.exit("usage: python -m evaluation.compliance_eval <run-name> [--translate]")
-    run_set(sys.argv[1], "--translate" in sys.argv[2:])
+        sys.exit("usage: python -m evaluation.compliance_eval <run-name> [--translate] [--earlier-dates]")
+    run_set(sys.argv[1], "--translate" in sys.argv[2:], "--earlier-dates" in sys.argv[2:])

@@ -42,7 +42,7 @@ def _elements(result):
 
 
 def evaluate(run_name: str):
-    reqs = [r for r in load_requirements(run_name) if not r["id"].endswith("-early")]
+    reqs = load_requirements(run_name)
     out_dir = HERE / "results" / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "translation.json"

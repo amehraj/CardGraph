@@ -23,27 +23,6 @@
     "verdict_correct": true
   },
   {
-    "id": "R1-early",
-    "provision": "AI Act Art. 5(1)(f), Art. 50(3), Annex III 1(c)",
-    "mode": "systems",
-    "asof": "2026-03-01",
-    "status": "NOT_DOCUMENTED",
-    "expected_status": "NOT_DOCUMENTED",
-    "violators": [],
-    "not_documented": [
-      "biodiversity_monitor",
-      "customer_chat_service",
-      "demand_forecasting_service",
-      "picking_robot_controller",
-      "shelf_image_inspector"
-    ],
-    "satisfying": [],
-    "warnings": [
-      "customer_chat_service in Northwind Customer Assistant: ACCESS_AI_MODEL -> kaggle_llama_3_2 is not used by that system at 2026-03-01; the reference is ignored"
-    ],
-    "verdict_correct": true
-  },
-  {
     "id": "R2",
     "provision": "GDPR Art. 32(1)(a)",
     "mode": "systems",
@@ -128,19 +107,6 @@
     "satisfying": [
       "Northwind Customer Assistant"
     ],
-    "warnings": [],
-    "verdict_correct": true
-  },
-  {
-    "id": "R6-early",
-    "provision": "AI Act Art. 26(2)",
-    "mode": "systems",
-    "asof": "2026-03-01",
-    "status": "NO_MATCH",
-    "expected_status": "NO_MATCH",
-    "violators": [],
-    "not_documented": [],
-    "satisfying": [],
     "warnings": [],
     "verdict_correct": true
   },

@@ -1,6 +1,6 @@
 # Comparison of the three model runs (2026-12-02)
 
-Same corpus (11 real and 12 authored cards, 4 systems, 24 dated links), same 10 requirements (12 checks), k = 3,
+Same corpus (11 real and 12 authored cards, 4 systems, 24 dated links), same 10 requirements, k = 3,
 provider default sampling, empty learned vocabulary and empty graph at the start of each run. Details per run:
 `<run>/SUMMARY.md`. The gold standard is kept as it is; precision follows the adjudication policy; gold-item decisions
 are per run (448 decisions in `evaluation/adjudication.json`).
@@ -46,15 +46,19 @@ reliable signal of correctness, and its relation to errors depends on the model.
 
 | Check | Expected (cards) | Gemini | Haiku | GPT-6 luna |
 |---|---|---|---|---|
-| R1, R2, R3, R4, R6, R6-early, R7, R8, R9, R10 | as expected | all as expected | all as expected | all as expected |
-| R1-early | not documented | as expected | met (inferred misuse) | as expected |
+| R1, R2, R3, R4, R6, R7, R8, R9, R10 | as expected | all as expected | all as expected | all as expected |
 | R5 | not documented | not met (inferred users) | not met (inferred users) | not met (inferred users) |
-| **Verdicts as expected** | | **11/12** | **10/12** | **11/12** |
+| **Verdicts as expected** | | **9/10** | **9/10** | **9/10** |
 | Translation, 30 texts: exact / same / different / refused | | 8 / 8 / 6 / 8 | 4 / 10 / 13 / 3 | 5 / 10 / 13 / 2 |
 | Right decision (exact + same) | | 16/30 | 14/30 | 15/30 |
 | Translation model calls | | 147 | 160 | 105 |
 | Tightened R2 (also "PII removal form") | met | not met (form not extracted) | met (form extracted) | not met (worded "PII removal process") |
-| All 12 checks, seconds, model calls | | 20 s, 0 | 20 s, 0 | 23 s, 0 |
+| All checks, seconds, model calls (timed with the 12 checks incl. the two at an earlier date) | | 20 s, 0 | 20 s, 0 | 23 s, 0 |
+
+Checks at an earlier date (R1-early, R6-early; not reported in the paper) are kept in
+`compliance/requirements_earlier_dates.json` and evaluated only with `compliance_eval <run> --earlier-dates`
+(`compliance_earlier_dates.json`): as expected on Gemini and GPT-6 luna; on Haiku, R1-early returned met because of a
+misuse wrongly extracted for Gemini Robotics-ER 2.
 
 Every wrong verdict traces to an extraction error (mostly inferred intended users or a misuse in the wrong field),
 not to the rule logic. Most wrong translations use the requirement's own words, which match nothing in the graph.
