@@ -1,4 +1,4 @@
-# metadata-card-knowledge-graph-analysis
+# CardGraph
 
 CardGraph (package `cardgraph`) turns natural-language cards (AI model, data,
 software component, software user) into a Neo4j knowledge
