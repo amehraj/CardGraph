@@ -4,6 +4,18 @@ CardGraph (package `cardgraph`) turns natural-language cards (AI model, data,
 software component, software user) into a Neo4j knowledge
 graph and checks compliance questions against it. This file explains how to set it up and run it.
 
+## Example graph
+
+![Graph built from the corpus by the Claude Haiku 5.5 run](evaluation/results/claude-haiku-5.5/graph.svg)
+
+The graph built from the corpus by the Claude Haiku 5.5 run, exported from Neo4j Browser: 267 nodes and 310
+relationships (the audit entries are not drawn). Element nodes: AI models (8), data (3), software components (7),
+software users (5), software systems (4, the Northwind systems) and organizations (8). Value nodes hold what the cards
+document: intended uses, intended users, domains, bias and risk types, risk factors, mitigations, functions and user
+roles. Neo4j Browser reuses its colours, so some node types share one: AI models and user roles are both yellow,
+intended-user types and bias types both orange. Edge labels name the relationship types (e.g. `HAS_AI_MODEL`,
+`TRAINED_ON`, `AI_MODEL_INTENDED_USE_TYPE`).
+
 ## Requirements
 
 - Python 3.9 or later
